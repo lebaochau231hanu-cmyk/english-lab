@@ -189,6 +189,7 @@ let student = null, pickedGrade = null;
 try { student = JSON.parse(localStorage.getItem("student")) } catch(e) {}
 let cur = 0;
 const picks = SETS.map(s => s.qs.map(() => null));
+const sent = SETS.map(() => false);
 const $ = id => document.getElementById(id);
 
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -225,7 +226,6 @@ function showScore(){
   r.classList.remove("hidden");
   r.innerHTML = `<b style="font-size:20px">Đúng ${right}/${set.qs.length} câu</b>
     <div>${done<set.qs.length?`Còn ${set.qs.length-done} câu chưa làm. `:""}${right===set.qs.length?"Xuất sắc! 🎉":right>=set.qs.length*0.8?"Giỏi lắm!":"Cố gắng thêm nhé!"}</div>`;
-  sendResult(right, done);
   r.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function sendResult(right, done){
@@ -267,14 +267,22 @@ function go(view){
 
 document.addEventListener("click", e=>{
   const opt = e.target.closest(".opt");
-  if(opt && !opt.disabled){ picks[cur][+opt.dataset.q] = +opt.dataset.o; render(); return; }
+  if(opt && !opt.disabled){
+    picks[cur][+opt.dataset.q] = +opt.dataset.o; render();
+    if(!sent[cur] && picks[cur].every(x=>x!==null)){
+      sent[cur] = true;
+      const right = SETS[cur].qs.filter((q,i)=>picks[cur][i]===q.a).length;
+      sendResult(right, SETS[cur].qs.length); showScore();
+    }
+    return;
+  }
   const g = e.target.closest("[data-go]");
   if(g){ go(g.dataset.go); return; }
   const t = e.target.closest(".tab");
   if(t){ cur = +t.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===t)); $("result").classList.add("hidden"); render(); }
 });
 $("scoreBtn").onclick = showScore;
-$("resetBtn").onclick = ()=>{ picks[cur] = picks[cur].map(()=>null); $("result").classList.add("hidden"); render(); };
+$("resetBtn").onclick = ()=>{ picks[cur] = picks[cur].map(()=>null); sent[cur] = false; $("result").classList.add("hidden"); render(); };
 render(); showWho(); if(!student) openModal();
 </script>
 </body>
