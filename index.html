@@ -7,7 +7,7 @@
 <style>
   :root{--ink:#16181d;--muted:#5b6270;--line:#e7e8ec;--purple:#3b2a9e;
     --y-bg:#fde68a;--y-ink:#5a3e05;--b-bg:#d6e8fd;--b-ink:#12457d;--g-bg:#cdf0dc;--g-ink:#11593a;--p-bg:#fcdbe5;--p-ink:#8a1d4a;
-    --ok:#1f8a4c;--ok-bg:#dcf5e6;--bad:#c2333f;--bad-bg:#fde2e4}
+    --ok:#2e9d5b;--ok-bg:#c8f0d6;--bad:#e0636c;--bad-bg:#fcd9db}
   *{box-sizing:border-box}
   html,body{margin:0;color:var(--ink);font-family:"Inter","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
   body{min-height:100vh;background:
@@ -56,6 +56,11 @@
   .opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#0f5130}
   .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#7b1620}
   .opt .sub{display:block;color:var(--muted);font-size:14px}
+  .q.q-ok{background:#effbf3;border-color:#bfe8cd}
+  .q.q-bad{background:#fff2f3;border-color:#f6c9cd}
+  .fb{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:600}
+  .fb.ok{background:var(--ok-bg);color:#145c34}
+  .fb.bad{background:var(--bad-bg);color:#8a1f28}
   .result{background:var(--g-bg);color:var(--g-ink);border-radius:22px;padding:20px 24px;margin-bottom:16px}
   .who{border:2px solid var(--line);border-radius:999px;padding:8px 18px;background:#fff;font-weight:600;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(22,24,29,.45);display:grid;place-items:center;padding:16px}
@@ -138,19 +143,19 @@
 <script>
 const SETS = [
   { title:"Phần 1: Chọn cách dùng đúng", qs:[
-    {q:"My grandpa gets up at 5 a.m. every day.", vi:"Ông tớ thức dậy lúc 5 giờ sáng mỗi ngày.", o:["thói quen","việc đang xảy ra"], a:0},
-    {q:"The Earth goes around the Sun.", vi:"Trái Đất quay quanh Mặt Trời.", o:["việc tạm thời","sự thật hiển nhiên"], a:1},
-    {q:"Be quiet! The baby is sleeping.", vi:"Trật tự nào! Em bé đang ngủ.", o:["việc đang xảy ra lúc nói","thói quen"], a:0},
-    {q:"My mum works in a hospital.", vi:"Mẹ tớ làm việc ở bệnh viện.", o:["việc tạm thời","tình huống lâu dài"], a:1},
-    {q:"My mum is working in Da Nang this month.", vi:"Tháng này mẹ tớ đang làm việc ở Đà Nẵng.", o:["tình huống lâu dài","tình huống tạm thời"], a:1},
-    {q:"The school bus leaves at 6.30 tomorrow morning.", vi:"Xe buýt của trường khởi hành lúc 6 giờ 30 sáng mai.", o:["lịch trình, thời gian biểu","việc đang xảy ra"], a:0},
-    {q:"We are visiting our grandparents this Sunday. We booked the tickets.", vi:"Chủ nhật này nhà tớ sẽ đi thăm ông bà. Nhà tớ đã đặt vé rồi.", o:["thói quen cuối tuần","kế hoạch đã sắp xếp trong tương lai gần"], a:1},
+    {note:"Câu này diễn tả điều gì?", q:"My grandpa gets up at 5 a.m. every day.", vi:"Ông tớ thức dậy lúc 5 giờ sáng mỗi ngày.", o:["thói quen","việc đang xảy ra"], a:0},
+    {note:"Câu này diễn tả điều gì?", q:"The Earth goes around the Sun.", vi:"Trái Đất quay quanh Mặt Trời.", o:["việc tạm thời","sự thật hiển nhiên"], a:1},
+    {note:"Câu này diễn tả điều gì?", q:"Be quiet! The baby is sleeping.", vi:"Trật tự nào! Em bé đang ngủ.", o:["việc đang xảy ra lúc nói","thói quen"], a:0},
+    {note:"Câu này diễn tả điều gì?", q:"My mum works in a hospital.", vi:"Mẹ tớ làm việc ở bệnh viện.", o:["việc tạm thời","tình huống lâu dài"], a:1},
+    {note:"Câu này diễn tả điều gì?", q:"My mum is working in Da Nang this month.", vi:"Tháng này mẹ tớ đang làm việc ở Đà Nẵng.", o:["tình huống lâu dài","tình huống tạm thời"], a:1},
+    {note:"Câu này diễn tả điều gì?", q:"The school bus leaves at 6.30 tomorrow morning.", vi:"Xe buýt của trường khởi hành lúc 6 giờ 30 sáng mai.", o:["lịch trình, thời gian biểu","việc đang xảy ra"], a:0},
+    {note:"Câu này diễn tả điều gì?", q:"We are visiting our grandparents this Sunday. We booked the tickets.", vi:"Chủ nhật này nhà tớ sẽ đi thăm ông bà. Nhà tớ đã đặt vé rồi.", o:["thói quen cuối tuần","kế hoạch đã sắp xếp trong tương lai gần"], a:1},
     {q:"She lives in Hue, but she is staying with her cousin in Hanoi this week.", vi:"Bạn ấy sống ở Huế, nhưng tuần này bạn ấy đang ở nhà chị họ tại Hà Nội.", note:"Hai vế lần lượt diễn tả:", o:["lâu dài / tạm thời","tạm thời / lâu dài"], a:0},
     {q:"Lan usually reads comics in the evening, but now she is doing her homework.", vi:"Lan thường đọc truyện tranh vào buổi tối, nhưng bây giờ bạn ấy đang làm bài tập về nhà.", note:"Hai vế lần lượt diễn tả:", o:["việc đang xảy ra / thói quen","thói quen / việc đang xảy ra"], a:1},
     {q:"Câu nào diễn tả THÓI QUEN?", o:["Minh is playing chess now.|Minh đang chơi cờ.","Minh plays chess every Saturday.|Minh chơi cờ vào mỗi thứ Bảy."], a:1},
     {q:"Câu nào diễn tả việc ĐANG XẢY RA LÚC NÓI?", o:["Listen! Hoa is singing in her room.|Nghe kìa! Hoa đang hát trong phòng.","Hoa often sings karaoke at weekends.|Hoa thường hát karaoke vào cuối tuần."], a:0},
-    {q:"Tom ___ in London, but this year he ___ in Hanoi to learn Vietnamese.", vi:"Tom sống ở London, nhưng năm nay bạn ấy đang sống ở Hà Nội để học tiếng Việt.", o:["is living / lives","lives / is living"], a:1},
-    {q:"Dad is cooking dinner this week because Mum is away.", vi:"Tuần này bố nấu cơm vì mẹ đi vắng.", o:["việc tạm thời","sự thật hiển nhiên"], a:0},
+    {note:"Chọn từ đúng điền vào chỗ trống:", q:"Tom ___ in London, but this year he ___ in Hanoi to learn Vietnamese.", vi:"Tom sống ở London, nhưng năm nay bạn ấy đang sống ở Hà Nội để học tiếng Việt.", o:["is living / lives","lives / is living"], a:1},
+    {note:"Câu này diễn tả điều gì?", q:"Dad is cooking dinner this week because Mum is away.", vi:"Tuần này bố nấu cơm vì mẹ đi vắng.", o:["việc tạm thời","sự thật hiển nhiên"], a:0},
     {q:"Thì hiện tại tiếp diễn KHÔNG dùng để diễn tả điều nào?", o:["kế hoạch đã sắp xếp","sự thật hiển nhiên"], a:1},
     {q:"Thì hiện tại đơn KHÔNG dùng để diễn tả điều nào?", o:["lịch trình, thời gian biểu","việc đang xảy ra ngay lúc nói"], a:1},
   ]},
@@ -198,10 +203,13 @@ function render(){
       if(p!==null){ if(j===q.a) cls+=" correct"; else if(j===p) cls+=" wrong"; }
       return `<button class="${cls}" data-q="${i}" data-o="${j}" ${p!==null?"disabled":""}><b>${L[j]}.</b> ${esc(main)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</button>`;
     }).join("");
-    return `<div class="q"><div class="q-head">${i+1}. ${esc(q.q)}</div>
+    const fb = p===null ? "" : p===q.a
+      ? `<div class="fb ok">✓ Chính xác!</div>`
+      : `<div class="fb bad">✗ Chưa đúng. Đáp án đúng: ${L[q.a]}. ${esc(q.o[q.a].split("|")[0])}</div>`;
+    return `<div class="q ${p===null?"":p===q.a?"q-ok":"q-bad"}"><div class="q-head">${i+1}. ${esc(q.q)}</div>
       ${q.vi?`<div class="q-vi">(${esc(q.vi)})</div>`:'<div style="height:8px"></div>'}
       ${q.note?`<div class="q-note">${esc(q.note)}</div>`:""}
-      <div class="opts ${set.four?"four":""}">${opts}</div></div>`;
+      <div class="opts ${set.four?"four":""}">${opts}</div>${fb}</div>`;
   }).join("");
   updateProgress();
 }
