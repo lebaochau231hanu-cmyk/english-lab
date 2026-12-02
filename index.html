@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Châu's English Lab</title>
+<style>
+  :root{--ink:#16181d;--muted:#5b6270;--line:#e7e8ec;--purple:#3b2a9e;
+    --y-bg:#fde68a;--y-ink:#5a3e05;--b-bg:#d6e8fd;--b-ink:#12457d;--g-bg:#cdf0dc;--g-ink:#11593a;--p-bg:#fcdbe5;--p-ink:#8a1d4a;
+    --ok:#1f8a4c;--ok-bg:#dcf5e6;--bad:#c2333f;--bad-bg:#fde2e4}
+  *{box-sizing:border-box}
+  html,body{margin:0;color:var(--ink);font-family:"Inter","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+  body{min-height:100vh;background:
+    radial-gradient(900px 500px at 0% 0%,#fff7d6 0,transparent 60%),
+    radial-gradient(800px 500px at 100% 0%,#fde4ec 0,transparent 60%),
+    radial-gradient(900px 600px at 50% 100%,#e3f6ec 0,transparent 60%),#fbfbfd}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .stripe{display:flex;height:6px}.stripe i{flex:1}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;padding:14px 56px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px;cursor:pointer}
+  .dots{display:flex}.dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px}
+  .sep{width:1px;height:28px;background:var(--line)}
+  .nav{background:none;border:none;font-weight:500;display:flex;gap:8px;align-items:center;padding:0}
+  .nav b{font-weight:700}
+  .spacer{flex:1}
+  .pill-btn{border:2px solid var(--line);border-radius:999px;padding:8px 20px;background:#fff;font-weight:600}
+  .pill-btn.primary{border-color:var(--purple);color:var(--purple);font-weight:700}
+  main{max-width:1240px;margin:0 auto;padding:48px 56px 80px}
+  .tag{display:inline-block;background:#dfeee6;color:#1d4d36;font-weight:700;letter-spacing:2px;font-size:14px;padding:8px 18px;border-radius:999px}
+  h1{font-size:clamp(34px,5.5vw,72px);line-height:1.05;letter-spacing:-2.5px;font-weight:900;margin:22px 0 20px}
+  h1 mark{white-space:nowrap;background:#f6d365;color:#3a2c00;padding:2px 16px;border-radius:14px}
+  .lead{color:var(--muted);font-size:19px;max-width:820px;margin:0 0 40px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .card{border:none;text-align:left;border-radius:28px;padding:44px 34px 38px;box-shadow:0 8px 0 rgba(20,20,40,.08);transition:transform .15s}
+  .card:not(.empty):hover{transform:translateY(-4px)}
+  .card h2{font-size:38px;letter-spacing:-1.2px;margin:0 0 22px;font-weight:800}
+  .card p{margin:0 0 18px;font-size:18px;opacity:.85}
+  .card .more{font-weight:700;font-size:19px}
+  .card.y{background:var(--y-bg);color:var(--y-ink)}.card.b{background:var(--b-bg);color:var(--b-ink)}
+  .card.g{background:var(--g-bg);color:var(--g-ink)}.card.p{background:var(--p-bg);color:var(--p-ink)}
+  .card.empty{cursor:default;opacity:.75}
+  h3{color:var(--purple);font-size:30px;letter-spacing:-1px;margin:56px 0 0}
+  /* practice */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+  .tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+  .tab.active{background:var(--y-bg);border-color:#f2c94c;color:var(--y-ink)}
+  .bar{position:sticky;top:72px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;background:rgba(251,251,253,.92);backdrop-filter:blur(6px)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:16px;box-shadow:0 4px 0 rgba(20,20,40,.05)}
+  .q-head{font-weight:700;font-size:18px}
+  .q-vi{color:var(--muted);margin:2px 0 12px}
+  .q-note{margin:0 0 10px;font-weight:600}
+  .opts{display:grid;gap:10px}.opts.four{grid-template-columns:repeat(4,1fr)}
+  .opt{text-align:left;background:#f6f7f9;border:2px solid transparent;border-radius:14px;padding:11px 14px}
+  .opt:hover:not(:disabled){border-color:#b9c6f5;background:#eef2fe}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#0f5130}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#7b1620}
+  .opt .sub{display:block;color:var(--muted);font-size:14px}
+  .result{background:var(--g-bg);color:var(--g-ink);border-radius:22px;padding:20px 24px;margin-bottom:16px}
+  .hidden{display:none!important}
+  @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.opts.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:700px){
+    header{padding:12px 16px;gap:10px}.brand{font-size:18px}.hide-sm{display:none}
+    main{padding:28px 16px 60px}.cards{grid-template-columns:1fr;gap:18px}.card{padding:30px 26px}
+    .card h2{font-size:30px}.lead{font-size:17px}.opts.four{grid-template-columns:1fr}.bar{top:62px}}
+</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header>
+  <div class="brand" data-go="home"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</div>
+  <span class="sep hide-sm"></span>
+  <button class="nav hide-sm" data-go="home">← Back</button>
+  <span class="sep hide-sm"></span>
+  <button class="nav hide-sm" data-go="practice">ⓘ <b>Khối 6</b></button>
+  <div class="spacer"></div>
+  <button class="pill-btn primary" data-go="practice">✎ Làm bài</button>
+</header>
+<main>
+  <section id="home">
+    <span class="tag">CHÂU'S ENGLISH LAB</span>
+    <h1>Luyện <mark>tiếng Anh</mark></h1>
+    <p class="lead">Chọn một khối để bắt đầu. Làm xong bấm "Xem điểm" để biết mình đúng bao nhiêu câu và xem đáp án.</p>
+    <div class="cards">
+      <button class="card y" data-go="practice"><h2>Khối 6</h2><p>Hiện tại đơn và Hiện tại tiếp diễn</p><span class="more">35 câu →</span></button>
+      <div class="card b empty"><h2>Khối 7</h2><p>Sắp có</p><span class="more">0 bài</span></div>
+      <div class="card g empty"><h2>Khối 8</h2><p>Sắp có</p><span class="more">0 bài</span></div>
+      <div class="card p empty"><h2>Khối 9</h2><p>Sắp có</p><span class="more">0 bài</span></div>
+    </div>
+  </section>
+  <section id="practice" class="hidden">
+    <span class="tag">KHỐI 6</span>
+    <h1>Hiện tại đơn &amp; <mark>tiếp diễn</mark></h1>
+    <div class="tabs">
+      <button class="tab active" data-tab="0">Phần 1: Cách dùng (15 câu)</button>
+      <button class="tab" data-tab="1">Bài 1: Chọn A, B, C, D (20 câu)</button>
+    </div>
+    <div class="bar">
+      <span id="progress" style="color:var(--muted);font-weight:600"></span>
+      <div class="spacer"></div>
+      <button class="pill-btn primary" id="scoreBtn">Xem điểm</button>
+      <button class="pill-btn" id="resetBtn">Làm lại</button>
+    </div>
+    <div id="result" class="result hidden"></div>
+    <div id="questions"></div>
+  </section>
+</main>
+<script>
+const SETS = [
+  { title:"Phần 1: Chọn cách dùng đúng", qs:[
+    {q:"My grandpa gets up at 5 a.m. every day.", vi:"Ông tớ thức dậy lúc 5 giờ sáng mỗi ngày.", o:["thói quen","việc đang xảy ra"], a:0},
+    {q:"The Earth goes around the Sun.", vi:"Trái Đất quay quanh Mặt Trời.", o:["việc tạm thời","sự thật hiển nhiên"], a:1},
+    {q:"Be quiet! The baby is sleeping.", vi:"Trật tự nào! Em bé đang ngủ.", o:["việc đang xảy ra lúc nói","thói quen"], a:0},
+    {q:"My mum works in a hospital.", vi:"Mẹ tớ làm việc ở bệnh viện.", o:["việc tạm thời","tình huống lâu dài"], a:1},
+    {q:"My mum is working in Da Nang this month.", vi:"Tháng này mẹ tớ đang làm việc ở Đà Nẵng.", o:["tình huống lâu dài","tình huống tạm thời"], a:1},
+    {q:"The school bus leaves at 6.30 tomorrow morning.", vi:"Xe buýt của trường khởi hành lúc 6 giờ 30 sáng mai.", o:["lịch trình, thời gian biểu","việc đang xảy ra"], a:0},
+    {q:"We are visiting our grandparents this Sunday. We booked the tickets.", vi:"Chủ nhật này nhà tớ sẽ đi thăm ông bà. Nhà tớ đã đặt vé rồi.", o:["thói quen cuối tuần","kế hoạch đã sắp xếp trong tương lai gần"], a:1},
+    {q:"She lives in Hue, but she is staying with her cousin in Hanoi this week.", vi:"Bạn ấy sống ở Huế, nhưng tuần này bạn ấy đang ở nhà chị họ tại Hà Nội.", note:"Hai vế lần lượt diễn tả:", o:["lâu dài / tạm thời","tạm thời / lâu dài"], a:0},
+    {q:"Lan usually reads comics in the evening, but now she is doing her homework.", vi:"Lan thường đọc truyện tranh vào buổi tối, nhưng bây giờ bạn ấy đang làm bài tập về nhà.", note:"Hai vế lần lượt diễn tả:", o:["việc đang xảy ra / thói quen","thói quen / việc đang xảy ra"], a:1},
+    {q:"Câu nào diễn tả THÓI QUEN?", o:["Minh is playing chess now.|Minh đang chơi cờ.","Minh plays chess every Saturday.|Minh chơi cờ vào mỗi thứ Bảy."], a:1},
+    {q:"Câu nào diễn tả việc ĐANG XẢY RA LÚC NÓI?", o:["Listen! Hoa is singing in her room.|Nghe kìa! Hoa đang hát trong phòng.","Hoa often sings karaoke at weekends.|Hoa thường hát karaoke vào cuối tuần."], a:0},
+    {q:"Tom ___ in London, but this year he ___ in Hanoi to learn Vietnamese.", vi:"Tom sống ở London, nhưng năm nay bạn ấy đang sống ở Hà Nội để học tiếng Việt.", o:["is living / lives","lives / is living"], a:1},
+    {q:"Dad is cooking dinner this week because Mum is away.", vi:"Tuần này bố nấu cơm vì mẹ đi vắng.", o:["việc tạm thời","sự thật hiển nhiên"], a:0},
+    {q:"Thì hiện tại tiếp diễn KHÔNG dùng để diễn tả điều nào?", o:["kế hoạch đã sắp xếp","sự thật hiển nhiên"], a:1},
+    {q:"Thì hiện tại đơn KHÔNG dùng để diễn tả điều nào?", o:["lịch trình, thời gian biểu","việc đang xảy ra ngay lúc nói"], a:1},
+  ]},
+  { title:"Bài 1: Choose the correct answer A, B, C or D", four:true, qs:[
+    {q:"She ______ meat every day.", o:["is eating","eat","eats","eating"], a:2},
+    {q:"The baby ______ at the moment.", o:["is sleeping","sleeps","sleep","sleeping"], a:0},
+    {q:"I ______ to bed every night at 10 p.m.", o:["am going","goes","go","going"], a:2},
+    {q:"Dad ______ TV now.", o:["is watching","watches","watch","are watching"], a:0},
+    {q:"Mother always ______ the dishes.", o:["is washing","washes","wash","washing"], a:1},
+    {q:"Jane ______ a book at the moment.", o:["is reading","reads","read","are reading"], a:0},
+    {q:"She ______ very quickly. Look!", o:["is running","runs","run","running"], a:0},
+    {q:"I ______ my homework every day.", o:["am doing","do","does","doing"], a:1},
+    {q:"______ your brother often play computer games?", o:["Do","Is","Does","Are"], a:2},
+    {q:"Ngan ______ for her exams this week, so she can't go out.", o:["studies","is studying","study","are studying"], a:1},
+    {q:"My sister ______ two cats and a rabbit.", o:["is having","have","has","having"], a:2},
+    {q:"\"What ______ your father do?\" – \"He's a doctor.\"", o:["is","does","do","are"], a:1},
+    {q:"\"What is your father doing?\" – \"He ______ the car.\"", o:["washes","wash","is washing","washing"], a:2},
+    {q:"Khoa ______ his grandparents twice a month.", o:["visit","visits","is visiting","are visiting"], a:1},
+    {q:"Hurry up! Everybody ______ for you.", o:["waits","wait","are waiting","is waiting"], a:3},
+    {q:"Water ______ at 0°C.", o:["freezes","is freezing","freeze","are freezing"], a:0},
+    {q:"We ______ a party next Saturday. Would you like to come?", o:["have","are having","has","is having"], a:1},
+    {q:"Bin ______ like vegetables, but he loves fruit.", o:["don't","isn't","doesn't","not"], a:2},
+    {q:"______ the children swimming in the pool now?", o:["Do","Does","Is","Are"], a:3},
+    {q:"\"How often do you go to the library?\" – \"______\"", o:["I'm going now.","Once a week.","Yes, I do.","At the library."], a:1},
+  ]}
+];
+const L = "ABCD";
+let cur = 0;
+const picks = SETS.map(s => s.qs.map(() => null));
+const $ = id => document.getElementById(id);
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function render(){
+  const set = SETS[cur], box = $("questions");
+  box.innerHTML = set.qs.map((q,i)=>{
+    const p = picks[cur][i];
+    const opts = q.o.map((t,j)=>{
+      const [main,sub] = t.split("|");
+      let cls = "opt";
+      if(p!==null){ if(j===q.a) cls+=" correct"; else if(j===p) cls+=" wrong"; }
+      return `<button class="${cls}" data-q="${i}" data-o="${j}" ${p!==null?"disabled":""}><b>${L[j]}.</b> ${esc(main)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</button>`;
+    }).join("");
+    return `<div class="q"><div class="q-head">${i+1}. ${esc(q.q)}</div>
+      ${q.vi?`<div class="q-vi">(${esc(q.vi)})</div>`:'<div style="height:8px"></div>'}
+      ${q.note?`<div class="q-note">${esc(q.note)}</div>`:""}
+      <div class="opts ${set.four?"four":""}">${opts}</div></div>`;
+  }).join("");
+  updateProgress();
+}
+function updateProgress(){
+  const done = picks[cur].filter(p=>p!==null).length;
+  $("progress").textContent = `Đã làm ${done}/${SETS[cur].qs.length} câu`;
+}
+function showScore(){
+  const set = SETS[cur];
+  const right = set.qs.filter((q,i)=>picks[cur][i]===q.a).length;
+  const done = picks[cur].filter(p=>p!==null).length;
+  const r = $("result");
+  r.classList.remove("hidden");
+  r.innerHTML = `<b style="font-size:20px">Đúng ${right}/${set.qs.length} câu</b>
+    <div>${done<set.qs.length?`Còn ${set.qs.length-done} câu chưa làm. `:""}${right===set.qs.length?"Xuất sắc! 🎉":right>=set.qs.length*0.8?"Giỏi lắm!":"Cố gắng thêm nhé!"}</div>`;
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function go(view){
+  $("home").classList.toggle("hidden", view!=="home");
+  $("practice").classList.toggle("hidden", view!=="practice");
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click", e=>{
+  const opt = e.target.closest(".opt");
+  if(opt && !opt.disabled){ picks[cur][+opt.dataset.q] = +opt.dataset.o; render(); return; }
+  const g = e.target.closest("[data-go]");
+  if(g){ go(g.dataset.go); return; }
+  const t = e.target.closest(".tab");
+  if(t){ cur = +t.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===t)); $("result").classList.add("hidden"); render(); }
+});
+$("scoreBtn").onclick = showScore;
+$("resetBtn").onclick = ()=>{ picks[cur] = picks[cur].map(()=>null); $("result").classList.add("hidden"); render(); };
+render();
+</script>
+</body>
+</html>
