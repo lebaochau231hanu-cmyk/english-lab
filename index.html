@@ -56,11 +56,15 @@
   .opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#0f5130}
   .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#7b1620}
   .opt .sub{display:block;color:var(--muted);font-size:14px}
-  .q.q-ok{background:#effbf3;border-color:#bfe8cd}
-  .q.q-bad{background:#fff2f3;border-color:#f6c9cd}
+  .q{border:none}
+  .q.c0{background:#fff6d6}.q.c1{background:#e6f0fe}.q.c2{background:#efe9fd}.q.c3{background:#ffeedf}
+  .q:not(.q-ok):not(.q-bad) .opt{background:rgba(255,255,255,.75)}
+  .ex{font-weight:500;margin-top:6px;line-height:1.55}
+  .q.q-ok{background:#e3f7ea}
+  .q.q-bad{background:#fde9ea}
   .fb{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:600}
-  .fb.ok{background:var(--ok-bg);color:#145c34}
-  .fb.bad{background:var(--bad-bg);color:#8a1f28}
+  .fb.ok{background:#fff;border-left:5px solid var(--ok);color:#145c34}
+  .fb.bad{background:#fff;border-left:5px solid var(--bad);color:#8a1f28}
   .result{background:var(--g-bg);color:var(--g-ink);border-radius:22px;padding:20px 24px;margin-bottom:16px}
   .who{border:2px solid var(--line);border-radius:999px;padding:8px 18px;background:#fff;font-weight:600;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(22,24,29,.45);display:grid;place-items:center;padding:16px}
@@ -185,6 +189,8 @@ const SETS = [
 // Dán link Web App của Google Apps Script vào đây để gửi kết quả về Google Sheet
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
 const L = "ABCD";
+const EX = [["“every day” (mỗi ngày) cho thấy việc lặp đi lặp lại → đây là thói quen, nên dùng thì hiện tại đơn “gets up”.", "Trái Đất luôn quay quanh Mặt Trời, điều này đúng mãi mãi → sự thật hiển nhiên, dùng hiện tại đơn “goes”. Không phải việc tạm thời.", "“Be quiet!” (Trật tự nào!) cho thấy em bé đang ngủ ngay lúc người nói lên tiếng → việc đang xảy ra lúc nói, dùng hiện tại tiếp diễn “is sleeping”.", "“works” là hiện tại đơn, câu không có mốc thời gian ngắn nào → mẹ làm ở bệnh viện ổn định, lâu dài.", "“this month” (tháng này) + “is working” → mẹ chỉ làm ở Đà Nẵng trong một thời gian ngắn → tình huống tạm thời. So sánh với câu 4: “works” = lâu dài.", "Giờ xe buýt chạy là cố định theo lịch của trường → dùng hiện tại đơn “leaves” để nói lịch trình, dù việc xảy ra vào sáng mai.", "“this Sunday” + “We booked the tickets” (đã đặt vé) → việc đã lên kế hoạch, sắp xếp xong → dùng hiện tại tiếp diễn để nói tương lai gần. Không có “every Sunday” nên không phải thói quen.", "Vế 1 “lives in Hue” (hiện tại đơn) → nơi ở lâu dài. Vế 2 “is staying … this week” (hiện tại tiếp diễn) → chỉ ở tạm trong tuần này. Vậy thứ tự là lâu dài / tạm thời.", "Vế 1 có “usually” (thường) → thói quen. Vế 2 có “now” (bây giờ) + “is doing” → việc đang xảy ra. Vậy thứ tự là thói quen / việc đang xảy ra.", "Câu B có “every Saturday” (mỗi thứ Bảy) + “plays” → việc lặp lại đều đặn = thói quen. Câu A có “now” + “is playing” → việc đang xảy ra.", "Câu A có “Listen!” (Nghe kìa!) + “is singing” → việc đang diễn ra ngay lúc nói. Câu B có “often”, “at weekends” → thói quen.", "Vế 1: London là nơi Tom sống lâu dài → hiện tại đơn “lives”. Vế 2: “this year” → chỉ ở Hà Nội tạm thời trong năm nay → hiện tại tiếp diễn “is living”. Đáp án A bị đảo ngược.", "“this week” + “because Mum is away” (vì mẹ đi vắng) → bố chỉ nấu cơm tạm thời trong tuần này. Đây không phải điều luôn luôn đúng.", "Sự thật hiển nhiên luôn dùng hiện tại đơn (ví dụ “The Earth goes around the Sun”). Hiện tại tiếp diễn thì CÓ dùng cho kế hoạch đã sắp xếp (như câu 7).", "Việc đang xảy ra ngay lúc nói phải dùng hiện tại tiếp diễn (ví dụ “The baby is sleeping”). Hiện tại đơn thì CÓ dùng cho lịch trình (như câu 6)."], ["“every day” → thói quen → hiện tại đơn. Chủ ngữ “She” là ngôi thứ 3 số ít nên động từ thêm -s: eats. “eat” thiếu -s; “is eating” là tiếp diễn; “eating” thiếu trợ động từ.", "“at the moment” (ngay lúc này) → hiện tại tiếp diễn. “The baby” số ít → is sleeping.", "“every night” → thói quen → hiện tại đơn. Chủ ngữ “I” dùng động từ nguyên mẫu: go (không thêm -es).", "“now” → hiện tại tiếp diễn. “Dad” là số ít nên dùng “is”: is watching. “are watching” sai vì “are” dùng cho số nhiều.", "“always” (luôn luôn) → thói quen → hiện tại đơn. “Mother” số ít; “wash” tận cùng -sh nên thêm -es: washes.", "“at the moment” → hiện tại tiếp diễn. “Jane” số ít → is reading.", "“Look!” (Nhìn kìa!) → việc đang diễn ra trước mắt → hiện tại tiếp diễn: is running.", "“every day” → hiện tại đơn. Chủ ngữ “I” → do. “does” chỉ dùng cho he/she/it.", "“often” + động từ nguyên mẫu “play” → câu hỏi hiện tại đơn. “your brother” = he → dùng “Does”. “Is” sai vì “play” không có -ing.", "“this week” + “so she can't go out” → Ngân chỉ bận ôn thi trong tuần này (tạm thời) → hiện tại tiếp diễn: is studying.", "“have” mang nghĩa sở hữu (có) không dùng ở thì tiếp diễn → hiện tại đơn. “My sister” số ít → has.", "Câu hỏi nghề nghiệp: “What do/does + chủ ngữ + do?” (hiện tại đơn). “your father” = he → does.", "Câu hỏi “What is your father doing?” dùng hiện tại tiếp diễn → trả lời cũng dùng hiện tại tiếp diễn: He is washing the car.", "“twice a month” (hai lần một tháng) chỉ tần suất → hiện tại đơn. “Khoa” số ít → visits.", "“Hurry up!” (Nhanh lên!) → mọi người đang đợi ngay lúc nói → hiện tại tiếp diễn. “Everybody” luôn đi với động từ số ít → is waiting (không dùng “are”).", "Nước đóng băng ở 0°C là sự thật khoa học → hiện tại đơn. “Water” là danh từ không đếm được, coi như số ít → freezes.", "“next Saturday” + lời mời “Would you like to come?” → bữa tiệc đã được lên kế hoạch → hiện tại tiếp diễn chỉ tương lai gần. “We” → are having.", "“like” là động từ thường, vế sau “loves” cho thấy câu ở hiện tại đơn → phủ định dùng don't/doesn't. “Bin” = he → doesn't. “isn't” chỉ dùng với động từ “be”.", "“now” + “swimming” (đuôi -ing) → câu hỏi hiện tại tiếp diễn. “the children” số nhiều → Are.", "“How often” hỏi về mức độ thường xuyên → trả lời bằng số lần: Once a week (một tuần một lần). “Yes, I do” trả lời câu hỏi Có/Không; “At the library” trả lời câu hỏi Ở đâu."]];
+SETS.forEach((st,k)=>st.qs.forEach((q,i)=>q.ex=EX[k][i]));
 let student = null, pickedGrade = null;
 try { student = JSON.parse(localStorage.getItem("student")) } catch(e) {}
 let cur = 0;
@@ -205,9 +211,9 @@ function render(){
       return `<button class="${cls}" data-q="${i}" data-o="${j}" ${p!==null?"disabled":""}><b>${L[j]}.</b> ${esc(main)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</button>`;
     }).join("");
     const fb = p===null ? "" : p===q.a
-      ? `<div class="fb ok">✓ Chính xác!</div>`
-      : `<div class="fb bad">✗ Chưa đúng. Đáp án đúng: ${L[q.a]}. ${esc(q.o[q.a].split("|")[0])}</div>`;
-    return `<div class="q ${p===null?"":p===q.a?"q-ok":"q-bad"}"><div class="q-head">${i+1}. ${esc(q.q)}</div>
+      ? `<div class="fb ok"><b>✓ Chính xác!</b><div class="ex">💡 ${esc(q.ex)}</div></div>`
+      : `<div class="fb bad"><b>✗ Chưa đúng. Đáp án đúng: ${L[q.a]}. ${esc(q.o[q.a].split("|")[0])}</div>`.replace("</div>",`</b><div class="ex">💡 ${esc(q.ex)}</div></div>`);
+    return `<div class="q ${p===null?"c"+(i%4):p===q.a?"q-ok":"q-bad"}"><div class="q-head">${i+1}. ${esc(q.q)}</div>
       ${q.vi?`<div class="q-vi">(${esc(q.vi)})</div>`:'<div style="height:8px"></div>'}
       ${q.note?`<div class="q-note">${esc(q.note)}</div>`:""}
       <div class="opts ${set.four?"four":""}">${opts}</div>${fb}</div>`;
