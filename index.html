@@ -137,7 +137,7 @@
     <div class="bar">
       <span id="progress" style="color:var(--muted);font-weight:600"></span>
       <div class="spacer"></div>
-      <button class="pill-btn primary" id="scoreBtn">Xem điểm</button>
+      <button class="pill-btn primary" id="scoreBtn">📤 Nộp bài &amp; xem điểm</button>
       <button class="pill-btn" id="resetBtn">Làm lại</button>
     </div>
     <div id="result" class="result hidden"></div>
@@ -196,6 +196,7 @@ try { student = JSON.parse(localStorage.getItem("student")) } catch(e) {}
 let cur = 0;
 const picks = SETS.map(s => s.qs.map(() => null));
 const sent = SETS.map(() => false);
+let warned = false;
 const $ = id => document.getElementById(id);
 
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -224,6 +225,20 @@ function updateProgress(){
   const done = picks[cur].filter(p=>p!==null).length;
   $("progress").textContent = `Đã làm ${done}/${SETS[cur].qs.length} câu`;
 }
+function submit(){
+  const set = SETS[cur], done = picks[cur].filter(p=>p!==null).length;
+  if(sent[cur]){ showScore(); return; }
+  if(done < set.qs.length && !warned){
+    warned = true;
+    const r = $("result"); r.classList.remove("hidden");
+    r.innerHTML = `<b style="font-size:20px">Em còn ${set.qs.length-done} câu chưa làm</b><div>Làm tiếp nhé, hoặc bấm "Nộp bài & xem điểm" lần nữa để nộp luôn.</div>`;
+    r.scrollIntoView({behavior:"smooth",block:"center"}); return;
+  }
+  sent[cur] = true; warned = false;
+  const right = set.qs.filter((q,i)=>picks[cur][i]===q.a).length;
+  sendResult(right, done); showScore(); updateBtn();
+}
+function updateBtn(){ $("scoreBtn").innerHTML = sent[cur] ? "✓ Đã nộp – xem điểm" : "📤 Nộp bài &amp; xem điểm"; }
 function showScore(){
   const set = SETS[cur];
   const right = set.qs.filter((q,i)=>picks[cur][i]===q.a).length;
@@ -275,20 +290,16 @@ document.addEventListener("click", e=>{
   const opt = e.target.closest(".opt");
   if(opt && !opt.disabled){
     picks[cur][+opt.dataset.q] = +opt.dataset.o; render();
-    if(!sent[cur] && picks[cur].every(x=>x!==null)){
-      sent[cur] = true;
-      const right = SETS[cur].qs.filter((q,i)=>picks[cur][i]===q.a).length;
-      sendResult(right, SETS[cur].qs.length); showScore();
-    }
+    if(!sent[cur] && picks[cur].every(x=>x!==null)) submit();
     return;
   }
   const g = e.target.closest("[data-go]");
   if(g){ go(g.dataset.go); return; }
   const t = e.target.closest(".tab");
-  if(t){ cur = +t.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===t)); $("result").classList.add("hidden"); render(); }
+  if(t){ cur = +t.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===t)); $("result").classList.add("hidden"); warned = false; updateBtn(); render(); }
 });
-$("scoreBtn").onclick = showScore;
-$("resetBtn").onclick = ()=>{ picks[cur] = picks[cur].map(()=>null); sent[cur] = false; $("result").classList.add("hidden"); render(); };
+$("scoreBtn").onclick = submit;
+$("resetBtn").onclick = ()=>{ picks[cur] = picks[cur].map(()=>null); sent[cur] = false; warned = false; updateBtn(); $("result").classList.add("hidden"); render(); };
 render(); showWho(); if(!student) openModal();
 </script>
 </body>
