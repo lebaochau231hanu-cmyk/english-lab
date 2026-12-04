@@ -242,7 +242,24 @@ const SETS2 = [
     {t:"sit → ___", a:[["sits"]], ex:"sit không thuộc nhóm đặc biệt → thêm -s: sits."},
     {t:"tidy → ___", a:[["tidies"]], ex:"tidy kết thúc bằng “dy”: trước y là phụ âm d → đổi y thành i rồi thêm -es: tidies."},
   ]},
-  { tab:"Bài 3: Viết câu (7 câu)", title:"Bài 3. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam. Ví dụ: 1. Nam gets up at 5.45.",
+  { tab:"Bài 3: Chọn đáp án (15 câu)", title:"Bài 3. Choose the correct answer (A, B, C or D).", vi:"Chọn đáp án đúng.", type:"mcq", four:true, qs:[
+    {q:"He ______ football every afternoon.", o:["play", "plays", "plaies", "playes"], a:1, ex:"“every afternoon” = mỗi buổi chiều → thói quen, dùng hiện tại đơn. “He” → thêm s/es. play kết thúc bằng “ay”, trước y là nguyên âm a → chỉ thêm -s: plays."},
+    {q:"She ______ TV every evening.", o:["watch", "watchs", "watches", "watchies"], a:2, ex:"“every evening” = mỗi tối → hiện tại đơn. “She” → thêm s/es. watch kết thúc bằng “ch” → thêm -es: watches."},
+    {q:"He ______ English at school.", o:["studys", "study", "studes", "studies"], a:3, ex:"“at school” = ở trường: việc học diễn ra thường xuyên → hiện tại đơn. study kết thúc bằng “dy”, trước y là phụ âm d → đổi y thành i + es: studies."},
+    {q:"She ______ to school by bus.", o:["gos", "goes", "goies", "go"], a:1, ex:"“by bus” = bằng xe buýt: cách bạn ấy đi học hằng ngày → hiện tại đơn. go kết thúc bằng “o” → thêm -es: goes."},
+    {q:"He ______ books before bedtime.", o:["read", "reads", "reades", "readies"], a:1, ex:"“before bedtime” = trước giờ đi ngủ: thói quen mỗi tối. “He” → read không thuộc nhóm đặc biệt → thêm -s: reads."},
+    {q:"She ______ her hands before meals.", o:["washs", "washies", "washes", "wash"], a:2, ex:"“before meals” = trước bữa ăn: việc làm thường xuyên. wash kết thúc bằng “sh” → thêm -es: washes."},
+    {q:"He ______ to music every day.", o:["listen", "listenes", "listenies", "listens"], a:3, ex:"“every day” = mỗi ngày → hiện tại đơn. “He” → listen không thuộc nhóm đặc biệt → thêm -s: listens."},
+    {q:"She ______ her teeth twice a day.", o:["brush", "brushs", "brushes", "brushies"], a:2, ex:"“twice a day” = hai lần một ngày → thói quen. brush kết thúc bằng “sh” → thêm -es: brushes."},
+    {q:"He ______ his bike at weekends.", o:["fixes", "fixs", "fixies", "fix"], a:0, ex:"“at weekends” = vào cuối tuần → việc lặp lại. fix kết thúc bằng “x” → thêm -es: fixes."},
+    {q:"She ______ English very well.", o:["speak", "speaks", "speakies", "speakes"], a:1, ex:"“very well” = rất giỏi: nói về khả năng lâu dài → hiện tại đơn. “She” → speak thêm -s: speaks."},
+    {q:"He ______ his homework after school.", o:["do", "dos", "doies", "does"], a:3, ex:"“after school” = sau giờ học: việc làm hằng ngày. do kết thúc bằng “o” → thêm -es: does."},
+    {q:"She ______ a lot of beautiful pictures.", o:["carrys", "carry", "carries", "carryes"], a:2, ex:"Chủ ngữ “She” → động từ thêm s/es. carry kết thúc bằng “ry”, trước y là phụ âm r → đổi y thành i + es: carries."},
+    {q:"He ______ breakfast at 7 o'clock.", o:["have", "haves", "has", "haveses"], a:2, ex:"“at 7 o'clock” = lúc 7 giờ: giờ ăn sáng quen thuộc. “have” là động từ đặc biệt: đi với he/she/it thì đổi thành “has”, không thêm -s."},
+    {q:"She ______ when she is sad.", o:["crys", "cries", "cryes", "cry"], a:1, ex:"“when she is sad” = khi bạn ấy buồn: điều thường xảy ra → hiện tại đơn. cry kết thúc bằng “ry”, trước y là phụ âm r → đổi y thành i + es: cries."},
+    {q:"He ______ his grandparents every Sunday.", o:["visits", "visit", "visities", "visites"], a:0, ex:"“every Sunday” = mỗi Chủ nhật → hiện tại đơn. “He” → visit không thuộc nhóm đặc biệt → thêm -s: visits."},
+  ]},
+  { tab:"Bài 4: Viết câu (7 câu)", title:"Bài 4. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam. Ví dụ: 1. Nam gets up at 5.45.",
     intro:[["⏰","5.45 / get up"],["🪥","6.00 / brush teeth"],["🥣","6.15 / have breakfast"],["🚲","6.30 / ride bike to school"],["🏫","7.00 / start lessons"],["🍱","11.30 / have lunch"],["🏸","5.00 p.m. / play badminton"],["📝","7.30 p.m. / do homework"]],
     qs:[
     {n:2, pic:1, t:"He ___.", wide:true, a:[[/^brushes (his )?teeth at 6\.00( am)?$/]], show:["brushes his teeth at 6.00"], ex:"Tranh 2: 6.00 – đánh răng (brush teeth). Nam = he → brush thêm -es: brushes. Nói giờ dùng “at”: He brushes his teeth at 6.00."},
@@ -253,7 +270,7 @@ const SETS2 = [
     {n:7, pic:6, t:"He ___.", wide:true, a:[[/^plays badminton at 5(\.00)?( pm)?$/]], show:["plays badminton at 5.00 p.m."], ex:"Tranh 7: 5.00 chiều – chơi cầu lông (play badminton). play + s → plays (vì trước y là nguyên âm a): He plays badminton at 5.00 p.m."},
     {n:8, pic:7, t:"He ___.", wide:true, a:[[/^does (his )?homework at 7\.30( pm)?$/]], show:["does his homework at 7.30 p.m."], ex:"Tranh 8: 7.30 tối – làm bài tập (do homework). do + es → does: He does his homework at 7.30 p.m."},
   ]},
-  { tab:"Bài 4: don't / doesn't (8 câu)", title:"Bài 4. Write don't or doesn't.", vi:"Điền don't hoặc doesn't.", qs:[
+  { tab:"Bài 5: don't / doesn't (8 câu)", title:"Bài 5. Write don't or doesn't.", vi:"Điền don't hoặc doesn't.", qs:[
     {t:"Mr Jones ___ teach Maths. He teaches Art.", a:[["doesn't"]], ex:"Câu sau “He teaches Art” nghĩa là “Thầy ấy dạy Mỹ thuật” → thầy KHÔNG dạy Toán. “Mr Jones” (thầy Jones) = he → dùng doesn't: Mr Jones doesn't teach Maths."},
     {t:"The children ___ get up late. They get up early.", a:[["don't"]], ex:"Câu sau “They get up early” nghĩa là “Bọn trẻ dậy sớm” → không dậy muộn. “The children” (những đứa trẻ) là số nhiều = they → don't."},
     {t:"I ___ read comics. I read books.", a:[["don't"]], ex:"Câu sau “I read books” nghĩa là “Tớ đọc sách” → không đọc truyện tranh. Chủ ngữ “I” → don't."},
@@ -263,7 +280,7 @@ const SETS2 = [
     {t:"Our school ___ have a swimming pool, but it has a big gym.", a:[["doesn't"]], ex:"Vế sau “but it has a big gym” nghĩa là “nhưng trường có phòng thể dục lớn” → trường KHÔNG có bể bơi. “Our school” = it → doesn't. Chú ý: sau doesn't dùng “have”, không dùng “has”."},
     {t:"My grandparents ___ use smartphones. They read newspapers.", a:[["don't"]], ex:"Câu sau “They read newspapers” nghĩa là “Ông bà đọc báo giấy” → không dùng điện thoại thông minh. “My grandparents” (ông bà) là số nhiều = they → don't."},
   ]},
-  { tab:"Bài 5: Chia động từ (8 câu)", title:"Bài 5. Put the verbs in brackets into the present simple.", vi:"Chia động từ ở thì hiện tại đơn.", qs:[
+  { tab:"Bài 6: Chia động từ (8 câu)", title:"Bài 6. Put the verbs in brackets into the present simple.", vi:"Chia động từ ở thì hiện tại đơn.", qs:[
     {t:"She ___ (walk) to school every morning.", a:[["walks"]], ex:"“every morning” = mỗi sáng → việc làm thường xuyên, dùng hiện tại đơn. Chủ ngữ “She” → walk thêm -s: She walks to school."},
     {t:"I often ___ (have) breakfast at 7 a.m. at home.", a:[["have"]], ex:"“often” = thường thường → hiện tại đơn. Chủ ngữ “I” → động từ giữ nguyên: I often have breakfast."},
     {t:"She ___ (do) aerobics every morning to keep fit.", a:[["does"]], ex:"“every morning … to keep fit” = mỗi sáng … để giữ dáng. Chủ ngữ “She” → do thêm -es: She does aerobics."},
@@ -274,7 +291,7 @@ const SETS2 = [
     {t:"My father ___ (read) the newspaper every morning.", a:[["reads"]], ex:"“every morning” = mỗi sáng → hiện tại đơn. “My father” (bố tớ) = he → read thêm -s: My father reads the newspaper."},
   ]},
 ];
-SETS2.forEach(s=>s.type="fill");
+SETS2.forEach(s=>s.type=s.type||"fill");
 
 // Dán link Web App của Google Apps Script vào đây để gửi kết quả về Google Sheet
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
@@ -336,7 +353,7 @@ function fillHTML(set,q,i,x){
 function render(){
   const set = S(), st = ST();
   let html = "";
-  if(set.type==="fill"){
+  if(set.vi){
     html += `<div class="set-head"><b>${esc(set.title)}</b><div>(${esc(set.vi)})</div>
       ${set.intro?`<div class="pics">${set.intro.map(([e,c],k)=>`<div class="pic"><span>${e}</span>${k+1}. ${esc(c)}</div>`).join("")}</div>`:""}</div>`;
   }
