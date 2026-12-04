@@ -85,6 +85,10 @@
     main{padding:28px 16px 60px}.cards{grid-template-columns:1fr;gap:18px}.card{padding:30px 26px}
     .card h2{font-size:30px}.lead{font-size:17px}.opts.four{grid-template-columns:1fr}.bar{top:62px}}
   .q-n{display:inline-block;min-width:26px}
+  .q.q-ex{background:#f1f0f7;border:2px dashed #c9c4e6;position:relative}
+  .q-ex .opt.correct,.q-ex .blank.ok{background:#e4e0fa;border-color:#7b6fd0;color:var(--purple)}
+  .ex-tag{display:inline-block;background:var(--purple);color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+  .fb.exfb{background:#fff;border-left:5px solid #7b6fd0;color:var(--ink)}
   .q-line{font-size:18px;line-height:2.1}
   .blank{font:inherit;font-weight:600;width:110px;max-width:100%;padding:1px 8px;margin:0 4px;border:none;border-bottom:3px solid #b9c0cc;border-radius:10px 10px 0 0;background:rgba(255,255,255,.85);outline:none;color:var(--ink)}
   .blank.wide{width:min(440px,70vw)}
@@ -212,7 +216,7 @@ SETS.forEach(s=>s.type="mcq");
 SETS[0].tab="Bài 1: Cách dùng (15 câu)"; SETS[1].tab="Bài 2: Chọn A, B, C, D (20 câu)"; SETS[0].title="Bài 1: Chọn cách dùng đúng"; SETS[1].title="Bài 2: Choose the correct answer A, B, C or D";
 const SETS2 = [
   { tab:"Bài 1: To be (10 câu)", title:"Bài 1. Complete the sentences with am, is, are, am not, isn't or aren't.", vi:"Điền dạng đúng của to be.", qs:[
-    {t:"Khoa ___ in class 6C. His best friend, Bin, ___ in 6C, too.", a:[["is"],["is"]], ex:"“His best friend, Bin, ___ in 6C, too” nghĩa là “Bạn thân của cậu ấy, Bin, cũng ở lớp 6C”. Khoa là 1 bạn (= he), Bin cũng là 1 bạn (= he). He đi với “is” → Khoa is … / Bin is …"},
+    {example:true, t:"Khoa ___ in class 6C. His best friend, Bin, ___ in 6C, too.", a:[["is"],["is"]], ex:"“His best friend, Bin, ___ in 6C, too” nghĩa là “Bạn thân của cậu ấy, Bin, cũng ở lớp 6C”. Khoa là 1 bạn (= he), Bin cũng là 1 bạn (= he). He đi với “is” → Khoa is … / Bin is …"},
     {t:"I ___ hungry. I have a big bowl of pho for breakfast every day.", a:[["am not"]], ex:"Câu sau “I have a big bowl of pho for breakfast every day” nghĩa là “Ngày nào tớ cũng ăn sáng một tô phở to”. Ăn no như vậy thì tớ KHÔNG đói → câu phủ định. “I” đi với “am” → I am not hungry."},
     {t:"My parents ___ doctors. They work at Bach Mai Hospital.", a:[["are"]], ex:"Câu sau “They work at Bach Mai Hospital” nghĩa là “Họ làm ở bệnh viện Bạch Mai” → đúng là bác sĩ, nên câu khẳng định. “My parents” (bố mẹ tớ) là 2 người = they → they đi với “are”."},
     {t:"Hanoi ___ the capital of Viet Nam. Ho Chi Minh City ___ the capital.", a:[["is"],["isn't"]], ex:"Hà Nội đúng là thủ đô của Việt Nam → “Hanoi is the capital”. Còn TP. Hồ Chí Minh thì KHÔNG phải thủ đô → câu phủ định “isn't”. Cả hai đều là một thành phố (= it) → dùng is / isn't."},
@@ -223,7 +227,8 @@ const SETS2 = [
     {t:"Penguins ___ birds, but they can't fly.", a:[["are"]], ex:"“but they can't fly” nghĩa là “nhưng chúng không biết bay”. Chữ “but” (nhưng) cho thấy vế trước là khẳng định: chim cánh cụt LÀ loài chim. “Penguins” có -s là số nhiều (= they) → are."},
     {t:"___ Bin and Khoa good at maths? – Yes, they ___.", a:[["are"],["are"]], ex:"Câu hỏi “Bin và Khoa giỏi toán à?”. “Bin and Khoa” là 2 bạn = they → Are Bin and Khoa …? Trả lời “Yes, they ___” → they đi với are: Yes, they are."},
   ]},
-  { tab:"Bài 2: V-s/es (17 câu)", title:"Bài 2. Write the he/she/it form of the verbs.", vi:"Viết dạng động từ với he/she/it. Ví dụ: live → lives", compact:true, qs:[
+  { tab:"Bài 2: V-s/es (17 câu)", title:"Bài 2. Write the he/she/it form of the verbs.", vi:"Viết dạng động từ với he/she/it.", compact:true, qs:[
+    {example:true, t:"live → ___", a:[["lives"]], ex:"live không thuộc nhóm đặc biệt → thêm -s: lives."},
     {t:"play → ___", a:[["plays"]], ex:"play kết thúc bằng “ay”: trước y là nguyên âm a → chỉ thêm -s: plays. (Nhớ: nguyên âm a, e, i, o, u.)"},
     {t:"watch → ___", a:[["watches"]], ex:"watch kết thúc bằng “ch” → thêm -es cho dễ đọc: watches (đọc /ˈwɒtʃɪz/)."},
     {t:"do → ___", a:[["does"]], ex:"do kết thúc bằng “o” → thêm -es: does (đọc /dʌz/)."},
@@ -243,7 +248,7 @@ const SETS2 = [
     {t:"tidy → ___", a:[["tidies"]], ex:"tidy kết thúc bằng “dy”: trước y là phụ âm d → đổi y thành i rồi thêm -es: tidies."},
   ]},
   { tab:"Bài 3: Chọn đáp án (15 câu)", title:"Bài 3. Choose the correct answer (A, B, C or D).", vi:"Chọn đáp án đúng.", type:"mcq", four:true, qs:[
-    {q:"He ______ football every afternoon.", o:["play", "plays", "plaies", "playes"], a:1, ex:"“every afternoon” = mỗi buổi chiều → thói quen, dùng hiện tại đơn. “He” → thêm s/es. play kết thúc bằng “ay”, trước y là nguyên âm a → chỉ thêm -s: plays."},
+    {example:true, q:"He ______ football every afternoon.", o:["play", "plays", "plaies", "playes"], a:1, ex:"“every afternoon” = mỗi buổi chiều → thói quen, dùng hiện tại đơn. “He” → thêm s/es. play kết thúc bằng “ay”, trước y là nguyên âm a → chỉ thêm -s: plays."},
     {q:"She ______ TV every evening.", o:["watch", "watchs", "watches", "watchies"], a:2, ex:"“every evening” = mỗi tối → hiện tại đơn. “She” → thêm s/es. watch kết thúc bằng “ch” → thêm -es: watches."},
     {q:"He ______ English at school.", o:["studys", "study", "studes", "studies"], a:3, ex:"“at school” = ở trường: việc học diễn ra thường xuyên → hiện tại đơn. study kết thúc bằng “dy”, trước y là phụ âm d → đổi y thành i + es: studies."},
     {q:"She ______ to school by bus.", o:["gos", "goes", "goies", "go"], a:1, ex:"“by bus” = bằng xe buýt: cách bạn ấy đi học hằng ngày → hiện tại đơn. go kết thúc bằng “o” → thêm -es: goes."},
@@ -259,9 +264,10 @@ const SETS2 = [
     {q:"She ______ when she is sad.", o:["crys", "cries", "cryes", "cry"], a:1, ex:"“when she is sad” = khi bạn ấy buồn: điều thường xảy ra → hiện tại đơn. cry kết thúc bằng “ry”, trước y là phụ âm r → đổi y thành i + es: cries."},
     {q:"He ______ his grandparents every Sunday.", o:["visits", "visit", "visities", "visites"], a:0, ex:"“every Sunday” = mỗi Chủ nhật → hiện tại đơn. “He” → visit không thuộc nhóm đặc biệt → thêm -s: visits."},
   ]},
-  { tab:"Bài 4: Viết câu (7 câu)", title:"Bài 4. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam. Ví dụ: 1. Nam gets up at 5.45.",
+  { tab:"Bài 4: Viết câu (7 câu)", title:"Bài 4. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam.",
     intro:[["⏰","5.45 / get up"],["🪥","6.00 / brush teeth"],["🥣","6.15 / have breakfast"],["🚲","6.30 / ride bike to school"],["🏫","7.00 / start lessons"],["🍱","11.30 / have lunch"],["🏸","5.00 p.m. / play badminton"],["📝","7.30 p.m. / do homework"]],
     qs:[
+    {example:true, n:1, pic:0, t:"Nam ___.", wide:true, a:[[/^gets up at 5\.45( am)?$/]], show:["gets up at 5.45"], ex:"Tranh 1: 5.45 – thức dậy (get up). Nam = he → get thêm -s: gets. Nói giờ dùng “at”: Nam gets up at 5.45."},
     {n:2, pic:1, t:"He ___.", wide:true, a:[[/^brushes (his )?teeth at 6\.00( am)?$/]], show:["brushes his teeth at 6.00"], ex:"Tranh 2: 6.00 – đánh răng (brush teeth). Nam = he → brush thêm -es: brushes. Nói giờ dùng “at”: He brushes his teeth at 6.00."},
     {n:3, pic:2, t:"He ___.", wide:true, a:[[/^has (his |a )?breakfast at 6\.15( am)?$/]], show:["has breakfast at 6.15"], ex:"Tranh 3: 6.15 – ăn sáng (have breakfast). Với he/she/it, “have” đổi thành “has” (không viết “haves”): He has breakfast at 6.15."},
     {n:4, pic:3, t:"He ___.", wide:true, a:[[/^(rides (his |a )?bike to school|goes to school by bike|cycles to school) at 6\.30( am)?$/]], show:["rides his bike to school at 6.30"], ex:"Tranh 4: 6.30 – đạp xe đến trường (ride bike to school). ride + s → rides: He rides his bike to school at 6.30. (Cũng có thể viết: He goes to school by bike at 6.30.)"},
@@ -271,7 +277,7 @@ const SETS2 = [
     {n:8, pic:7, t:"He ___.", wide:true, a:[[/^does (his )?homework at 7\.30( pm)?$/]], show:["does his homework at 7.30 p.m."], ex:"Tranh 8: 7.30 tối – làm bài tập (do homework). do + es → does: He does his homework at 7.30 p.m."},
   ]},
   { tab:"Bài 5: don't / doesn't (8 câu)", title:"Bài 5. Write don't or doesn't.", vi:"Điền don't hoặc doesn't.", qs:[
-    {t:"Mr Jones ___ teach Maths. He teaches Art.", a:[["doesn't"]], ex:"Câu sau “He teaches Art” nghĩa là “Thầy ấy dạy Mỹ thuật” → thầy KHÔNG dạy Toán. “Mr Jones” (thầy Jones) = he → dùng doesn't: Mr Jones doesn't teach Maths."},
+    {example:true, t:"Mr Jones ___ teach Maths. He teaches Art.", a:[["doesn't"]], ex:"Câu sau “He teaches Art” nghĩa là “Thầy ấy dạy Mỹ thuật” → thầy KHÔNG dạy Toán. “Mr Jones” (thầy Jones) = he → dùng doesn't: Mr Jones doesn't teach Maths."},
     {t:"The children ___ get up late. They get up early.", a:[["don't"]], ex:"Câu sau “They get up early” nghĩa là “Bọn trẻ dậy sớm” → không dậy muộn. “The children” (những đứa trẻ) là số nhiều = they → don't."},
     {t:"I ___ read comics. I read books.", a:[["don't"]], ex:"Câu sau “I read books” nghĩa là “Tớ đọc sách” → không đọc truyện tranh. Chủ ngữ “I” → don't."},
     {t:"It ___ snow in summer. It snows in winter.", a:[["doesn't"]], ex:"Câu sau “It snows in winter” nghĩa là “Tuyết rơi vào mùa đông” → mùa hè thì không có tuyết. Chủ ngữ “It” → doesn't."},
@@ -281,7 +287,7 @@ const SETS2 = [
     {t:"My grandparents ___ use smartphones. They read newspapers.", a:[["don't"]], ex:"Câu sau “They read newspapers” nghĩa là “Ông bà đọc báo giấy” → không dùng điện thoại thông minh. “My grandparents” (ông bà) là số nhiều = they → don't."},
   ]},
   { tab:"Bài 6: Chia động từ (8 câu)", title:"Bài 6. Put the verbs in brackets into the present simple.", vi:"Chia động từ ở thì hiện tại đơn.", qs:[
-    {t:"She ___ (walk) to school every morning.", a:[["walks"]], ex:"“every morning” = mỗi sáng → việc làm thường xuyên, dùng hiện tại đơn. Chủ ngữ “She” → walk thêm -s: She walks to school."},
+    {example:true, t:"She ___ (walk) to school every morning.", a:[["walks"]], ex:"“every morning” = mỗi sáng → việc làm thường xuyên, dùng hiện tại đơn. Chủ ngữ “She” → walk thêm -s: She walks to school."},
     {t:"I often ___ (have) breakfast at 7 a.m. at home.", a:[["have"]], ex:"“often” = thường thường → hiện tại đơn. Chủ ngữ “I” → động từ giữ nguyên: I often have breakfast."},
     {t:"She ___ (do) aerobics every morning to keep fit.", a:[["does"]], ex:"“every morning … to keep fit” = mỗi sáng … để giữ dáng. Chủ ngữ “She” → do thêm -es: She does aerobics."},
     {t:"Nga ___ (like) playing basketball very much.", a:[["likes"]], ex:"“very much” = rất nhiều: Nga rất thích chơi bóng rổ. “Nga” là 1 bạn nữ = she → like thêm -s: Nga likes playing basketball."},
@@ -306,15 +312,18 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 
 let student = null, pickedGrade = null, view = "home", bi = 0, cur = 0, warned = false;
 try { student = JSON.parse(localStorage.getItem("student")) } catch(e) {}
-const blankState = q => ({v:[], res:null});
-const state = BOXES.map(b=>b.sets.map(s=>s.qs.map(q=>s.type==="mcq"?null:blankState(q))));
+/* Câu có example:true là câu mẫu: hiện sẵn đáp án, không tính điểm */
+const initQ = (s,q) => q.example ? (s.type==="mcq" ? q.a : {v:(q.show||q.a.map(x=>x[0])).slice(), res:q.a.map(()=>true)}) : (s.type==="mcq" ? null : {v:[], res:null});
+const initSet = s => s.qs.map(q=>initQ(s,q));
+const state = BOXES.map(b=>b.sets.map(initSet));
+const live = s => s.qs.map((q,i)=>i).filter(i=>!s.qs[i].example);
 const sent = BOXES.map(b=>b.sets.map(()=>false));
 const S = () => BOXES[bi].sets[cur];
 const ST = () => state[bi][cur];
 const nBlanks = q => q.t.split("___").length-1;
 const isDone = (s,x) => s.type==="mcq" ? x!==null : x.res!==null;
 const isRight = (s,q,x) => s.type==="mcq" ? x===q.a : !!x.res && x.res.every(Boolean);
-const totalQs = BOXES.reduce((n,b)=>n+b.sets.reduce((m,s)=>m+s.qs.length,0),0);
+const totalQs = BOXES.reduce((n,b)=>n+b.sets.reduce((m,s)=>m+live(s).length,0),0);
 
 /* So đáp án: không phân biệt hoa/thường, isn't = is not, 6:00 = 6.00, p.m. = pm */
 function norm(s){
@@ -360,6 +369,9 @@ function render(){
   const cards = set.qs.map((q,i)=>{
     const x = st[i], done = isDone(set,x), right = done && isRight(set,q,x);
     let fb = "";
+    if(q.example){
+      return `<div class="q q-ex" id="q${i}"><span class="ex-tag">Ví dụ</span>${set.type==="mcq"?mcqHTML(set,q,i,x):fillHTML(set,q,i,x)}<div class="fb exfb"><div class="ex">💡 ${esc(q.ex)}</div></div></div>`;
+    }
     if(done){
       const ansTxt = set.type==="mcq" ? `${L[q.a]}. ${esc(q.o[q.a].split("|")[0])}` : esc(showAns(q));
       fb = right ? `<div class="fb ok"><b>✓ Chính xác! +1 điểm</b><div class="ex">💡 ${esc(q.ex)}</div></div>`
@@ -372,9 +384,11 @@ function render(){
   updateProgress();
 }
 function updateProgress(){
-  const set = S(), done = ST().filter(x=>isDone(set,x)).length;
-  $("progress").textContent = `Đã làm ${done}/${set.qs.length} câu`;
+  const set = S(), L2 = live(set), done = L2.filter(i=>isDone(set,ST()[i])).length;
+  $("progress").textContent = `Đã làm ${done}/${L2.length} câu`;
 }
+const countRight = set => live(set).filter(i=>isDone(set,ST()[i]) && isRight(set,set.qs[i],ST()[i])).length;
+const countDone = set => live(set).filter(i=>isDone(set,ST()[i])).length;
 
 /* ---------- Kiểm tra câu điền ---------- */
 function checkQ(i, silent, focusTo, B=bi, C=cur){
@@ -391,31 +405,29 @@ function checkQ(i, silent, focusTo, B=bi, C=cur){
 }
 function afterAnswer(){
   const set = S();
-  if(!sent[bi][cur] && ST().every(x=>isDone(set,x))) submit();
+  if(!sent[bi][cur] && countDone(set)===live(set).length) submit();
 }
 
 /* ---------- Nộp bài ---------- */
 function submit(){
   const set = S();
   if(sent[bi][cur]){ showScore(); return; }
-  const done = ST().filter(x=>isDone(set,x)).length;
-  if(done < set.qs.length && !warned){
+  const done = countDone(set), n = live(set).length;
+  if(done < n && !warned){
     warned = true;
     const r = $("result"); r.classList.remove("hidden");
-    r.innerHTML = `<b style="font-size:20px">Em còn ${set.qs.length-done} câu chưa làm</b><div>Làm tiếp nhé, hoặc bấm "Nộp bài & xem điểm" lần nữa để nộp luôn.</div>`;
+    r.innerHTML = `<b style="font-size:20px">Em còn ${n-done} câu chưa làm</b><div>Làm tiếp nhé, hoặc bấm "Nộp bài & xem điểm" lần nữa để nộp luôn.</div>`;
     r.scrollIntoView({behavior:"smooth",block:"center"}); return;
   }
   if(set.type==="fill") set.qs.forEach((q,i)=>{ const x=ST()[i]; if(x.res===null && document.querySelector(`.blank[data-q="${i}"]`) && [...document.querySelectorAll(`.blank[data-q="${i}"]`)].some(b=>b.value.trim())) checkQ(i,true); });
   sent[bi][cur] = true; warned = false;
-  const right = set.qs.filter((q,i)=>isDone(set,ST()[i]) && isRight(set,q,ST()[i])).length;
-  sendResult(right, ST().filter(x=>isDone(set,x)).length);
+  sendResult(countRight(set), countDone(set));
   render(); showScore(); updateBtn();
 }
 function updateBtn(){ $("scoreBtn").innerHTML = sent[bi][cur] ? "✓ Đã nộp – xem điểm" : "📤 Nộp bài &amp; xem điểm"; }
 function showScore(){
   const set = S();
-  const right = set.qs.filter((q,i)=>isDone(set,ST()[i]) && isRight(set,q,ST()[i])).length;
-  const done = ST().filter(x=>isDone(set,x)).length, n = set.qs.length;
+  const right = countRight(set), done = countDone(set), n = live(set).length;
   const r = $("result"); r.classList.remove("hidden");
   r.innerHTML = `<b style="font-size:20px">Điểm: ${right}/${n} (đúng ${right} câu)</b>
     <div>${done<n?`Còn ${n-done} câu chưa làm. `:""}${right===n?"Xuất sắc! 🎉":right>=n*0.8?"Giỏi lắm!":"Cố gắng thêm nhé!"}</div>`;
@@ -424,9 +436,9 @@ function showScore(){
 function sendResult(right, done){
   if(!SHEET_URL || !student) return;
   const set = S();
-  const wrong = set.qs.map((q,i)=>isDone(set,ST()[i]) && !isRight(set,q,ST()[i]) ? (q.n||i+1) : null).filter(Boolean).join(", ");
+  const wrong = live(set).filter(i=>isDone(set,ST()[i]) && !isRight(set,set.qs[i],ST()[i])).map(i=>set.qs[i].n||i+1).join(", ");
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({name:student.name,grade:student.grade,part:`${BOXES[bi].title} – ${set.title}`,score:right,total:set.qs.length,done,wrong})}).catch(()=>{});
+    body:JSON.stringify({name:student.name,grade:student.grade,part:`${BOXES[bi].title} – ${set.title}`,score:right,total:live(set).length,done,wrong})}).catch(()=>{});
 }
 
 /* ---------- Tên & khối ---------- */
@@ -463,7 +475,7 @@ function go(v){
 }
 function renderBoxes(){
   $("boxes").innerHTML = BOXES.map((b,i)=>{
-    const n = b.sets.reduce((m,s)=>m+s.qs.length,0);
+    const n = b.sets.reduce((m,s)=>m+live(s).length,0);
     return `<button class="card ${b.color} box-card" data-box="${i}"><h2 style="font-size:30px">${esc(b.title)}</h2><p>${esc(b.desc)}</p><span class="more">${b.sets.length} bài · ${n} câu →</span></button>`;
   }).join("");
   $("g6desc").textContent = BOXES.map(b=>b.title).join(" · ");
@@ -472,7 +484,7 @@ function renderBoxes(){
 function openBox(i){
   bi = i; cur = 0; warned = false;
   $("pTitle").innerHTML = BOXES[bi].html;
-  $("tabs").innerHTML = BOXES[bi].sets.map((s,k)=>`<button class="tab ${k===0?"active":""}" data-tab="${k}">${esc(s.tab)}</button>`).join("");
+  $("tabs").innerHTML = BOXES[bi].sets.map((s,k)=>`<button class="tab ${k===0?"active":""}" data-tab="${k}">${esc(s.tab.replace(/\(\d+ câu\)/, `(${live(s).length} câu)`))}</button>`).join("");
   $("result").classList.add("hidden"); updateBtn(); render(); go("practice");
 }
 $("backBtn").onclick = ()=> go(view==="practice" ? "grade6" : "home");
@@ -510,7 +522,7 @@ document.addEventListener("focusout", e=>{
 $("scoreBtn").onclick = submit;
 $("resetBtn").onclick = ()=>{
   const set = S();
-  state[bi][cur] = set.qs.map(q=>set.type==="mcq"?null:blankState(q));
+  state[bi][cur] = initSet(set);
   sent[bi][cur] = false; warned = false; updateBtn(); $("result").classList.add("hidden"); render();
 };
 renderBoxes(); showWho(); if(!student) openModal();
