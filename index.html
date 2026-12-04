@@ -85,6 +85,14 @@
     main{padding:28px 16px 60px}.cards{grid-template-columns:1fr;gap:18px}.card{padding:30px 26px}
     .card h2{font-size:30px}.lead{font-size:17px}.opts.four{grid-template-columns:1fr}.bar{top:62px}}
   .q-n{display:inline-block;min-width:26px}
+  .guide{margin-top:14px;background:#fffbea;border:2px solid #f6e3a1;border-radius:18px;padding:4px 18px;color:var(--ink)}
+  .guide summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 0;color:var(--y-ink)}
+  .guide-body{padding-bottom:12px;overflow-x:auto}
+  .guide table{border-collapse:separate;border-spacing:0;width:100%;margin:4px 0 10px;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+  .guide th{background:#fde68a;color:var(--y-ink);text-align:left;padding:8px 12px}
+  .guide td{padding:8px 12px;border-top:1px solid #f3ecd0;vertical-align:top}
+  .guide p{margin:8px 0;font-size:15px}
+  .guide .warn{color:#8a1f28}.guide .tip{color:var(--g-ink)}
   .q.q-ex{background:#f1f0f7;border:2px dashed #c9c4e6;position:relative}
   .q-ex .opt.correct,.q-ex .blank.ok{background:#e4e0fa;border-color:#7b6fd0;color:var(--purple)}
   .ex-tag{display:inline-block;background:var(--purple);color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;padding:2px 10px;border-radius:999px;margin-bottom:8px}
@@ -98,7 +106,7 @@
   .blank:disabled{opacity:1;-webkit-text-fill-color:currentColor}
   .set-head{background:#fff;border-radius:22px;padding:18px 22px;margin-bottom:16px;border:1px solid var(--line)}
   .set-head b{font-size:18px}.set-head>div{color:var(--muted)}
-  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
   .qgrid .q{margin:0;padding:16px 18px}
   .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
   .pic{background:#f6f7f9;border-radius:16px;padding:10px;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
@@ -298,6 +306,41 @@ const SETS2 = [
   ]},
 ];
 SETS2.forEach(s=>s.type=s.type||"fill");
+/* Phần lý thuyết nhanh hiện trên đầu bài (bấm để thu gọn / mở rộng) */
+const GUIDES = {
+  0: {t:"Động từ TO BE (am / is / are)", h:`
+    <table><tr><th>Chủ ngữ</th><th>Khẳng định</th><th>Phủ định</th></tr>
+    <tr><td>I</td><td><b>am</b></td><td><b>am not</b></td></tr>
+    <tr><td>He / She / It / 1 người, 1 vật <i>(Khoa, my cat…)</i></td><td><b>is</b></td><td>is not = <b>isn't</b></td></tr>
+    <tr><td>You / We / They / nhiều người, nhiều vật <i>(my parents, penguins…)</i></td><td><b>are</b></td><td>are not = <b>aren't</b></td></tr></table>
+    <p><b>Câu hỏi:</b> đưa to be lên đầu câu → <i>Is your school near the river?</i><br>
+    <b>Trả lời ngắn:</b> <i>Yes, I am. / No, it isn't. / Yes, they are.</i></p>
+    <p class="warn">⚠️ Trả lời "Yes" thì <b>không viết tắt</b>: viết <i>Yes, I am</i>, không viết <s>Yes, I'm</s>.</p>
+    <p class="tip">💡 <b>Mẹo:</b> đọc cả câu phía sau để biết nên dùng khẳng định hay phủ định.</p>`},
+  1: {t:"Thêm -s / -es cho động từ (với He / She / It)", h:`
+    <table><tr><th>Động từ kết thúc bằng</th><th>Cách thêm</th><th>Ví dụ</th></tr>
+    <tr><td>-o, -s, -ss, -sh, -ch, -x</td><td><b>+ es</b></td><td>go → goes, miss → misses, wash → washes, watch → watches, fix → fixes</td></tr>
+    <tr><td>phụ âm + y</td><td><b>bỏ y, thêm ies</b></td><td>fly → flies, study → studies, tidy → tidies</td></tr>
+    <tr><td>nguyên âm (a, e, i, o, u) + y</td><td><b>+ s</b></td><td>play → plays, buy → buys</td></tr>
+    <tr><td>các trường hợp còn lại</td><td><b>+ s</b></td><td>read → reads, work → works</td></tr>
+    <tr><td>⚠️ Đặc biệt</td><td colspan="2"><b>have → has</b></td></tr></table>
+    <p class="tip">💡 <b>Mẹo nhớ nhóm thêm -es:</b> "<b>Ô</b> <b>S</b>ao <b>Sh</b>ổ <b>Ch</b>ạy <b>X</b>e" (o, s, sh, ch, x).</p>`},
+  4: {t:"Phủ định: don't / doesn't", h:`
+    <table><tr><th>Chủ ngữ</th><th>Phủ định</th></tr>
+    <tr><td>I / You / We / They / số nhiều</td><td><b>don't</b> + động từ nguyên mẫu</td></tr>
+    <tr><td>He / She / It / số ít</td><td><b>doesn't</b> + động từ nguyên mẫu</td></tr></table>
+    <p class="warn">⚠️ Sau don't / doesn't, động từ <b>không thêm s/es</b>:<br>✔ <i>He doesn't like fish.</i> &nbsp; ✘ <s>He doesn't likes fish.</s></p>`},
+  5: {t:"Thì hiện tại đơn: công thức tổng hợp", h:`
+    <table><tr><th></th><th>I / You / We / They</th><th>He / She / It</th></tr>
+    <tr><td><b>(+) Khẳng định</b></td><td>I <b>play</b></td><td>She <b>plays</b></td></tr>
+    <tr><td><b>(−) Phủ định</b></td><td>I <b>don't play</b></td><td>She <b>doesn't play</b></td></tr>
+    <tr><td><b>(?) Câu hỏi</b></td><td><b>Do</b> you <b>play</b>…?</td><td><b>Does</b> she <b>play</b>…?</td></tr>
+    <tr><td><b>Hỏi có từ để hỏi</b></td><td>What time <b>do</b> you <b>have</b> lunch?</td><td>What time <b>does</b> she <b>have</b> lunch?</td></tr></table>
+    <p><b>Dấu hiệu nhận biết:</b> every day / every morning / every Sunday, always, usually, often, sometimes, never, once a week, twice a day…</p>
+    <p class="tip">💡 <b>Quy tắc vàng:</b> chỉ thêm s/es ở <b>câu khẳng định với He / She / It</b>. Khi đã có <i>does</i> hoặc <i>doesn't</i> thì động từ trở về <b>nguyên mẫu</b>.</p>`},
+};
+Object.entries(GUIDES).forEach(([k,g])=>SETS2[+k].guide=g);
+
 
 // Dán link Web App của Google Apps Script vào đây để gửi kết quả về Google Sheet
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
@@ -364,6 +407,7 @@ function render(){
   let html = "";
   if(set.vi){
     html += `<div class="set-head"><b>${esc(set.title)}</b><div>(${esc(set.vi)})</div>
+      ${set.guide?`<details class="guide" open><summary>📘 Lý thuyết nhanh: ${esc(set.guide.t)}</summary><div class="guide-body">${set.guide.h}</div></details>`:""}
       ${set.intro?`<div class="pics">${set.intro.map(([e,c],k)=>`<div class="pic"><span>${e}</span>${k+1}. ${esc(c)}</div>`).join("")}</div>`:""}</div>`;
   }
   const cards = set.qs.map((q,i)=>{
