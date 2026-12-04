@@ -41,8 +41,8 @@
   .card.empty{cursor:default;opacity:.75}
   h3{color:var(--purple);font-size:30px;letter-spacing:-1px;margin:56px 0 0}
   /* practice */
-  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
-  .tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+  .tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px}
   .tab.active{background:var(--y-bg);border-color:#f2c94c;color:var(--y-ink)}
   .bar{position:sticky;top:72px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;background:rgba(251,251,253,.92);backdrop-filter:blur(6px)}
   .q{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:16px;box-shadow:0 4px 0 rgba(20,20,40,.05)}
@@ -85,14 +85,13 @@
     main{padding:28px 16px 60px}.cards{grid-template-columns:1fr;gap:18px}.card{padding:30px 26px}
     .card h2{font-size:30px}.lead{font-size:17px}.opts.four{grid-template-columns:1fr}.bar{top:62px}}
   .q-n{display:inline-block;min-width:26px}
-  .q-line{font-size:18px;line-height:2.3}
-  .blank{font:inherit;font-weight:600;width:130px;max-width:100%;padding:4px 10px;margin:0 4px;border:none;border-bottom:3px solid #b9c0cc;border-radius:10px 10px 0 0;background:rgba(255,255,255,.85);outline:none;color:var(--ink)}
-  .blank.wide{width:min(520px,70vw)}
+  .q-line{font-size:18px;line-height:2.1}
+  .blank{font:inherit;font-weight:600;width:110px;max-width:100%;padding:1px 8px;margin:0 4px;border:none;border-bottom:3px solid #b9c0cc;border-radius:10px 10px 0 0;background:rgba(255,255,255,.85);outline:none;color:var(--ink)}
+  .blank.wide{width:min(440px,70vw)}
   .blank:focus{border-bottom-color:var(--purple);background:#fff}
   .blank.ok{border-bottom-color:var(--ok);background:var(--ok-bg);color:#0f5130}
   .blank.bad{border-bottom-color:var(--bad);background:var(--bad-bg);color:#7b1620;text-decoration:line-through}
   .blank:disabled{opacity:1;-webkit-text-fill-color:currentColor}
-  .check{margin-top:10px;padding:6px 18px}
   .set-head{background:#fff;border-radius:22px;padding:18px 22px;margin-bottom:16px;border:1px solid var(--line)}
   .set-head b{font-size:18px}.set-head>div{color:var(--muted)}
   .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -210,7 +209,7 @@ const SETS = [
 const EX = [["“every day” (mỗi ngày) cho thấy việc lặp đi lặp lại → đây là thói quen, nên dùng thì hiện tại đơn “gets up”.", "Trái Đất luôn quay quanh Mặt Trời, điều này đúng mãi mãi → sự thật hiển nhiên, dùng hiện tại đơn “goes”. Không phải việc tạm thời.", "“Be quiet!” (Trật tự nào!) cho thấy em bé đang ngủ ngay lúc người nói lên tiếng → việc đang xảy ra lúc nói, dùng hiện tại tiếp diễn “is sleeping”.", "“works” là hiện tại đơn, câu không có mốc thời gian ngắn nào → mẹ làm ở bệnh viện ổn định, lâu dài.", "“this month” (tháng này) + “is working” → mẹ chỉ làm ở Đà Nẵng trong một thời gian ngắn → tình huống tạm thời. So sánh với câu 4: “works” = lâu dài.", "Giờ xe buýt chạy là cố định theo lịch của trường → dùng hiện tại đơn “leaves” để nói lịch trình, dù việc xảy ra vào sáng mai.", "“this Sunday” + “We booked the tickets” (đã đặt vé) → việc đã lên kế hoạch, sắp xếp xong → dùng hiện tại tiếp diễn để nói tương lai gần. Không có “every Sunday” nên không phải thói quen.", "Vế 1 “lives in Hue” (hiện tại đơn) → nơi ở lâu dài. Vế 2 “is staying … this week” (hiện tại tiếp diễn) → chỉ ở tạm trong tuần này. Vậy thứ tự là lâu dài / tạm thời.", "Vế 1 có “usually” (thường) → thói quen. Vế 2 có “now” (bây giờ) + “is doing” → việc đang xảy ra. Vậy thứ tự là thói quen / việc đang xảy ra.", "Câu B có “every Saturday” (mỗi thứ Bảy) + “plays” → việc lặp lại đều đặn = thói quen. Câu A có “now” + “is playing” → việc đang xảy ra.", "Câu A có “Listen!” (Nghe kìa!) + “is singing” → việc đang diễn ra ngay lúc nói. Câu B có “often”, “at weekends” → thói quen.", "Vế 1: London là nơi Tom sống lâu dài → hiện tại đơn “lives”. Vế 2: “this year” → chỉ ở Hà Nội tạm thời trong năm nay → hiện tại tiếp diễn “is living”. Đáp án A bị đảo ngược.", "“this week” + “because Mum is away” (vì mẹ đi vắng) → bố chỉ nấu cơm tạm thời trong tuần này. Đây không phải điều luôn luôn đúng.", "Sự thật hiển nhiên luôn dùng hiện tại đơn (ví dụ “The Earth goes around the Sun”). Hiện tại tiếp diễn thì CÓ dùng cho kế hoạch đã sắp xếp (như câu 7).", "Việc đang xảy ra ngay lúc nói phải dùng hiện tại tiếp diễn (ví dụ “The baby is sleeping”). Hiện tại đơn thì CÓ dùng cho lịch trình (như câu 6)."], ["“every day” → thói quen → hiện tại đơn. Chủ ngữ “She” là ngôi thứ 3 số ít nên động từ thêm -s: eats. “eat” thiếu -s; “is eating” là tiếp diễn; “eating” thiếu trợ động từ.", "“at the moment” (ngay lúc này) → hiện tại tiếp diễn. “The baby” số ít → is sleeping.", "“every night” → thói quen → hiện tại đơn. Chủ ngữ “I” dùng động từ nguyên mẫu: go (không thêm -es).", "“now” → hiện tại tiếp diễn. “Dad” là số ít nên dùng “is”: is watching. “are watching” sai vì “are” dùng cho số nhiều.", "“always” (luôn luôn) → thói quen → hiện tại đơn. “Mother” số ít; “wash” tận cùng -sh nên thêm -es: washes.", "“at the moment” → hiện tại tiếp diễn. “Jane” số ít → is reading.", "“Look!” (Nhìn kìa!) → việc đang diễn ra trước mắt → hiện tại tiếp diễn: is running.", "“every day” → hiện tại đơn. Chủ ngữ “I” → do. “does” chỉ dùng cho he/she/it.", "“often” + động từ nguyên mẫu “play” → câu hỏi hiện tại đơn. “your brother” = he → dùng “Does”. “Is” sai vì “play” không có -ing.", "“this week” + “so she can't go out” → Ngân chỉ bận ôn thi trong tuần này (tạm thời) → hiện tại tiếp diễn: is studying.", "“have” mang nghĩa sở hữu (có) không dùng ở thì tiếp diễn → hiện tại đơn. “My sister” số ít → has.", "Câu hỏi nghề nghiệp: “What do/does + chủ ngữ + do?” (hiện tại đơn). “your father” = he → does.", "Câu hỏi “What is your father doing?” dùng hiện tại tiếp diễn → trả lời cũng dùng hiện tại tiếp diễn: He is washing the car.", "“twice a month” (hai lần một tháng) chỉ tần suất → hiện tại đơn. “Khoa” số ít → visits.", "“Hurry up!” (Nhanh lên!) → mọi người đang đợi ngay lúc nói → hiện tại tiếp diễn. “Everybody” luôn đi với động từ số ít → is waiting (không dùng “are”).", "Nước đóng băng ở 0°C là sự thật khoa học → hiện tại đơn. “Water” là danh từ không đếm được, coi như số ít → freezes.", "“next Saturday” + lời mời “Would you like to come?” → bữa tiệc đã được lên kế hoạch → hiện tại tiếp diễn chỉ tương lai gần. “We” → are having.", "“like” là động từ thường, vế sau “loves” cho thấy câu ở hiện tại đơn → phủ định dùng don't/doesn't. “Bin” = he → doesn't. “isn't” chỉ dùng với động từ “be”.", "“now” + “swimming” (đuôi -ing) → câu hỏi hiện tại tiếp diễn. “the children” số nhiều → Are.", "“How often” hỏi về mức độ thường xuyên → trả lời bằng số lần: Once a week (một tuần một lần). “Yes, I do” trả lời câu hỏi Có/Không; “At the library” trả lời câu hỏi Ở đâu."]];
 SETS.forEach((st,k)=>st.qs.forEach((q,i)=>q.ex=EX[k][i]));
 SETS.forEach(s=>s.type="mcq");
-SETS[0].tab="Phần 1: Cách dùng (15 câu)"; SETS[1].tab="Bài 1: Chọn A, B, C, D (20 câu)";
+SETS[0].tab="Bài 1: Cách dùng (15 câu)"; SETS[1].tab="Bài 2: Chọn A, B, C, D (20 câu)"; SETS[0].title="Bài 1: Chọn cách dùng đúng"; SETS[1].title="Bài 2: Choose the correct answer A, B, C or D";
 const SETS2 = [
   { tab:"Bài 1: To be (10 câu)", title:"Bài 1. Complete the sentences with am, is, are, am not, isn't or aren't.", vi:"Điền dạng đúng của to be.", qs:[
     {t:"Khoa ___ in class 6C. His best friend, Bin, ___ in 6C, too.", a:[["is"],["is"]], ex:"“Khoa” và “Bin” đều là một người (= he) → dùng “is”. Chữ “too” (cũng) cho thấy câu khẳng định."},
@@ -243,7 +242,7 @@ const SETS2 = [
     {t:"sit → ___", a:[["sits"]], ex:"Động từ thường → thêm -s: sits."},
     {t:"tidy → ___", a:[["tidies"]], ex:"Tận cùng là phụ âm + y (d-y) → đổi y thành i rồi thêm -es: tidies."},
   ]},
-  { tab:"Bài 5: Viết câu (7 câu)", title:"Bài 5. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam. Ví dụ: 1. Nam gets up at 5.45.",
+  { tab:"Bài 3: Viết câu (7 câu)", title:"Bài 3. Look at the pictures of Nam's school day. Write sentences.", vi:"Nhìn tranh, viết câu về một ngày của Nam. Ví dụ: 1. Nam gets up at 5.45.",
     intro:[["⏰","5.45 / get up"],["🪥","6.00 / brush teeth"],["🥣","6.15 / have breakfast"],["🚲","6.30 / ride bike to school"],["🏫","7.00 / start lessons"],["🍱","11.30 / have lunch"],["🏸","5.00 p.m. / play badminton"],["📝","7.30 p.m. / do homework"]],
     qs:[
     {n:2, pic:1, t:"He ___.", wide:true, a:[[/^brushes (his )?teeth at 6\.00( am)?$/]], show:["brushes his teeth at 6.00"], ex:"Nam = he → động từ thêm -es: brush → brushes. Nói giờ dùng “at”: at 6.00."},
@@ -254,7 +253,7 @@ const SETS2 = [
     {n:7, pic:6, t:"He ___.", wide:true, a:[[/^plays badminton at 5(\.00)?( pm)?$/]], show:["plays badminton at 5.00 p.m."], ex:"play → plays (nguyên âm + y chỉ thêm -s). Chơi môn thể thao: play + tên môn, không cần “the”."},
     {n:8, pic:7, t:"He ___.", wide:true, a:[[/^does (his )?homework at 7\.30( pm)?$/]], show:["does his homework at 7.30 p.m."], ex:"do → does (tận cùng -o thêm -es): He does his homework at 7.30 p.m."},
   ]},
-  { tab:"Bài 6: don't / doesn't (8 câu)", title:"Bài 6. Write don't or doesn't.", vi:"Điền don't hoặc doesn't.", qs:[
+  { tab:"Bài 4: don't / doesn't (8 câu)", title:"Bài 4. Write don't or doesn't.", vi:"Điền don't hoặc doesn't.", qs:[
     {t:"Mr Jones ___ teach Maths. He teaches Art.", a:[["doesn't"]], ex:"“Mr Jones” = he → phủ định dùng doesn't + động từ nguyên mẫu (teach)."},
     {t:"The children ___ get up late. They get up early.", a:[["don't"]], ex:"“The children” (bọn trẻ) là số nhiều = they → don't."},
     {t:"I ___ read comics. I read books.", a:[["don't"]], ex:"Chủ ngữ “I” → don't."},
@@ -264,7 +263,7 @@ const SETS2 = [
     {t:"Our school ___ have a swimming pool, but it has a big gym.", a:[["doesn't"]], ex:"“Our school” = it → doesn't. Sau doesn't dùng “have”, không dùng “has”."},
     {t:"My grandparents ___ use smartphones. They read newspapers.", a:[["don't"]], ex:"“My grandparents” (ông bà) là số nhiều = they → don't."},
   ]},
-  { tab:"Bài 7: Chia động từ (8 câu)", title:"Bài 7. Put the verbs in brackets into the present simple.", vi:"Chia động từ ở thì hiện tại đơn.", qs:[
+  { tab:"Bài 5: Chia động từ (8 câu)", title:"Bài 5. Put the verbs in brackets into the present simple.", vi:"Chia động từ ở thì hiện tại đơn.", qs:[
     {t:"She ___ (walk) to school every morning.", a:[["walks"]], ex:"“She” + “every morning” (thói quen) → walk thêm -s: walks."},
     {t:"I often ___ (have) breakfast at 7 a.m. at home.", a:[["have"]], ex:"Chủ ngữ “I” → động từ giữ nguyên: have."},
     {t:"She ___ (do) aerobics every morning to keep fit.", a:[["does"]], ex:"“She” → do thêm -es: does."},
@@ -332,7 +331,7 @@ function fillHTML(set,q,i,x){
     `<input class="blank ${q.wide?"wide":""} ${locked?(x.res[j]?"ok":"bad"):""}" data-q="${i}" data-b="${j}" value="${esc(x.v[j]||"")}" ${locked?"disabled":""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${j+1}">` : "")).join("");
   const pic = q.pic!==undefined ? `<span class="pic-sm">${set.intro[q.pic][0]}</span><small style="color:var(--muted)">${esc(set.intro[q.pic][1])}</small><br>` : "";
   return `<div class="q-line"><b class="q-n">${q.n||i+1}.</b> ${pic}${line}</div>
-    ${locked?"":`<button class="pill-btn check" data-check="${i}">Kiểm tra</button>`}`;
+`;
 }
 function render(){
   const set = S(), st = ST();
@@ -361,15 +360,17 @@ function updateProgress(){
 }
 
 /* ---------- Kiểm tra câu điền ---------- */
-function checkQ(i, silent){
-  const set = S(), q = set.qs[i], x = ST()[i];
+function checkQ(i, silent, focusTo, B=bi, C=cur){
+  const set = BOXES[B].sets[C], q = set.qs[i], x = state[B][C][i];
   if(x.res!==null) return;
-  document.querySelectorAll(`.blank[data-q="${i}"]`).forEach(inp=>x.v[+inp.dataset.b]=inp.value);
   x.res = q.a.map((acc,j)=>match(acc, x.v[j], q));
-  if(silent) return;
-  render(); afterAnswer();
-  const next = document.querySelector(".blank:not(:disabled)");
-  if(next){ next.focus({preventScroll:true}); }
+  if(silent || B!==bi || C!==cur) return;
+  const y = window.scrollY;
+  render(); window.scrollTo(0,y); afterAnswer();
+  if(focusTo===null) return;
+  const t = focusTo ? document.querySelector(`.blank[data-q="${focusTo.q}"][data-b="${focusTo.b}"]:not(:disabled)`) : null;
+  const next = t || (!focusTo && document.querySelector(".blank:not(:disabled)"));
+  if(next) next.focus({preventScroll:true});
 }
 function afterAnswer(){
   const set = S();
@@ -462,8 +463,6 @@ $("backBtn").onclick = ()=> go(view==="practice" ? "grade6" : "home");
 document.addEventListener("click", e=>{
   const opt = e.target.closest(".opt");
   if(opt && !opt.disabled){ ST()[+opt.dataset.q] = +opt.dataset.o; render(); afterAnswer(); return; }
-  const ck = e.target.closest("[data-check]");
-  if(ck){ checkQ(+ck.dataset.check); return; }
   const bx = e.target.closest("[data-box]");
   if(bx){ openBox(+bx.dataset.box); return; }
   const g = e.target.closest("[data-go]");
@@ -479,7 +478,17 @@ document.addEventListener("keydown", e=>{
   const b = e.target.closest && e.target.closest(".blank"); if(!b || e.key!=="Enter") return;
   e.preventDefault();
   const i = +b.dataset.q, nxt = document.querySelector(`.blank[data-q="${i}"][data-b="${+b.dataset.b+1}"]`);
-  if(nxt) nxt.focus(); else checkQ(i);
+  if(nxt) nxt.focus(); else { b.blur(); if(ST()[i].res===null) checkQ(i); const n2 = document.querySelector(".blank:not(:disabled)"); if(n2) n2.focus({preventScroll:true}); }
+});
+/* Rời khỏi câu (bấm/Tab sang câu khác) là chấm luôn câu vừa làm */
+document.addEventListener("focusout", e=>{
+  const b = e.target.closest && e.target.closest(".blank"); if(!b || b.disabled) return;
+  const i = +b.dataset.q, to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".blank");
+  if(to && +to.dataset.q===i) return;
+  const filled = [...document.querySelectorAll(`.blank[data-q="${i}"]`)].some(x=>x.value.trim());
+  if(!filled) return;
+  const B = bi, C = cur;
+  setTimeout(()=>checkQ(i, false, to ? {q:+to.dataset.q, b:+to.dataset.b} : null, B, C), 0);
 });
 $("scoreBtn").onclick = submit;
 $("resetBtn").onclick = ()=>{
