@@ -131,7 +131,7 @@
 <div class="modal-bg hidden" id="modal">
   <div class="modal">
     <h2>Chào em! 👋</h2>
-    <div style="color:var(--muted)">Cho cô biết tên và khối em đang học nhé.</div>
+    <div style="color:var(--muted)">Cho cô biết tên và khối em đang học nhé. <b style="color:var(--ink)">Chọn đúng khối của em</b>, trang sẽ đưa em vào bài của khối đó.</div>
     <label for="nameIn">Họ và tên</label>
     <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
     <label>Khối</label>
@@ -500,7 +500,15 @@ $("startBtn").onclick = ()=>{
   student = {name, grade:pickedGrade};
   try { localStorage.setItem("student", JSON.stringify(student)) } catch(e) {}
   $("modal").classList.add("hidden"); showWho();
+  goGrade(student.grade);
 };
+/* Chọn khối xong → vào thẳng thư mục của khối đó */
+const GRADE_URL = {"8":"lop-8/"};
+function goGrade(g){
+  if(GRADE_URL[g]){ location.href = GRADE_URL[g]; return; }
+  if(g==="6"){ go("grade6"); return; }
+  go("home");
+}
 $("nameIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("startBtn").click(); });
 document.querySelectorAll(".grade").forEach(b=>b.onclick=()=>{ pickedGrade=b.dataset.g; document.querySelectorAll(".grade").forEach(x=>x.classList.toggle("on",x===b)); });
 $("whoBtn").onclick = openModal;
@@ -569,7 +577,10 @@ $("resetBtn").onclick = ()=>{
   state[bi][cur] = initSet(set);
   sent[bi][cur] = false; warned = false; updateBtn(); $("result").classList.add("hidden"); render();
 };
-renderBoxes(); showWho(); if(!student) openModal();
+renderBoxes(); showWho();
+if(!student) openModal();
+else { let inSite=false; try{ inSite = !!document.referrer && new URL(document.referrer).origin===location.origin }catch(e){}
+  if(!inSite && !location.hash) goGrade(student.grade); }
 </script>
 </body>
 </html>
