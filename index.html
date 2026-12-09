@@ -123,7 +123,7 @@
   <span class="sep hide-sm"></span>
   <button class="nav hide-sm" id="backBtn">← Back</button>
   <span class="sep hide-sm"></span>
-  <button class="nav hide-sm" data-go="grade6">ⓘ <b>Khối 6</b></button>
+  <a class="nav hide-sm" href="lop-6/" style="text-decoration:none;color:inherit">ⓘ <b>Khối 6</b></a>
   <div class="spacer"></div>
   <button class="who" id="whoBtn" title="Đổi tên / khối">👤 <span id="whoText"></span></button>
   <button class="pill-btn primary" id="focusBtn">⛶ <span class="hide-sm">Focus mode</span></button>
@@ -151,7 +151,7 @@
     <h1>Luyện <mark>tiếng Anh</mark></h1>
     <p class="lead">Chọn một khối để bắt đầu. Trả lời câu nào là biết đáp án câu đó; làm xong bấm "Nộp bài &amp; xem điểm".</p>
     <div class="cards">
-      <button class="card y" data-go="grade6"><h2>Khối 6</h2><p id="g6desc"></p><span class="more" id="g6more"></span></button>
+      <a class="card y" href="lop-6/" style="text-decoration:none"><h2>Khối 6</h2><p>Unit 4 · Unit 5</p><span class="more">3 bài →</span></a>
       <div class="card b empty"><h2>Khối 7</h2><p>Sắp có</p><span class="more">0 bài</span></div>
       <a class="card g" href="lop-8/" style="text-decoration:none"><h2>Khối 8</h2><p>Unit 5 · Flashcard · Lesson</p><span class="more">2 bài →</span></a>
       <div class="card p empty"><h2>Khối 9</h2><p>Sắp có</p><span class="more">0 bài</span></div>
@@ -160,7 +160,6 @@
   <section id="grade6" class="hidden">
     <span class="tag">KHỐI 6</span>
     <h1>Chọn <mark>hộp bài tập</mark></h1>
-    <div class="cards" style="margin-bottom:28px"><a class="card g" href="lop-6/" style="text-decoration:none"><h2>Theo unit</h2><p>Unit 5 · Flashcard</p><span class="more">1 bài →</span></a></div>
     <div class="cards" id="boxes"></div>
   </section>
   <section id="practice" class="hidden">
@@ -504,7 +503,7 @@ $("startBtn").onclick = ()=>{
   goGrade(student.grade);
 };
 /* Chọn khối xong → vào thẳng thư mục của khối đó */
-const GRADE_URL = {"8":"lop-8/"};
+const GRADE_URL = {"6":"lop-6/","8":"lop-8/"};
 function goGrade(g){
   if(GRADE_URL[g]){ location.href = GRADE_URL[g]; return; }
   if(g==="6"){ go("grade6"); return; }
@@ -531,8 +530,6 @@ function renderBoxes(){
     const n = b.sets.reduce((m,s)=>m+live(s).length,0);
     return `<button class="card ${b.color} box-card" data-box="${i}"><h2 style="font-size:30px">${esc(b.title)}</h2><p>${esc(b.desc)}</p><span class="more">${b.sets.length} bài · ${n} câu →</span></button>`;
   }).join("");
-  $("g6desc").textContent = BOXES.map(b=>b.title).join(" · ");
-  $("g6more").textContent = `${BOXES.length} hộp · ${totalQs} câu →`;
 }
 function openBox(i){
   bi = i; cur = 0; warned = false;
@@ -540,7 +537,7 @@ function openBox(i){
   $("tabs").innerHTML = BOXES[bi].sets.map((s,k)=>`<button class="tab ${k===0?"active":""}" data-tab="${k}">${esc(s.tab.replace(/\(\d+ câu\)/, `(${live(s).length} câu)`))}</button>`).join("");
   $("result").classList.add("hidden"); updateBtn(); render(); go("practice");
 }
-$("backBtn").onclick = ()=> go(view==="practice" ? "grade6" : "home");
+$("backBtn").onclick = ()=>{ if(view==="practice") location.href = "lop-6/unit-4/"; else go("home"); };
 
 document.addEventListener("click", e=>{
   const opt = e.target.closest(".opt");
@@ -579,6 +576,9 @@ $("resetBtn").onclick = ()=>{
   sent[bi][cur] = false; warned = false; updateBtn(); $("result").classList.add("hidden"); render();
 };
 renderBoxes(); showWho();
+/* Mở thẳng hộp bài từ trang Khối 6 › Unit 4: index.html#box0, #box1 */
+const boxHash = location.hash.match(/^#box(\d+)$/);
+if(boxHash && BOXES[+boxHash[1]]) openBox(+boxHash[1]);
 if(!student) openModal();
 else { let inSite=false; try{ inSite = !!document.referrer && new URL(document.referrer).origin===location.origin }catch(e){}
   if(!inSite && !location.hash) goGrade(student.grade); }
