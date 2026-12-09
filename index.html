@@ -152,7 +152,7 @@
     <p class="lead">Chọn một khối để bắt đầu. Trả lời câu nào là biết đáp án câu đó; làm xong bấm "Nộp bài &amp; xem điểm".</p>
     <div class="cards">
       <a class="card y" href="lop-6/" style="text-decoration:none"><h2>Khối 6</h2><p>Unit 4 · Unit 5</p><span class="more">Xem các unit →</span></a>
-      <div class="card b empty"><h2>Khối 7</h2><p>Sắp có</p><span class="more">0 bài</span></div>
+      <a class="card b" href="lop-7/" style="text-decoration:none"><h2>Khối 7</h2><p>Unit 5 · Flashcard</p><span class="more">Xem các unit →</span></a>
       <a class="card g" href="lop-8/" style="text-decoration:none"><h2>Khối 8</h2><p>Unit 5 · Flashcard · Lesson</p><span class="more">2 bài →</span></a>
       <div class="card p empty"><h2>Khối 9</h2><p>Sắp có</p><span class="more">0 bài</span></div>
     </div>
@@ -503,7 +503,7 @@ $("startBtn").onclick = ()=>{
   goGrade(student.grade);
 };
 /* Chọn khối xong → vào thẳng thư mục của khối đó */
-const GRADE_URL = {"6":"lop-6/","8":"lop-8/"};
+const GRADE_URL = {"6":"lop-6/","7":"lop-7/","8":"lop-8/"};
 function goGrade(g){
   if(GRADE_URL[g]){ location.href = GRADE_URL[g]; return; }
   if(g==="6"){ go("grade6"); return; }
