@@ -134,7 +134,7 @@ let gT=-1,Q=[],qi=0,score=0,missed=[],picked=false;
 function gStart(){const box=$('#gbox');
  const n=V.filter(v=>gT<0||v[0]===gT).length;
  box.innerHTML=`<h2 style="margin:0 0 6px;color:var(--tx);text-align:center">🎮 Luyện tập từ vựng</h2>
- <p class="hint" style="text-align:center;font-size:16px">Mỗi lượt <b>${NQ} câu</b> trắc nghiệm: nhìn <b>tranh</b> hoặc đọc <b>từ tiếng Anh</b>, chọn <b>nghĩa tiếng Việt</b> đúng.<br>Đúng được 10 điểm. Sau mỗi câu có giải thích. Điểm cao nhất của em: <b>${st.best} / ${NQ*10}</b></p>
+ <p class="hint" style="text-align:center;font-size:16px">Mỗi lượt <b>${n} câu</b> (hết các từ của chủ đề em chọn) trắc nghiệm: nhìn <b>tranh</b> hoặc đọc <b>từ tiếng Anh</b>, chọn <b>nghĩa tiếng Việt</b> đúng.<br>Đúng được 10 điểm. Sau mỗi câu có giải thích. Điểm cao nhất của em: <b>${(st.bt||{})[gT]||0} / ${n*10}</b></p>
  <div class="bar" style="justify-content:center"><b>Chủ đề:</b><span id="gTabs"></span></div>
  <button class="big" id="go">Bắt đầu ▶</button>`;
  const el=$('#gTabs');['Tất cả',...G].forEach((t,j)=>{const b=document.createElement('button');b.className='tab'+(gT===j-1?' on':'');b.textContent=t;b.onclick=()=>{gT=j-1;gStart()};el.append(b)});
@@ -145,7 +145,7 @@ function makeQ(i){const v=V[i];
  const same=shuffle(pool.filter(j=>V[j][0]===v[0])),other=shuffle(pool.filter(j=>V[j][0]!==v[0]));
  const wrong=[...same,...other].slice(0,3);
  return {i,type,opts:shuffle([i,...wrong])}}
-function newRound(ids){const base=ids||shuffle(V.map((_,i)=>i).filter(i=>gT<0||V[i][0]===gT)).slice(0,NQ);
+function newRound(ids){const base=ids||shuffle(V.map((_,i)=>i).filter(i=>gT<0||V[i][0]===gT));
  Q=base.map(makeQ);qi=0;score=0;missed=[];showQ()}
 function showQ(){picked=false;const q=Q[qi],v=V[q.i],box=$('#gbox');
  const show=q.type==='pic'?`<p class="qask">Đây là gì? Chọn nghĩa tiếng Việt.</p><div class="qshow"><div class="emo">${v[1]}</div></div>`
@@ -166,7 +166,7 @@ function answer(o,btn){if(picked)return;picked=true;const q=Q[qi],v=V[q.i],ok=o=
  <button class="big" id="next">${qi+1<Q.length?'Câu tiếp theo →':'Xem kết quả 🏁'}</button>`;
  document.querySelector('.gtop span:last-child').textContent='⭐ '+score+' điểm';
  $('#next').onclick=()=>{qi++;qi<Q.length?showQ():result()};$('#next').focus()}
-function result(){const max=Q.length*10,pct=score/max;if(Q.length===NQ&&score>st.best){st.best=score;save()}
+function result(){const max=Q.length*10,pct=score/max;if(Q.length===V.filter(v=>gT<0||v[0]===gT).length){st.bt=st.bt||{};if(score>(st.bt[gT]||0)){st.bt[gT]=score;save()}}
  const msg=pct===1?'🏆 Xuất sắc! Em đúng hết!':pct>=.8?'🌟 Rất tốt! Ôn lại vài từ sai là thuộc hết.':pct>=.5?'👍 Khá rồi! Xem lại các từ sai rồi chơi lại nhé.':'💪 Cố lên! Quay lại phần Học thẻ, rồi chơi lại nhé.';
  $('#gbox').innerHTML=`<h2 style="margin:0;text-align:center;color:var(--tx)">Kết quả</h2><p class="score">${score} / ${max}</p>
  <p style="text-align:center;font-weight:800;margin:4px 0">Đúng ${score/10} / ${Q.length} câu · ${msg}</p>
