@@ -86,3 +86,20 @@ textarea{font:inherit;width:100%;min-height:150px;padding:12px 14px;border:2px s
 .rules{background:#fff1d6;color:#5a3e05;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:15px}
 .rules ul{margin:6px 0 0;padding-left:20px}.rules li{margin-bottom:4px}
 .exits{color:#8a1f28;font-weight:700}
+/* Màu pastel đan xen (giống các hộp bài luyện tập của trang). Sau khi nộp: xanh = đúng, đỏ = sai. */
+.q.c0{background:#fff4c7}.q.c1{background:#e1edfd}.q.c2{background:#ece5fd}.q.c3{background:#ffe8d4}
+.q.c0,.q.c1,.q.c2,.q.c3{box-shadow:0 4px 0 rgba(20,20,40,.06)}
+.q.c0 .opt,.q.c1 .opt,.q.c2 .opt,.q.c3 .opt{background:rgba(255,255,255,.78)}
+.q.c0 .opt.picked,.q.c1 .opt.picked,.q.c2 .opt.picked,.q.c3 .opt.picked{background:#fff;border-color:var(--purple);color:var(--purple);box-shadow:0 0 0 3px rgba(59,42,158,.15)}
+.sec{border:none}
+.sec.s0{background:#fde68a;color:#5a3e05}.sec.s1{background:#cfe3fc;color:#12457d}.sec.s2{background:#dccffb;color:#3b2a9e}
+.sec.s3{background:#ffd8b5;color:#7a3a07}.sec.s4{background:#c9eef0;color:#0e5560}
+.sec .inst{color:inherit;opacity:.8}
+.sec .passage{background:rgba(255,255,255,.85);border-color:transparent;color:var(--ink)}
+.sec .audio{background:rgba(255,255,255,.75);color:var(--ink)}
+.part{background:linear-gradient(90deg,#fcdbe5,#fde68a 55%,transparent);display:inline-block;padding:6px 18px;border-radius:14px}
+.q.q-ok{background:#c8f0d6;border-color:var(--ok)}
+.q.q-bad{background:#fcd5d8;border-color:var(--bad)}
+.q.q-wait{background:#e4e0fa;border-color:#7b6fd0}
+.q.q-wait textarea{background:#fff}
+textarea,.line-in{background:rgba(255,255,255,.9)}
