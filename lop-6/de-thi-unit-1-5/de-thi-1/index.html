@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi 1 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 6</a> › <a href="../">Đề thi Unit 1–5</a> › Đề thi 1</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name"><div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu →</button></div></div>
+<main>
+  <span class="tag">KHỐI 6 · ĐỀ KIỂM TRA CUỐI HỌC KỲ I · UNIT 1–5</span>
+  <h1>Đề thi <mark>số 1</mark></h1>
+  <p class="lead">Global Success 6 · Unit 1–5 · 60 phút (gồm phần nghe). Em làm hết bài rồi bấm “Nộp bài” để xem điểm, đáp án và giải thích. Nên làm phần Listening (Câu 17–24) trước nhé.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+  id: "lop6-unit1-5-de-1", sheetName: "Đề thi Unit 1–5 – Đề thi 1", minutes: 60, total: 10,
+  parts: [
+  { title: "PHẦN I. TRẮC NGHIỆM (8,0 điểm · mỗi câu 0,2 điểm)", sections: [
+    { title: "A. Pronunciation (Câu 1–4)", inst: "Choose the word whose underlined part is pronounced differently from the other three.", layout: "four", qs: [
+      {n:1, o:["book[s]","cup[s]","pen[s]","desk[s]"], a:2, ex:"Đuôi -s đọc là /z/ khi từ kết thúc bằng âm hữu thanh: pen kết thúc bằng /n/ → pen<b>s</b> /z/. Còn book, cup, desk kết thúc bằng /k/, /p/ (âm vô thanh) → đuôi -s đọc là /s/."},
+      {n:2, o:["room[s]","watch[es]","bus[es]","dish[es]"], a:0, ex:"Từ tận cùng bằng ch, s, sh thêm -es đọc là /ɪz/: watches, buses, dishes. Riêng room<b>s</b> kết thúc bằng /m/ → đọc là /z/."},
+      {n:3, o:["s[i]t","pol[i]ce","m[i]lk","f[i]sh"], a:1, ex:"Chữ i trong pol<b>i</b>ce đọc là /iː/ (âm dài, như “i” kéo dài). Trong sit, milk, fish, chữ i đọc là /ɪ/ (âm ngắn)."},
+      {n:4, o:["m[o]ther","M[o]nday","c[o]mpass","h[o]mework"], a:3, ex:"Chữ o trong h<b>o</b>mework đọc là /əʊ/ (như “âu”). Trong mother, Monday, compass, chữ o đọc là /ʌ/ (như “ă”)."},
+    ]},
+    { title: "B. Vocabulary and Grammar (Câu 5–16)", inst: "Choose the correct answer to complete each sentence.", layout: "four", qs: [
+      {n:5, q:"We borrow books from the school ______.", o:["playground","library","gym","canteen"], a:1, ex:"“borrow books” = mượn sách. Nơi mượn sách ở trường là <b>library</b> (thư viện). Playground = sân chơi, gym = phòng thể dục, canteen = căng-tin."},
+      {n:6, q:"There is a ______ in my bedroom for my clothes.", o:["cooker","sink","wardrobe","fridge"], a:2, ex:"“for my clothes” = để đựng quần áo → <b>wardrobe</b> (tủ quần áo). Cooker (bếp nấu), sink (bồn rửa), fridge (tủ lạnh) đều ở trong bếp."},
+      {n:7, q:"My mother buys bread at the ______ near our house.", o:["bakery","cinema","museum","library"], a:0, ex:"“buys bread” = mua bánh mì → mua ở <b>bakery</b> (tiệm bánh). Cinema = rạp chiếu phim, museum = bảo tàng, library = thư viện."},
+      {n:8, q:"An island has ______ all around it.", o:["sand","grass","trees","water"], a:3, ex:"Island = hòn đảo. Đảo là vùng đất có <b>nước</b> bao quanh (all around it) → water."},
+      {n:9, q:"Nam ______ to school by bike every day.", o:["go","going","to go","goes"], a:3, ex:"“every day” (mỗi ngày) → thói quen → thì hiện tại đơn. Nam = he → động từ thêm -es: <b>goes</b>."},
+      {n:10, q:"Look! Mai and Lan ______ badminton in the playground.", o:["is playing","plays","playing","are playing"], a:3, ex:"“Look!” (Nhìn kìa!) → việc đang xảy ra → hiện tại tiếp diễn. “Mai and Lan” là 2 người = they → <b>are playing</b>."},
+      {n:11, q:"This is my ______ desk. My sister does her homework here.", o:["sister’s","sisters","sister","sisters’s"], a:0, ex:"Câu sau nói “My sister does her homework here” → đây là bàn của chị/em gái (1 người). Sở hữu cách với 1 người: thêm ’s → <b>sister’s</b> desk."},
+      {n:12, q:"The picture is ______ the wall above my bed.", o:["under","between","in","on"], a:3, ex:"Bức tranh treo trên tường → dùng <b>on</b> the wall. (under = ở dưới, between = ở giữa, in = ở trong)."},
+      {n:13, q:"You must ______ with your group inside the cave.", o:["stay","stays","staying","to stay"], a:0, ex:"Sau <b>must</b> luôn dùng động từ nguyên mẫu không “to” → must <b>stay</b>."},
+      {n:14, q:"There ______ two chairs next to the window.", o:["am","is","be","are"], a:3, ex:"“two chairs” là số nhiều → There <b>are</b>. (There is + danh từ số ít.)"},
+      {n:15, q:"My brother is ______ than me.", o:["tall","taller","tallest","more tall"], a:1, ex:"Có “than” → so sánh hơn. Tall là tính từ ngắn → thêm -er: <b>taller</b>. (Không dùng “more tall”.)"},
+      {n:16, q:"My best friend often shares her things with me. She is very ______.", o:["noisy","shy","lazy","kind"], a:3, ex:"“shares her things with me” = chia sẻ đồ của bạn ấy với tớ → bạn ấy tốt bụng → <b>kind</b>. Noisy = ồn ào, shy = nhút nhát, lazy = lười."},
+    ]},
+    { title: "C. Listening – Task 1 (Câu 17–20)", inst: "Listen to Phong and Vy talking about their school art club. You will hear the conversation twice. Choose the best answer for each question.",
+      audio: {label:"Task 1 – Phong và Vy nói về câu lạc bộ mỹ thuật", src:"../audio/de-1-task-1.mp3"}, qs: [
+      {n:17, q:"Where is the art club meeting today?", o:["In the library","In the art room","In the school hall","In Room 6"], a:0, layout:"four", ex:"Vy nói: “Another class is using the art room, so we’re making the posters <b>in the library</b>.” Phòng mỹ thuật có lớp khác dùng nên hôm nay CLB làm ở thư viện."},
+      {n:18, q:"What will Phong bring to carry the finished posters?", o:["A school bag","A cardboard box","A paper bag","A plastic bag"], a:1, layout:"four", ex:"Phong nói: “I have <b>a cardboard box</b>. The posters can go in that.” → Phong mang hộp các-tông để đựng tranh."},
+      {n:19, q:"When does the art club start today?", o:["At 3:35","At 3:20","At 3:15","At 3:45"], a:0, layout:"four", ex:"Giờ thường lệ là “twenty past three” (3:20), nhưng Vy nói “today we start <b>fifteen minutes later</b>” → 3:20 + 15 phút = <b>3:35</b>. Đáp án B (3:20) là giờ thường ngày, không phải hôm nay."},
+      {n:20, q:"Why will Vy wait for Phong at the school gate?", o:["To get some paper from him","To show him the way to the library","To help him finish a poster","To walk to the bus stop with him"], a:1, ex:"Phong không biết đường từ cổng trường đến thư viện. Vy nói: “I can wait for you at the gate and <b>show you the way</b>.”"},
+    ]},
+    { title: "C. Listening – Task 2 (Câu 21–24)", inst: "Listen to Bình talking about his family at home. You will hear the talk twice. Choose the best answer for each question.",
+      audio: {label:"Task 2 – Bình kể về gia đình chuẩn bị bữa trưa", src:"../audio/de-1-task-2.mp3"}, qs: [
+      {n:21, q:"Why is Bình putting the books in a box?", o:["He wants to take them to school.","His family needs the table for lunch.","His cousins want to borrow them.","His dad wants to put them on a shelf."], a:1, ex:"Bình nói: “I’m putting them in a box because <b>Mum needs the table for the food</b>.” → cả nhà cần cái bàn để bày đồ ăn trưa."},
+      {n:22, q:"Where is the family eating lunch today?", o:["In the garden","In the kitchen","In the living room","In the dining room"], a:2, layout:"four", ex:"“We usually eat in the garden … but it’s raining today, so we’re eating <b>in the living room</b>.” Garden là chỗ thường ăn, hôm nay trời mưa nên ăn trong phòng khách."},
+      {n:23, q:"What does Bình still need to buy?", o:["Rice","Water","Oranges","Bananas"], a:2, layout:"four", ex:"“We have enough rice, water and bananas. Mum wants <b>oranges</b> too, but there aren’t any at home” → nhà đã đủ gạo, nước, chuối; còn thiếu cam nên Bình đi mua."},
+      {n:24, q:"What is Bình mainly talking about?", o:["How he keeps his books tidy at home","How his family is getting ready for lunch","What he usually does with his cousins","What his dad is doing in the garden"], a:1, ex:"Cả bài nói về việc cả nhà <b>chuẩn bị bữa trưa</b> đón anh chị em họ: dọn bàn, kê ghế, đi mua cam. Các đáp án khác chỉ là chi tiết nhỏ hoặc không có trong bài."},
+    ]},
+    { title: "D. Reading: Gap Fill (Câu 25–28)", inst: "Read the text and choose the best answer for each blank.", layout: "four",
+      passage: "<p>My class is making a small reading corner. We usually leave our books on our desks, but right now two groups <b>(25)</b> ______ them in a bookcase. The new bookcase is <b>(26)</b> ______ than the old one, so it has room for more books. We don’t have <b>(27)</b> ______ cushions for the floor yet. Our teacher tells us the rule: “You <b>(28)</b> ______ put the books back after reading so your classmates can find them.”</p><div class='src'>(Ngữ liệu tự biên soạn)</div>", qs: [
+      {n:25, o:["put","puts","are putting","is putting"], a:2, ex:"“right now” (ngay bây giờ) → hiện tại tiếp diễn. “two groups” là số nhiều = they → <b>are putting</b>."},
+      {n:26, o:["large","larger","largest","more large"], a:1, ex:"Có “than” → so sánh hơn. Large tận cùng là e → chỉ thêm -r: <b>larger</b>."},
+      {n:27, o:["a","any","much","an"], a:1, ex:"Câu phủ định “We don’t have” + danh từ số nhiều “cushions” → dùng <b>any</b>. (a/an chỉ đi với danh từ số ít; much đi với danh từ không đếm được.)"},
+      {n:28, o:["can’t","mustn’t","must","don’t"], a:2, ex:"Đây là nội quy (rule): phải cất sách lại sau khi đọc để bạn khác tìm được → <b>must</b> (phải). mustn’t/can’t/don’t mang nghĩa phủ định, trái ý câu."},
+    ]},
+    { title: "E. Reading Comprehension (Câu 29–34)", inst: "Read the text and choose the best answer for each question.",
+      passage: "<p>On Saturday, Class 6A is visiting a small nature park near Ninh Bình. They are going there by bus. Their first stop is the lake. From 8:10 to 8:40, the students draw birds there.</p><p>Then they walk to the cave. The cave walk starts at 8:45. In the cave, the students must stay with their teacher, and they mustn’t touch the rocks.</p><p>After that, there is a plant game in the park garden from 9:15 to 9:35. There is drinking water in the garden, and visitors can buy fruit there too. At 10:00, the class goes back to school by bus.</p><div class='src'>(Ngữ liệu tự biên soạn)</div>", qs: [
+      {n:29, q:"How does Class 6A go to the nature park?", o:["By bike","By bus","On foot","By car"], a:1, layout:"four", ex:"Bài đọc: “They are going there <b>by bus</b>.”"},
+      {n:30, q:"What do the students do at the lake?", o:["They swim.","They play a game.","They draw birds.","They buy fruit."], a:2, ex:"“Their first stop is the lake. From 8:10 to 8:40, the students <b>draw birds</b> there.” Trò chơi (play a game) ở khu vườn, không phải ở hồ."},
+      {n:31, q:"What time does the cave walk start?", o:["At 8:45","At 8:10","At 8:40","At 9:15"], a:0, layout:"four", ex:"“The cave walk starts at <b>8:45</b>.” (8:10–8:40 là giờ vẽ chim ở hồ, 9:15 là giờ chơi trò chơi.)"},
+      {n:32, q:"In the cave, the students mustn’t ______.", o:["stay with their teacher","touch the rocks","walk with their class","listen to their teacher"], a:1, ex:"“…they <b>mustn’t touch the rocks</b>.” Ở với cô giáo là việc PHẢI làm (must), không phải việc cấm."},
+      {n:33, q:"Where can visitors buy fruit?", o:["At the lake","In the cave","At the school","In the garden"], a:3, layout:"four", ex:"“There is drinking water <b>in the garden</b>, and visitors can buy fruit there too.” → “there” ở đây là khu vườn."},
+      {n:34, q:"How long is the plant game?", o:["10 minutes","15 minutes","20 minutes","35 minutes"], a:2, layout:"four", ex:"Trò chơi từ 9:15 đến 9:35 → 35 − 15 = <b>20 phút</b>."},
+    ]},
+    { title: "F. English in Everyday Situations (Câu 35–40)", inst: "Choose the best sentence or reply for each situation.", layout: "one", qs: [
+      {n:35, q:"You need a place to read quietly. The library is next to your classroom. The park is across the road and there is a football game there now. Which sentence uses the information correctly?", o:["Let’s go to the park. It’s nearer and quieter than the library.","Let’s go to the library. It’s farther away and noisier than the park.","Let’s go to the park. It’s next to our classroom and it’s quiet now.","Let’s go to the library. It’s nearer, and we can read quietly there."], a:3, ex:"Thư viện ở ngay cạnh lớp (gần hơn), còn công viên bên kia đường đang có trận bóng (ồn). Cần chỗ đọc yên tĩnh → đi thư viện: “It’s <b>nearer</b>, and we can <b>read quietly</b> there.”"},
+      {n:36, q:"Your family needs four apples and some milk. There are four apples on the table, but the milk bottle is empty. Your dad asks, “Do we need to buy anything?” How do you answer?", o:["Yes, we need some apples, but we have enough milk.","Yes, we need some milk, but we don’t need any apples.","No, we don’t need any milk or apples.","Yes, we need some apples and some milk."], a:1, ex:"Táo đã có đủ 4 quả, còn chai sữa thì hết → cần mua sữa, không cần mua táo: “Yes, we need <b>some milk</b>, but we <b>don’t need any apples</b>.”"},
+      {n:37, q:"Your class usually plays football outside on Thursdays. Today is Thursday, but it’s raining, and the class is playing chess indoors. Which message can you send to a friend?", o:["We usually play chess indoors, but today we’re playing football outside.","We usually play football outside, but today we’re playing chess indoors.","We usually play football outside, and we’re playing it outside now.","We usually play chess indoors, and today we’re playing football indoors."], a:1, ex:"Thói quen (hiện tại đơn): thường đá bóng ngoài trời → “We usually play football outside”. Hôm nay (hiện tại tiếp diễn): đang chơi cờ trong nhà → “but today we’re playing chess indoors”."},
+      {n:38, q:"On a class visit to a cave, students must stay with their teacher. They can take photos, but they mustn’t touch the rocks. A friend wants to walk away from the group to take a photo and touch a rock. What do you say?", o:["You can walk away to take photos, but you mustn’t touch the rocks.","You must stay with the teacher, but you can touch the rocks for a photo.","You can take photos here, but you must stay with the teacher and mustn’t touch the rocks.","You can’t take photos, but you can leave the group to look at the rocks."], a:2, ex:"Đủ cả 3 quy định: ĐƯỢC chụp ảnh (can take photos), PHẢI ở với cô (must stay with the teacher), KHÔNG ĐƯỢC chạm vào đá (mustn’t touch the rocks). Các câu khác đều sai ít nhất một quy định."},
+      {n:39, q:"The dictionary is on a low shelf under the window. Mai’s school bag is on a chair next to the door. Mai asks you to put the dictionary into her bag. Which instruction should you follow?", o:["Take the book from the chair and put it on the shelf.","Take the book from the shelf under the window and put it in the bag by the door.","Take the book from the shelf and leave it on the chair beside the bag.","Take the bag to the window and put the book next to it."], a:1, ex:"Từ điển ở trên kệ dưới cửa sổ (shelf under the window), cặp của Mai ở cạnh cửa ra vào (by the door). Việc cần làm: lấy sách từ kệ → bỏ <b>vào cặp</b>."},
+      {n:40, q:"Your friend asks, “Where can I buy a notebook near here?” What do you say?", o:["I like reading books very much.","There’s a bookshop next to the bakery.","It’s on Monday morning.","Yes, I have two notebooks."], a:1, ex:"Câu hỏi “Where…?” hỏi về nơi chốn → trả lời bằng một địa điểm: “There’s <b>a bookshop next to the bakery</b>.” Các câu khác không trả lời “ở đâu”."},
+    ]},
+  ]},
+  { title: "PHẦN II. TỰ LUẬN NGẮN (2,0 điểm)", sections: [
+    { title: "A. Word Order (Câu 1–5)", inst: "Put the words or phrases in the correct order. Use all the words or phrases.", qs: [
+      {n:1, type:"text", pts:0.15, q:"is / school bag / This / my.", ans:"This is my school bag.", acc:["This is my school bag"], ex:"Cấu trúc giới thiệu: <b>This is + my + danh từ</b>. “my” đứng trước danh từ “school bag”."},
+      {n:2, type:"text", pts:0.15, q:"walks / to school / My brother.", ans:"My brother walks to school.", acc:["My brother walks to school"], ex:"Câu cơ bản: <b>Chủ ngữ + động từ + nơi chốn</b> → My brother + walks + to school."},
+      {n:3, type:"text", pts:0.15, q:"are / on the desk / There / two books.", ans:"There are two books on the desk.", acc:["There are two books on the desk","On the desk there are two books"], ex:"Cấu trúc: <b>There are + số lượng + danh từ số nhiều + nơi chốn</b>."},
+      {n:4, type:"text", pts:0.15, q:"must / a notebook / You / bring", ans:"You must bring a notebook.", acc:["You must bring a notebook"], ex:"Cấu trúc: <b>Chủ ngữ + must + động từ nguyên mẫu + tân ngữ</b> → You must bring a notebook."},
+      {n:5, type:"text", pts:0.15, q:"is / doing / What / in the kitchen / your sister?", ans:"What is your sister doing in the kitchen?", acc:["What is your sister doing in the kitchen"], ex:"Câu hỏi thì hiện tại tiếp diễn: <b>What + is + chủ ngữ + V-ing + nơi chốn?</b>"},
+    ]},
+    { title: "B. Sentence Transformation (Câu 6–8)", inst: "Complete the second sentence so that it means the same as the first.", qs: [
+      {n:6, type:"text", pts:0.15, q:"The lamp is to the left of the bed.", prefix:"The bed is …", ans:"The bed is to the right of the lamp.", acc:["to the right of the lamp", "the bed is to the right of the lamp"], ex:"Cái đèn ở bên TRÁI cái giường thì cái giường ở bên <b>PHẢI</b> cái đèn: left ↔ right, và đổi chỗ hai đồ vật."},
+      {n:7, type:"text", pts:0.15, q:"This street is noisier than Oak Street.", prefix:"Oak Street is …", ans:"Oak Street is quieter than this street.", acc:["quieter than this street","quieter than this one","oak street is quieter than this street","oak street is quieter than this one"], ex:"Phố này ồn hơn phố Oak → phố Oak <b>yên tĩnh hơn</b> phố này. noisy ↔ quiet → quieter than."},
+      {n:8, type:"criteria", pts:0.15, q:"Our classroom has one teacher’s desk and no computers.", prefix:"There is …", ans:"There is one teacher’s desk and there are no computers in our classroom.",
+        crit:[{rx:/^(there is )?(one|a) teacher'?s desk/, pts:0.05},{rx:/(there are no computers|there are not any computers|no computers)/, pts:0.05},{rx:/in (our|the) classroom/, pts:0.05}],
+        ex:"Đổi “has” sang “There is/There are”: một cái bàn giáo viên → <b>There is one teacher’s desk</b>; không có máy tính → <b>there are no computers</b> (hoặc there aren’t any computers); thêm nơi chốn <b>in our classroom</b>. Mỗi ý đúng được 0,05 điểm."},
+    ]},
+    { title: "C. Short Writing (Câu 9–10)", inst: "Câu 9–10 cô sẽ chấm tay. Sau khi nộp, em xem bài mẫu và thang chấm để tự đối chiếu nhé.", qs: [
+      {n:9, type:"essay", pts:0.3, q:"Write TWO sentences about your best friend.", words:"2 câu",
+        hint:"Sentence 1: his/her name and what he/she looks like. &nbsp;Sentence 2: what he/she is like.<br><b>Gợi ý:</b> My best friend is … . He/She has … (long/short hair, big eyes …). He/She is very … (kind, funny, friendly, clever …).",
+        ex:"<b>Bài mẫu:</b> My best friend is Lan. She has long black hair and big brown eyes. She is very kind and funny.<table><tr><th>Ý</th><th>Nội dung</th><th>Điểm</th></tr><tr><td>a</td><td>Câu 1: giới thiệu tên và ngoại hình, đúng cấu trúc “has + …”</td><td>0,15</td></tr><tr><td>b</td><td>Câu 2: nêu tính cách, đúng cấu trúc “is + tính từ”</td><td>0,15</td></tr></table>"},
+      {n:10, type:"essay", pts:0.5, q:"Write a paragraph of about 40–60 words about your house.", words:"40–60 từ",
+        hint:"You can use these questions:<ul><li>Where is your house? Is it big or small?</li><li>How many rooms are there in your house? What are they?</li><li>What is your favourite room? Why?</li><li>What is there in your bedroom? Where are the things?</li></ul><b>Cấu trúc gợi ý:</b><ul><li>I live in a … house in / near … . My house is big / small / new …</li><li>My house has … rooms: a living room, a kitchen, … / There are … rooms in my house.</li><li>My favourite room is … because it is … (quiet / cosy / bright / big).</li><li>In my bedroom, there is a … . There are some … .</li><li>The … is next to / on / under / behind / in front of / between … .</li><li>I love my house because … .</li></ul>",
+        ex:"<b>Bài mẫu (57 từ):</b> I live in a town house in Hà Nội. It has five rooms: a living room, a kitchen, a bathroom and two bedrooms. My favourite room is my bedroom because it is quiet and cosy. In my bedroom, there is a bed next to the window. There is a lamp on my desk. I love my house!<table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Nêu nhà ở đâu / loại nhà gì</td><td>0,05</td></tr><tr><td>Nêu số phòng hoặc kể tên các phòng</td><td>0,05</td></tr><tr><td>Nêu phòng yêu thích và lý do</td><td>0,05</td></tr><tr><td>Tả ít nhất 2 đồ vật trong phòng, có giới từ chỉ vị trí</td><td>0,05</td></tr><tr><td>Bố cục, liên kết; độ dài 40–60 từ (dưới 30 từ: tối đa 0,05)</td><td>0,10</td></tr><tr><td>Từ vựng – ngữ pháp (There is/are, has/have, giới từ)</td><td>0,10</td></tr><tr><td>Chính tả, viết hoa, dấu câu</td><td>0,10</td></tr></table>"},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../exam.js"></script>
+</body>
+</html>

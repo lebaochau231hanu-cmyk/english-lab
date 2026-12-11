@@ -4,9 +4,9 @@ function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName('Kết quả') || ss.insertSheet('Kết quả');
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Thời gian', 'Họ và tên', 'Khối', 'Phần', 'Điểm', 'Tổng số câu', 'Số câu đã làm', 'Câu sai']);
+    sheet.appendRow(['Thời gian', 'Họ và tên', 'Khối', 'Phần', 'Điểm', 'Tổng số câu', 'Số câu đã làm', 'Câu sai', 'Bài viết']);
     sheet.setFrozenRows(1);
   }
-  sheet.appendRow([new Date(), data.name, data.grade, data.part, data.score, data.total, data.done, data.wrong]);
+  sheet.appendRow([new Date(), data.name, data.grade, data.part, data.score, data.total, data.done, data.wrong, data.writing || '']);
   return ContentService.createTextOutput('ok');
 }
