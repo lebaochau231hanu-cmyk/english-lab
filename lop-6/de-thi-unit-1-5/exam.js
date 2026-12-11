@@ -1,0 +1,204 @@
+/* Bộ chấm đề thi dùng chung cho Khối 6 › Đề thi Unit 1–5.
+   Mỗi trang đề khai báo biến EXAM rồi nạp file này.
+   - Trắc nghiệm (Phần I): mỗi câu 0,2 điểm, chấm tự động.
+   - Tự luận ngắn (sắp xếp câu, viết lại câu): chấm tự động theo đáp án được chấp nhận.
+   - Viết đoạn văn: không chấm tự động; hiện bài mẫu + thang chấm, cô chấm tay (bài viết được gửi về Google Sheet). */
+(function(){
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
+const L = "ABCD", MCQ_PTS = 0.2;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* [s] trong phương án = phần được gạch chân */
+const fmt = s => esc(s).replace(/\[([^\]]+)\]/g,"<u>$1</u>");
+const vn = x => (Math.round(x*100)/100).toString().replace(".",",");
+const KEY = "exam-" + EXAM.id;
+
+/* Đánh số từng câu, gắn khóa duy nhất */
+const QS = [];
+EXAM.parts.forEach((p,pi)=>p.sections.forEach(s=>s.qs.forEach(q=>{ q.key = pi+"-"+q.n; q.type = q.type || "mcq"; q.pts = q.pts || (q.type==="mcq"?MCQ_PTS:0); q.partIdx = pi; QS.push(q); })));
+const TOTAL = EXAM.total || 10;
+
+let st = {ans:{}, submitted:false, start:null, sent:false};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+let student = null;
+try { student = JSON.parse(localStorage.getItem("student")); } catch(e) {}
+
+/* So đáp án viết: không phân biệt hoa/thường, dấu câu cuối, dấu phẩy, viết tắt */
+function norm(s){
+  return String(s||"").toLowerCase().replace(/[’‘`´]/g,"'")
+    .replace(/can't\b/g,"cannot").replace(/won't\b/g,"will not").replace(/n't\b/g," not")
+    .replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/\b(what|it|there|he|she|that)'s\b/g,"$1 is")
+    .replace(/[.!?,;:"“”]+/g," ").replace(/\s+/g," ").trim();
+}
+const matchAcc = (q,v) => { const n = norm(v); return n!=="" && q.acc.some(a => a instanceof RegExp ? a.test(n) : norm(a)===n); };
+const words = s => (String(s||"").trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g)||[]).length;
+
+function grade(q){
+  const v = st.ans[q.key];
+  if(q.type==="mcq") return {done:v!=null, pts: v===q.a ? q.pts : 0, right: v===q.a};
+  if(q.type==="text"){ const r = matchAcc(q,v); return {done:!!(v&&v.trim()), pts:r?q.pts:0, right:r}; }
+  if(q.type==="criteria"){
+    const n = norm(v); const hits = q.crit.map(c=>c.rx.test(n));
+    const pts = q.crit.reduce((m,c,i)=>m+(hits[i]?c.pts:0),0);
+    return {done:!!(v&&v.trim()), pts, right: hits.every(Boolean), hits};
+  }
+  return {done:!!(v&&v.trim()), pts:0, pending:true};
+}
+
+/* ---------- Vẽ đề ---------- */
+function qHTML(q, layout){
+  const g = st.submitted ? grade(q) : null;
+  const v = st.ans[q.key];
+  const lock = st.submitted ? "disabled" : "";
+  let body = "", cls = "q", fb = "";
+  const pts = q.type!=="mcq" ? ` <span class="pts">(${vn(q.pts)} điểm)</span>` : "";
+  const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q):""}</div>`;
+  if(q.type==="mcq"){
+    body = `<div class="opts ${q.layout||layout||""}">` + q.o.map((t,j)=>{
+      let c = "opt";
+      if(st.submitted){ if(j===q.a) c+=" correct"; else if(j===v) c+=" wrong"; }
+      else if(j===v) c+=" picked";
+      return `<button class="${c}" data-k="${q.key}" data-o="${j}" ${lock}><b>${L[j]}.</b> ${fmt(t)}</button>`;
+    }).join("") + `</div>`;
+  } else if(q.type==="text" || q.type==="criteria"){
+    body = `<div class="in-row">${q.prefix?`<span class="prefix">→ ${esc(q.prefix)}</span>`:"<span class='prefix'>→</span>"}<input class="line-in" data-k="${q.key}" value="${esc(v||"")}" ${lock} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Viết câu trả lời…"></div>`;
+  } else {
+    body = (q.hint?`<div class="hint">${q.hint}</div>`:"") +
+      `<textarea data-k="${q.key}" ${lock} placeholder="Viết bài của em ở đây…">${esc(v||"")}</textarea><div class="wc" id="wc-${q.key}">${words(v)} từ${q.words?` (yêu cầu ${q.words})`:""}</div>`;
+  }
+  if(g){
+    if(g.pending){
+      cls += " q-wait";
+      fb = `<div class="fb wait"><b>✍️ Câu này cô sẽ chấm sau (tối đa ${vn(q.pts)} điểm).</b>${g.done?"":" Em chưa viết bài."}<div class="ex">${q.ex}</div></div>`;
+    } else if(g.right){
+      cls += " q-ok";
+      fb = `<div class="fb ok"><b>✓ Đúng rồi! +${vn(g.pts)} điểm</b><div class="ex">💡 ${q.ex}</div></div>`;
+    } else {
+      cls += " q-bad";
+      const ans = q.type==="mcq" ? `${L[q.a]}. ${fmt(q.o[q.a])}` : esc(q.ans);
+      const part = g.pts>0 ? ` (được ${vn(g.pts)}/${vn(q.pts)} điểm)` : "";
+      fb = `<div class="fb bad"><b>✗ ${g.done?"Chưa đúng":"Em chưa làm câu này"}${part}. Đáp án đúng: ${ans}</b><div class="ex">💡 ${q.ex}</div></div>`;
+    }
+  }
+  return `<div class="${cls}" id="q-${q.key}">${head}${body}${fb}</div>`;
+}
+function render(){
+  let h = "";
+  EXAM.parts.forEach(p=>{
+    h += `<div class="part">${esc(p.title)}</div>`;
+    p.sections.forEach(s=>{
+      h += `<div class="sec"><h2>${esc(s.title)}</h2>${s.inst?`<div class="inst">${esc(s.inst)}</div>`:""}`;
+      if(s.audio) h += `<div class="audio">🎧 <b>${esc(s.audio.label)}</b><br><small>Bài nghe phát 2 lượt, giữa hai lượt có 20 giây nghỉ. Em nghe hết 2 lượt rồi chọn đáp án nhé.</small><audio controls preload="none" src="${s.audio.src}"></audio></div>`;
+      if(s.passage) h += `<div class="passage">${s.passage}</div>`;
+      h += `</div>`;
+      h += s.qs.map(q=>qHTML(q, s.layout)).join("");
+    });
+  });
+  $("exam").innerHTML = h;
+  $("submitBtn").classList.toggle("hidden", st.submitted);
+  $("topSubmit").textContent = st.submitted ? "✓ Đã nộp – xem điểm" : "📤 Nộp bài";
+  if(st.submitted) showScore(false);
+}
+
+/* ---------- Điểm ---------- */
+function totals(){
+  let mcqR=0, mcqN=0, auto=0, autoMax=0, pend=0, wrong=[];
+  QS.forEach(q=>{
+    const g = grade(q);
+    if(q.type==="mcq"){ mcqN++; if(g.right) mcqR++; }
+    if(g.pending){ pend += q.pts; return; }
+    auto += g.pts; autoMax += q.pts;
+    if(!g.right) wrong.push((q.partIdx===0?"":"TL")+q.n);
+  });
+  return {mcqR, mcqN, auto, autoMax, pend, wrong};
+}
+function showScore(scroll){
+  const t = totals(), r = $("result");
+  const mcqPts = t.mcqR*MCQ_PTS, shortPts = t.auto - mcqPts, shortMax = t.autoMax - t.mcqN*MCQ_PTS;
+  r.classList.remove("hidden");
+  r.innerHTML = `<div class="score">Điểm: ${vn(t.auto)} / ${vn(t.autoMax)}</div>
+    <table>
+      <tr><td>Phần I – Trắc nghiệm</td><td><b>${vn(mcqPts)} / ${vn(t.mcqN*MCQ_PTS)}</b> (đúng ${t.mcqR}/${t.mcqN} câu)</td></tr>
+      <tr><td>Phần II – Sắp xếp &amp; viết lại câu</td><td><b>${vn(shortPts)} / ${vn(shortMax)}</b></td></tr>
+      <tr><td>Phần II – Viết đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr>
+    </table>
+    <div style="margin-top:8px">Điểm cả bài sẽ là ${vn(t.auto)} + điểm bài viết (thang ${TOTAL}). Kéo xuống để xem đáp án và giải thích từng câu: <b style="color:#145c34">nền xanh</b> là đúng, <b style="color:#8a1f28">nền đỏ</b> là sai.</div>`;
+  if(scroll) r.scrollIntoView({behavior:"smooth",block:"start"});
+}
+let warned = false;
+function submit(){
+  if(st.submitted){ showScore(true); return; }
+  const left = QS.filter(q=>!grade(q).done).map(q=>(q.partIdx===0?"":"TL ")+q.n);
+  if(left.length && !warned){
+    warned = true;
+    const w = $("warn"); w.classList.remove("hidden");
+    w.innerHTML = `Em còn ${left.length} câu chưa làm (${left.slice(0,12).join(", ")}${left.length>12?"…":""}). Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;
+    w.scrollIntoView({behavior:"smooth",block:"center"}); return;
+  }
+  $("warn").classList.add("hidden");
+  st.submitted = true; save(); render(); sendResult(); showScore(true);
+}
+function sendResult(){
+  if(st.sent || !SHEET_URL) return;
+  const t = totals();
+  const writing = QS.filter(q=>q.type==="essay").map(q=>`Câu ${q.n}: ${st.ans[q.key]||"(bỏ trống)"}`).join("\n\n");
+  st.sent = true; save();
+  fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:"6", part:EXAM.sheetName,
+      score:vn(t.auto), total:`${vn(t.autoMax)} (+ ${vn(t.pend)} điểm viết cô chấm)`, done:QS.filter(q=>grade(q).done).length,
+      wrong:t.wrong.join(", "), writing})}).catch(()=>{});
+}
+
+/* ---------- Đồng hồ (chỉ để nhắc giờ, không tự nộp) ---------- */
+function tick(){
+  if(!st.start || st.submitted){ $("timer").textContent = st.submitted ? "Đã nộp" : `⏱ ${EXAM.minutes}:00`; return; }
+  const left = Math.max(0, EXAM.minutes*60 - Math.floor((Date.now()-st.start)/1000));
+  $("timer").textContent = left ? `⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}` : "⏱ Hết giờ – em nộp bài nhé";
+}
+setInterval(tick, 1000);
+
+/* ---------- Sự kiện ---------- */
+document.addEventListener("click", e=>{
+  const o = e.target.closest(".opt");
+  if(o && !o.disabled && !st.submitted){
+    if(!st.start) st.start = Date.now();
+    st.ans[o.dataset.k] = +o.dataset.o; save();
+    o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("picked", b===o));
+  }
+});
+document.addEventListener("input", e=>{
+  const el = e.target.closest("[data-k]"); if(!el || st.submitted) return;
+  if(!st.start) st.start = Date.now();
+  st.ans[el.dataset.k] = el.value; save();
+  const wc = $("wc-"+el.dataset.k); if(wc){ const q = QS.find(x=>x.key===el.dataset.k); wc.textContent = `${words(el.value)} từ${q.words?` (yêu cầu ${q.words})`:""}`; }
+});
+$("submitBtn").onclick = submit;
+$("topSubmit").onclick = submit;
+$("resetBtn").onclick = ()=>{
+  if(!confirmReset()) return;
+  st = {ans:{}, submitted:false, start:null, sent:false}; save(); warned = false;
+  $("result").classList.add("hidden"); render(); window.scrollTo(0,0);
+};
+let resetArmed = 0;
+function confirmReset(){
+  if(Date.now()-resetArmed < 4000) return true;
+  resetArmed = Date.now(); $("resetBtn").textContent = "Bấm lần nữa để xóa bài làm"; setTimeout(()=>$("resetBtn").textContent="Làm lại", 4000); return false;
+}
+
+/* ---------- Tên học sinh ---------- */
+function showWho(){ $("who").textContent = student ? `👤 ${student.name}` : "👤 Nhập tên"; }
+function askName(){ $("nameIn").value = student ? student.name : ""; $("modal").classList.remove("hidden"); $("nameIn").focus(); }
+$("who").onclick = askName;
+$("nameGo").onclick = ()=>{
+  const name = $("nameIn").value.trim().replace(/\s+/g," ");
+  if(name.length < 2){ $("nameErr").textContent = "Em nhập họ và tên nhé."; return; }
+  student = {name, grade:(student&&student.grade)||"6"};
+  try { localStorage.setItem("student", JSON.stringify(student)); } catch(e) {}
+  $("modal").classList.add("hidden"); showWho();
+};
+$("nameIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("nameGo").click(); });
+
+showWho(); render(); tick();
+if(!student) askName();
+})();
