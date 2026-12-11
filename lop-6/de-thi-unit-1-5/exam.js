@@ -2,7 +2,9 @@
    Mỗi trang đề khai báo biến EXAM rồi nạp file này.
    - Trắc nghiệm (Phần I): mỗi câu 0,2 điểm, chấm tự động.
    - Tự luận ngắn (sắp xếp câu, viết lại câu): chấm tự động theo đáp án được chấp nhận.
-   - Viết đoạn văn: không chấm tự động; hiện bài mẫu + thang chấm, cô chấm tay (bài viết được gửi về Google Sheet). */
+   - Viết đoạn văn: không chấm tự động; hiện bài mẫu + thang chấm, cô chấm tay (bài viết được gửi về Google Sheet).
+   - Toàn màn hình: bấm "Bắt đầu làm bài" là vào toàn màn hình. Mỗi lần thoát toàn màn hình, chuyển tab/ứng dụng
+     hoặc tải lại trang khi chưa nộp bài đều bị đếm; số lần thoát được gửi về Google Sheet khi nộp bài. */
 (function(){
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
 const L = "ABCD", MCQ_PTS = 0.2;
@@ -18,7 +20,7 @@ const QS = [];
 EXAM.parts.forEach((p,pi)=>p.sections.forEach(s=>s.qs.forEach(q=>{ q.key = pi+"-"+q.n; q.type = q.type || "mcq"; q.pts = q.pts || (q.type==="mcq"?MCQ_PTS:0); q.partIdx = pi; QS.push(q); })));
 const TOTAL = EXAM.total || 10;
 
-let st = {ans:{}, submitted:false, start:null, sent:false};
+let st = {ans:{}, submitted:false, start:null, sent:false, exits:0, log:[]};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
 let student = null;
@@ -122,6 +124,7 @@ function showScore(scroll){
       <tr><td>Phần I – Trắc nghiệm</td><td><b>${vn(mcqPts)} / ${vn(t.mcqN*MCQ_PTS)}</b> (đúng ${t.mcqR}/${t.mcqN} câu)</td></tr>
       <tr><td>Phần II – Sắp xếp &amp; viết lại câu</td><td><b>${vn(shortPts)} / ${vn(shortMax)}</b></td></tr>
       <tr><td>Phần II – Viết đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr>
+      <tr><td>Số lần thoát khỏi bài</td><td class="${st.exits?"exits":""}"><b>${st.exits||0}</b>${st.exits?" (đã gửi về cho cô Châu)":""}</td></tr>
     </table>
     <div style="margin-top:8px">Điểm cả bài sẽ là ${vn(t.auto)} + điểm bài viết (thang ${TOTAL}). Kéo xuống để xem đáp án và giải thích từng câu: <b style="color:#145c34">nền xanh</b> là đúng, <b style="color:#8a1f28">nền đỏ</b> là sai.</div>`;
   if(scroll) r.scrollIntoView({behavior:"smooth",block:"start"});
@@ -147,7 +150,7 @@ function sendResult(){
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:"6", part:EXAM.sheetName,
       score:vn(t.auto), total:`${vn(t.autoMax)} (+ ${vn(t.pend)} điểm viết cô chấm)`, done:QS.filter(q=>grade(q).done).length,
-      wrong:t.wrong.join(", "), writing})}).catch(()=>{});
+      wrong:t.wrong.join(", "), writing, exits:st.exits||0, exitLog:(st.log||[]).join("; ")})}).catch(()=>{});
 }
 
 /* ---------- Đồng hồ (chỉ để nhắc giờ, không tự nộp) ---------- */
@@ -162,14 +165,14 @@ setInterval(tick, 1000);
 document.addEventListener("click", e=>{
   const o = e.target.closest(".opt");
   if(o && !o.disabled && !st.submitted){
-    if(!st.start) st.start = Date.now();
+    if(!st.start){ askName(); return; }
     st.ans[o.dataset.k] = +o.dataset.o; save();
     o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("picked", b===o));
   }
 });
 document.addEventListener("input", e=>{
   const el = e.target.closest("[data-k]"); if(!el || st.submitted) return;
-  if(!st.start) st.start = Date.now();
+  if(!st.start){ el.value = st.ans[el.dataset.k]||""; askName(); return; }
   st.ans[el.dataset.k] = el.value; save();
   const wc = $("wc-"+el.dataset.k); if(wc){ const q = QS.find(x=>x.key===el.dataset.k); wc.textContent = `${words(el.value)} từ${q.words?` (yêu cầu ${q.words})`:""}`; }
 });
@@ -177,8 +180,8 @@ $("submitBtn").onclick = submit;
 $("topSubmit").onclick = submit;
 $("resetBtn").onclick = ()=>{
   if(!confirmReset()) return;
-  st = {ans:{}, submitted:false, start:null, sent:false}; save(); warned = false;
-  $("result").classList.add("hidden"); render(); window.scrollTo(0,0);
+  st = {ans:{}, submitted:false, start:null, sent:false, exits:0, log:[]}; save(); warned = false;
+  $("result").classList.add("hidden"); render(); window.scrollTo(0,0); askName();
 };
 let resetArmed = 0;
 function confirmReset(){
@@ -186,19 +189,56 @@ function confirmReset(){
   resetArmed = Date.now(); $("resetBtn").textContent = "Bấm lần nữa để xóa bài làm"; setTimeout(()=>$("resetBtn").textContent="Làm lại", 4000); return false;
 }
 
-/* ---------- Tên học sinh ---------- */
+/* ---------- Tên học sinh & bắt đầu làm bài ---------- */
 function showWho(){ $("who").textContent = student ? `👤 ${student.name}` : "👤 Nhập tên"; }
-function askName(){ $("nameIn").value = student ? student.name : ""; $("modal").classList.remove("hidden"); $("nameIn").focus(); }
-$("who").onclick = askName;
+function askName(){
+  if(st.submitted) return;
+  $("nameIn").value = student ? student.name : "";
+  $("nameGo").textContent = st.start ? "Tiếp tục làm bài →" : "Bắt đầu làm bài →";
+  $("nameErr").textContent = st.exits ? `Em đã thoát khỏi bài ${st.exits} lần. Cô Châu sẽ biết đấy!` : "";
+  $("modal").classList.remove("hidden"); $("nameIn").focus();
+}
+$("who").onclick = ()=>{ if(!st.submitted) askName(); };
 $("nameGo").onclick = ()=>{
   const name = $("nameIn").value.trim().replace(/\s+/g," ");
   if(name.length < 2){ $("nameErr").textContent = "Em nhập họ và tên nhé."; return; }
   student = {name, grade:(student&&student.grade)||"6"};
   try { localStorage.setItem("student", JSON.stringify(student)); } catch(e) {}
   $("modal").classList.add("hidden"); showWho();
+  if(!st.start){ st.start = Date.now(); save(); tick(); }
+  enterFs();
 };
 $("nameIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("nameGo").click(); });
 
+/* ---------- Toàn màn hình & đếm số lần thoát ---------- */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+function enterFs(){
+  const el = document.documentElement;
+  try { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if(r && r.catch) r.catch(()=>{}); } catch(e) {}
+}
+const active = () => st.start && !st.submitted;
+let lastExit = 0;
+function recordExit(why){
+  if(!active()) return;
+  const now = Date.now();
+  if(now - lastExit < 1500) return;   /* thoát toàn màn hình + chuyển tab cùng lúc chỉ tính 1 lần */
+  lastExit = now;
+  st.exits = (st.exits||0) + 1;
+  const t = new Date(); st.log = (st.log||[]).concat(`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} ${why}`);
+  save(); showExit();
+}
+function showExit(){
+  $("exitMsg").innerHTML = `Đây là lần thoát thứ <b class="exits">${st.exits}</b>.`;
+  $("exitBox").classList.remove("hidden");
+}
+$("backFs").onclick = ()=>{ $("exitBox").classList.add("hidden"); enterFs(); };
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev, ()=>{ if(!fsEl()) recordExit("thoát toàn màn hình"); }));
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) recordExit("chuyển tab/ứng dụng"); });
+/* Tải lại hoặc đóng rồi mở lại trang khi đang làm bài cũng tính là thoát */
+if(active()){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
+if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Máy này không hỗ trợ toàn màn hình; trang vẫn ghi lại mỗi lần em chuyển sang ứng dụng khác.</div>`);
+
 showWho(); render(); tick();
-if(!student) askName();
+if(!st.submitted) askName();
 })();

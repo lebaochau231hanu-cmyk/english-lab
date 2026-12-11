@@ -83,3 +83,6 @@ textarea{font:inherit;width:100%;min-height:150px;padding:12px 14px;border:2px s
 @media (max-width:760px){.opts.four{grid-template-columns:repeat(2,1fr)}.brand{font-size:18px}}
 @media (max-width:520px){.opts,.opts.four{grid-template-columns:1fr}}
 @media print{header,.submitbar,.stripe{display:none}}
+.rules{background:#fff1d6;color:#5a3e05;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:15px}
+.rules ul{margin:6px 0 0;padding-left:20px}.rules li{margin-bottom:4px}
+.exits{color:#8a1f28;font-weight:700}
