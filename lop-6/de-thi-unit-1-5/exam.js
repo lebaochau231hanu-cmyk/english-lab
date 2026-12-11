@@ -55,7 +55,7 @@ function qHTML(q, layout){
   const lock = st.submitted ? "disabled" : "";
   let body = "", cls = "q c"+(q.n%4), fb = "";
   const pts = q.type!=="mcq" ? ` <span class="pts">(${vn(q.pts)} điểm)</span>` : "";
-  const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q):""}</div>`;
+  const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q).replace(/\n/g,"<br>"):""}</div>`;
   if(q.type==="mcq"){
     body = `<div class="opts ${q.layout||layout||""}">` + q.o.map((t,j)=>{
       let c = "opt";
