@@ -53,9 +53,9 @@ function qHTML(q, layout){
   const g = st.submitted ? grade(q) : null;
   const v = st.ans[q.key];
   const lock = st.submitted ? "disabled" : "";
-  let body = "", cls = "q", fb = "";
+  let body = "", cls = "q c"+(q.n%4), fb = "";
   const pts = q.type!=="mcq" ? ` <span class="pts">(${vn(q.pts)} điểm)</span>` : "";
-  const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q):""}</div>`;
+  const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q).replace(/\n/g,"<br>"):""}</div>`;
   if(q.type==="mcq"){
     body = `<div class="opts ${q.layout||layout||""}">` + q.o.map((t,j)=>{
       let c = "opt";
@@ -71,13 +71,13 @@ function qHTML(q, layout){
   }
   if(g){
     if(g.pending){
-      cls += " q-wait";
+      cls = "q q-wait";
       fb = `<div class="fb wait"><b>✍️ Câu này cô sẽ chấm sau (tối đa ${vn(q.pts)} điểm).</b>${g.done?"":" Em chưa viết bài."}<div class="ex">${q.ex}</div></div>`;
     } else if(g.right){
-      cls += " q-ok";
+      cls = "q q-ok";
       fb = `<div class="fb ok"><b>✓ Đúng rồi! +${vn(g.pts)} điểm</b><div class="ex">💡 ${q.ex}</div></div>`;
     } else {
-      cls += " q-bad";
+      cls = "q q-bad";
       const ans = q.type==="mcq" ? `${L[q.a]}. ${fmt(q.o[q.a])}` : esc(q.ans);
       const part = g.pts>0 ? ` (được ${vn(g.pts)}/${vn(q.pts)} điểm)` : "";
       fb = `<div class="fb bad"><b>✗ ${g.done?"Chưa đúng":"Em chưa làm câu này"}${part}. Đáp án đúng: ${ans}</b><div class="ex">💡 ${q.ex}</div></div>`;
@@ -87,10 +87,11 @@ function qHTML(q, layout){
 }
 function render(){
   let h = "";
+  let si = 0;
   EXAM.parts.forEach(p=>{
     h += `<div class="part">${esc(p.title)}</div>`;
     p.sections.forEach(s=>{
-      h += `<div class="sec"><h2>${esc(s.title)}</h2>${s.inst?`<div class="inst">${esc(s.inst)}</div>`:""}`;
+      h += `<div class="sec s${si++%5}"><h2>${esc(s.title)}</h2>${s.inst?`<div class="inst">${esc(s.inst)}</div>`:""}`;
       if(s.audio) h += `<div class="audio">🎧 <b>${esc(s.audio.label)}</b><br><small>Bài nghe phát 2 lượt, giữa hai lượt có 20 giây nghỉ. Em nghe hết 2 lượt rồi chọn đáp án nhé.</small><audio controls preload="none" src="${s.audio.src}"></audio></div>`;
       if(s.passage) h += `<div class="passage">${s.passage}</div>`;
       h += `</div>`;
