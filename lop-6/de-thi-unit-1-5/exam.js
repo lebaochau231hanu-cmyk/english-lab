@@ -3,6 +3,8 @@
    - Trắc nghiệm (Phần I): mỗi câu 0,2 điểm, chấm tự động.
    - Tự luận ngắn (sắp xếp câu, viết lại câu): chấm tự động theo đáp án được chấp nhận.
    - Viết đoạn văn: không chấm tự động; hiện bài mẫu + thang chấm, cô chấm tay (bài viết được gửi về Google Sheet).
+   - Nút “Tải đề (Word)”: tải file de-thi-N.docx (bản cho học sinh, không có đáp án/lời thoại) nằm cùng thư mục với trang đề;
+     nút ẩn đi từ lúc bấm “Bắt đầu làm bài” đến khi nộp bài.
    - Toàn màn hình: bấm "Bắt đầu làm bài" là vào toàn màn hình. Mỗi lần thoát toàn màn hình, chuyển tab/ứng dụng
      hoặc tải lại trang khi chưa nộp bài đều bị đếm; số lần thoát được gửi về Google Sheet khi nộp bài. */
 (function(){
@@ -141,7 +143,7 @@ function submit(){
     w.scrollIntoView({behavior:"smooth",block:"center"}); return;
   }
   $("warn").classList.add("hidden");
-  st.submitted = true; save(); render(); sendResult(); showScore(true);
+  st.submitted = true; save(); render(); sendResult(); showScore(true); syncDl();
 }
 function sendResult(){
   if(st.sent || !SHEET_URL) return;
@@ -182,7 +184,7 @@ $("topSubmit").onclick = submit;
 $("resetBtn").onclick = ()=>{
   if(!confirmReset()) return;
   st = {ans:{}, submitted:false, start:null, sent:false, exits:0, log:[]}; save(); warned = false;
-  $("result").classList.add("hidden"); render(); window.scrollTo(0,0); askName();
+  $("result").classList.add("hidden"); render(); syncDl(); window.scrollTo(0,0); askName();
 };
 let resetArmed = 0;
 function confirmReset(){
@@ -207,7 +209,7 @@ $("nameGo").onclick = ()=>{
   try { localStorage.setItem("student", JSON.stringify(student)); } catch(e) {}
   $("modal").classList.add("hidden"); showWho();
   if(!st.start){ st.start = Date.now(); save(); tick(); }
-  enterFs();
+  syncDl(); enterFs();
 };
 $("nameIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("nameGo").click(); });
 
@@ -240,6 +242,13 @@ document.addEventListener("visibilitychange", ()=>{ if(document.hidden) recordEx
 if(active()){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
 if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Máy này không hỗ trợ toàn màn hình; trang vẫn ghi lại mỗi lần em chuyển sang ứng dụng khác.</div>`);
 
-showWho(); render(); tick();
+/* ---------- Nút tải đề (Word) – ẩn trong lúc đang làm bài ---------- */
+const DOCX = EXAM.docx || (location.pathname.replace(/\/(index\.html)?$/,"").split("/").pop() + ".docx");
+const dlLink = cls => `<a class="${cls} dl-word" href="${DOCX}" download>📄 Tải đề (Word)</a>`;
+$("timer").insertAdjacentHTML("beforebegin", dlLink("pill"));
+$("nameGo").insertAdjacentHTML("afterend", `<div class="dl-modal">Muốn in đề ra giấy? ${dlLink("")}</div>`);
+function syncDl(){ document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden", !!active())); }
+
+showWho(); render(); tick(); syncDl();
 if(!st.submitted) askName();
 })();
