@@ -103,3 +103,4 @@ textarea{font:inherit;width:100%;min-height:150px;padding:12px 14px;border:2px s
 .q.q-wait{background:#e4e0fa;border-color:#7b6fd0}
 .q.q-wait textarea{background:#fff}
 textarea,.line-in{background:rgba(255,255,255,.9)}
+.q-img{display:block;max-width:220px;width:60%;margin:8px auto 10px;border-radius:10px;background:#fff}
