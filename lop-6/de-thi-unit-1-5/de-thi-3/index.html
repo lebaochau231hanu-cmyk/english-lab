@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi 3 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 6</a> › <a href="../">Đề thi Unit 1–5</a> › Đề thi 3</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
+<main>
+  <span class="tag">KHỐI 6 · ĐỀ KIỂM TRA CUỐI HỌC KỲ I · UNIT 1–5</span>
+  <h1>Đề thi <mark>số 3</mark></h1>
+  <p class="lead">Global Success 6 · Unit 1–5 · 60 phút (gồm phần nghe). Em làm hết bài rồi bấm “Nộp bài” để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+  id: "lop6-unit1-5-de-3", sheetName: "Đề thi Unit 1–5 – Đề thi 3", minutes: 60, total: 10,
+  parts: [
+  { title: "PHẦN I. TRẮC NGHIỆM (8,0 điểm · mỗi câu 0,2 điểm)", sections: [
+    { title: "A. Pronunciation (Câu 1–4)", inst: "Choose the word whose underlined part differs from the other three in pronunciation.", layout: "four", qs: [
+      {n:1, o:["b[u]s","c[u]p","p[u]t","s[u]n"], a:2, ex:"Chữ u trong p<b>u</b>t đọc là /ʊ/ (như “u” ngắn). Trong bus, cup, sun, u đọc là /ʌ/ (như “ă”)."},
+      {n:2, o:["fl[a]t","m[a]p","g[a]te","b[a]g"], a:2, ex:"Chữ a trong g<b>a</b>te (có e câm ở cuối) đọc là /eɪ/ (như “ây”). Trong flat, map, bag, a đọc là /æ/."},
+      {n:3, o:["roof[s]","room[s]","desk[s]","lamp[s]"], a:1, ex:"room kết thúc bằng /m/ (âm hữu thanh) → room<b>s</b> đọc /z/. roof, desk, lamp kết thúc bằng /f/, /k/, /p/ (âm vô thanh) → -s đọc /s/."},
+      {n:4, o:["s[ch]ool","[ch]air","[ch]ild","[ch]eese"], a:0, ex:"ch trong s<b>ch</b>ool đọc là /k/. Trong chair, child, cheese, ch đọc là /tʃ/ (như “ch”)."},
+    ]},
+    { title: "B. Vocabulary and Grammar (Câu 5–16)", inst: "Choose the correct answer to each question.", layout: "four", qs: [
+      {n:5, q:"We use a ______ to draw straight lines in our notebooks.", o:["pencil case","ruler","rubber","schoolbag"], a:1, ex:"“draw straight lines” = kẻ đường thẳng → dùng <b>ruler</b> (thước kẻ). Rubber = cục tẩy, pencil case = hộp bút."},
+      {n:6, q:"The pupils have lunch in the school ______.", o:["canteen","gym","computer room","playground"], a:0, ex:"“have lunch” = ăn trưa → ở <b>canteen</b> (căng tin). Gym = phòng thể dục."},
+      {n:7, q:"Nam ______ his school uniform on Mondays.", o:["wear","wearing","wears","is wear"], a:2, ex:"“on Mondays” (vào các thứ Hai) → thói quen → hiện tại đơn. Nam = he → <b>wears</b>."},
+      {n:8, q:"Look at the picture. What is it?", img:"wardrobe.jpg", alt:"Tủ có hai cánh mở, bên trong treo ba chiếc áo sơ mi", o:["A wardrobe.","A bookcase.","A sofa.","A fridge."], a:0, ex:"Tủ có hai cánh, bên trong treo quần áo → <b>wardrobe</b> (tủ quần áo). Bookcase = giá sách, fridge = tủ lạnh."},
+      {n:9, q:"Kim is standing in the middle, with Ben on her left and Mia on her right. Kim is ______ Ben and Mia.", o:["between","behind","opposite","in front of"], a:0, ex:"Kim đứng ở giữa, một bạn bên trái, một bạn bên phải → <b>between</b> Ben and Mia (ở giữa)."},
+      {n:10, q:"There ______ two windows in our art room.", o:["are","is","has","have"], a:0, ex:"“two windows” số nhiều → There <b>are</b>. (Không dùng has/have sau There.)"},
+      {n:11, q:"Listen! My neighbours ______ a song in the garden.", o:["sings","are singing","is singing","singing"], a:1, ex:"“Listen!” → việc đang xảy ra → hiện tại tiếp diễn. “My neighbours” số nhiều = they → <b>are singing</b>."},
+      {n:12, q:"This is ______ lunch box. Her name is on it.", o:["Hoa’s","Hoas’","Hoas","Hoa"], a:0, ex:"Hộp cơm của Hoa (1 người) → sở hữu cách: <b>Hoa’s</b> lunch box."},
+      {n:13, q:"You can see many old objects from the town at the ______.", o:["bakery","bus stop","museum","sports centre"], a:2, ex:"Xem nhiều đồ vật cổ của thị trấn → ở <b>museum</b> (bảo tàng). Bakery = tiệm bánh."},
+      {n:14, q:"The path by the lake is ______ than the path up the hill.", o:["shorter","short","more short","shortest"], a:0, ex:"Có “than” → so sánh hơn. short là tính từ ngắn → thêm -er: <b>shorter</b>."},
+      {n:15, q:"Tuan often helps classmates with their homework. He is very ______.", o:["noisy","shy","lazy","helpful"], a:3, ex:"Hay giúp các bạn làm bài tập → <b>helpful</b> (hay giúp đỡ). Noisy = ồn ào, shy = nhút nhát, lazy = lười."},
+      {n:16, q:"A ______ is a piece of land with water all around it.", o:["valley","island","forest","waterfall"], a:1, ex:"Một vùng đất có nước bao quanh → <b>island</b> (hòn đảo)."},
+    ]},
+    { title: "C. Listening – Task 1 (Câu 17–20)", inst: "Listen to An and Leo talking about a school club. You will hear the conversation twice.",
+      audio: {label:"Task 1 – An và Leo nói về câu lạc bộ ở trường", src:"../audio/de-3-task-1.mp3"}, qs: [
+      {n:17, q:"Which club is Leo joining?", o:["The art club.","The garden club.","The music club.","The chess club."], a:1, layout:"four", ex:"Leo nói: “Not this term. I want to grow some plants, so I’m joining <b>the garden club</b>.” Leo không tham gia CLB mỹ thuật."},
+      {n:18, q:"Where should Leo go for today’s meeting?", o:["To the garden.","To the library.","To the science room.","To the school hall."], a:2, layout:"four", ex:"“We usually do, but it’s raining. Let’s meet in <b>the science room</b> at three thirty.” Bình thường họp ở vườn, nhưng hôm nay trời mưa."},
+      {n:19, q:"What will the students do first?", o:["Put seeds in cups.","Paint some signs.","Water the plants.","Clean the tables."], a:0, layout:"four", ex:"“Not today. <b>First, we put seeds in small cups.</b> We can make the signs next week.” Làm biển tên để tuần sau."},
+      {n:20, q:"What does An ask Leo to bring?", o:["A bag of seeds.","A bottle of water.","An empty yoghurt cup.","An old newspaper."], a:2, ex:"“No, our teacher has the seeds. Just bring <b>an empty yoghurt cup</b> from home.” Cô giáo đã có hạt giống rồi."},
+    ]},
+    { title: "C. Listening – Task 2 (Câu 21–24)", inst: "Listen to a message for visitors at Lake Park. You will hear the message twice.",
+      audio: {label:"Task 2 – Thông báo cho khách ở công viên Lake Park", src:"../audio/de-3-task-2.mp3"}, qs: [
+      {n:21, q:"Which path can visitors use before noon?", o:["The Hill Path.","The Forest Path.","The East Path.","The Lake Path."], a:3, layout:"four", ex:"“The Hill Path is closed this morning. If you want to go for a walk before noon, please use <b>the Lake Path</b>.”"},
+      {n:22, q:"Where is the place to leave bicycles?", o:["Behind the ticket office.","Between the bridge and the café.","Next to the main gate.","Opposite the picnic area."], a:2, ex:"“Please leave your bicycles <b>next to the main gate</b>.”"},
+      {n:23, q:"What time does the boat trip start?", o:["At 9:15.","At 9:30.","At 9:45.","At 10:00."], a:3, layout:"four", ex:"“You can buy boat tickets … from nine thirty, but the boat trip starts at <b>ten o’clock</b>.” 9:30 là giờ bắt đầu bán vé, không phải giờ đi thuyền."},
+      {n:24, q:"What should visitors carry on the walk?", o:["Water.","A map.","A camera.","Lunch."], a:0, layout:"four", ex:"“You don’t need a map … Please carry <b>some water</b> with you.” Không cần mang bản đồ vì trên đường có biển chỉ dẫn."},
+    ]},
+    { title: "D. Gap Fill (Câu 25–28)", inst: "Read the email and choose the correct word or phrase for each blank.", layout: "four",
+      passage: "<p>Hi Huy,</p><p>My family now lives above a bookshop. Our flat is smaller ______ <b>(25)</b> our old house, but it gets more light. In the living room, there ______ <b>(26)</b> a low table and two chairs by the window. I usually do my homework at that table. Right now, my brother ______ <b>(27)</b> a picture of the street. The bookshop closes at six, so the street is very ______ <b>(28)</b> in the evening. There are hardly any cars or people then.</p><p>See you on Saturday,<br>Mai</p><p class=\"src\">(Ngữ liệu tự biên soạn)</p>", qs: [
+      {n:25, o:["than","as","with","from"], a:0, ex:"So sánh hơn: <b>smaller than</b> (nhỏ hơn)."},
+      {n:26, o:["am","have","is","do"], a:2, ex:"Sau There, danh từ đầu tiên là “a low table” (số ít) → There <b>is</b> a low table and two chairs."},
+      {n:27, o:["draw","is drawing","are drawing","drawing"], a:1, ex:"“Right now” → hiện tại tiếp diễn. “my brother” = he → <b>is drawing</b>."},
+      {n:28, o:["crowded","noisy","busy","quiet"], a:3, ex:"Câu sau nói “hầu như không có xe hay người” (hardly any cars or people) → con phố rất <b>quiet</b> (yên tĩnh)."},
+    ]},
+    { title: "E. Reading Comprehension (Câu 29–34)", inst: "Read the notice and choose the best answer to each question.",
+      passage: "<p><b>SATURDAY AT GREEN STREET LIBRARY</b></p><p>The library opens at 8:30 a.m. The Story Corner starts at 9:00 and finishes at 9:30. It is for children aged six to eight. The Map Game is for children aged ten to twelve. It starts at 9:45 in Room 2, upstairs. Players must sign up at the front desk before 9:40. Bring a pencil for the game. If you forget yours, you can get one at the front desk. You can read in the garden after the game, but library books must stay inside. On rainy days, the garden is closed, but all indoor activities go on as usual.</p><p class=\"src\">(Ngữ liệu tự biên soạn)</p>", qs: [
+      {n:29, q:"Linh is seven and arrives at 8:50. What can she join?", o:["The Map Game at 9:45.","The Map Game at 9:00.","The Story Corner at 8:30.","The Story Corner at 9:00."], a:3, ex:"Linh 7 tuổi → hợp với Story Corner (cho trẻ 6–8 tuổi), bắt đầu lúc <b>9:00</b>. Map Game dành cho trẻ 10–12 tuổi; 8:30 là giờ thư viện mở cửa."},
+      {n:30, q:"Quan is eleven. He arrives at 9:35 and wants to play the Map Game. Where should he go first?", o:["To Room 2.","To the garden.","To the Story Corner.","To the front desk."], a:3, layout:"four", ex:"“Players must sign up at <b>the front desk</b> before 9:40.” Quan đến lúc 9:35 nên phải đến quầy lễ tân đăng ký trước, rồi mới lên Phòng 2."},
+      {n:31, q:"A Map Game player leaves her pencil at home. What should she do?", o:["Look for a pencil in the garden.","Wait for the Story Corner to finish.","Get a pencil at the front desk.","Ask for a pencil at the Story Corner."], a:2, ex:"“If you forget yours, you can <b>get one at the front desk</b>.”"},
+      {n:32, q:"It is raining on Saturday morning. What can Minh do?", o:["Read in the garden as usual.","Play the Map Game in the garden.","Join an indoor activity at its usual time.","Join the Story Corner only after the rain stops."], a:2, ex:"“On rainy days, the garden is closed, but <b>all indoor activities go on as usual</b>.” Vườn đóng cửa nên A, B sai."},
+      {n:33, q:"After the game, Vy wants to finish a library book. Which plan follows the rules?", o:["Read it in the garden and bring it back later.","Stay inside the library to read it.","Take it outside and read by the front door.","Read it on a bench in the street."], a:1, ex:"“Library books must stay inside” (sách của thư viện phải để ở trong) → Vy phải <b>ở trong thư viện</b> để đọc."},
+      {n:34, q:"A father brings his eight-year-old son and ten-year-old daughter. Which plan is right for both children?", o:["Both children join the Story Corner.","Both children join the Map Game.","His son joins the Story Corner, and his daughter signs up for the Map Game at 9:35.","His son joins the Story Corner, and his daughter signs up for the Map Game at 9:50."], a:2, ex:"Con trai 8 tuổi → Story Corner (6–8 tuổi). Con gái 10 tuổi → Map Game (10–12 tuổi), phải đăng ký <b>trước 9:40</b> → 9:35 đúng, 9:50 là muộn."},
+    ]},
+    { title: "F. Everyday English (Câu 35–40)", inst: "Choose the best reply or the correct order to make a conversation.", qs: [
+      {n:35, q:"Nick: “Hi, I’m Nick. I’m new here.”", o:["Nice to meet you, Nick. I’m Lan.","I’m fine, thank you.","Goodbye, Nick.","Yes, I am."], a:0, ex:"Bạn mới tự giới thiệu → đáp lại bằng lời chào và giới thiệu mình: “<b>Nice to meet you, Nick. I’m Lan.</b>” “I’m fine, thank you” là câu trả lời cho “How are you?”. (Unit 1, tr.11)"},
+      {n:36, q:"Mi: “What about putting the sofa next to the window?”", o:["It’s a big sofa.","Great idea!","No, it isn’t.","I’m sitting on it."], a:1, ex:"“What about + V-ing …?” là lời gợi ý → đồng ý: “<b>Great idea!</b>” (Unit 2 – Making suggestions, tr.20)"},
+      {n:37, q:"Tom: “What’s your brother like?”", o:["He’s tall with short hair.","He’s funny and clever.","He likes football.","He’s in the garden."], a:1, ex:"“What’s he <b>like</b>?” hỏi về <b>tính cách</b> → “He’s funny and clever.” Câu A nói ngoại hình, là câu trả lời cho “What does he look like?”. (Unit 3, tr.31)"},
+      {n:38, q:"“Excuse me. How can I get to the museum?”", o:["It’s very old.","I like museums.","Go straight ahead. It’s on your right.","Yes, you can."], a:2, ex:"Người ta hỏi đường đến bảo tàng → chỉ đường: “<b>Go straight ahead. It’s on your right.</b>” (Đi thẳng. Nó ở bên phải bạn.) (Unit 4 – Asking for and giving directions, tr.43)"},
+      {n:39, q:"Put the sentences in the correct order to make a conversation.\na. No, it isn’t. It’s on the sofa, next to the TV.\nb. Mum, where’s my cat?\nc. Is it under the table?\nd. Oh, I can see it now. Thanks, Mum!\ne. It’s in the living room.", o:["b – e – c – a – d","b – c – e – a – d","e – b – c – a – d","b – e – a – c – d"], a:0, ex:"Hỏi mèo ở đâu (b) → “Ở phòng khách” (e) → hỏi “Có phải ở dưới bàn không?” (c) → “Không, nó ở trên ghế sofa” (a) → cảm ơn (d). Thứ tự: <b>b – e – c – a – d</b>. (Unit 2)"},
+      {n:40, q:"Put the sentences in the correct order to make a conversation.\na. OK. What time can we meet?\nb. Great idea! When can we go?\nc. Mi, let’s visit Ha Long Bay this summer.\nd. At 7 a.m. at the bus station.\ne. How about next Saturday?", o:["c – e – b – a – d","b – c – e – a – d","c – b – a – e – d","c – b – e – a – d"], a:3, ex:"Rủ đi Vịnh Hạ Long (c) → đồng ý, hỏi khi nào đi (b) → gợi ý “thứ Bảy tới” (e) → đồng ý, hỏi mấy giờ gặp (a) → trả lời giờ và nơi gặp (d). Thứ tự: <b>c – b – e – a – d</b>. (Unit 5 – Making appointments, tr.53)"},
+    ]},
+  ]},
+  { title: "PHẦN II. TỰ LUẬN (2,0 điểm)", sections: [
+    { title: "A. Sentence Ordering (Câu 1–4)", inst: "Put the words or phrases in the correct order to make complete sentences. Use all the words or phrases.", qs: [
+      {n:1, type:"text", pts:0.1, q:"every evening / My cousin / practises the piano", ans:"My cousin practises the piano every evening.", acc:["My cousin practises the piano every evening","Every evening my cousin practises the piano"], ex:"Câu hiện tại đơn: <b>Chủ ngữ + động từ + tân ngữ + thời gian</b> → My cousin + practises the piano + every evening."},
+      {n:2, type:"text", pts:0.1, q:"behind / The toy train / the curtain / is", ans:"The toy train is behind the curtain.", acc:["The toy train is behind the curtain"], ex:"<b>Chủ ngữ + is + giới từ chỉ vị trí + đồ vật</b> → The toy train is behind (phía sau) the curtain."},
+      {n:3, type:"text", pts:0.1, q:"making / Are / now / the pupils / paper flowers", ans:"Are the pupils making paper flowers now?", acc:["Are the pupils making paper flowers now","Are the pupils now making paper flowers"], ex:"Câu hỏi hiện tại tiếp diễn: <b>Are + chủ ngữ + V-ing + …?</b> Nhớ viết hoa chữ đầu và thêm dấu chấm hỏi."},
+      {n:4, type:"text", pts:0.1, q:"three cushions / the bench / There are / on", ans:"There are three cushions on the bench.", acc:["There are three cushions on the bench","On the bench there are three cushions"], ex:"<b>There are + số lượng + danh từ + nơi chốn</b> → There are three cushions + on the bench."},
+    ]},
+    { title: "B. Sentence Rewriting (Câu 5–7)", inst: "Complete the second sentence so that it has the same meaning as the first. Use the given word without changing it.", qs: [
+      {n:5, type:"criteria", pts:0.2, q:"The tablet belongs to Alex. (Alex’s)", prefix:"This is …", ans:"This is Alex’s tablet.",
+        crit:[{rx:/alex's tablet/, pts:0.1},{rx:/^(this is )?alex's tablet$/, pts:0.1}],
+        ex:"“belongs to Alex” = là của Alex → sở hữu cách <b>Alex’s tablet</b> (0,1 điểm); viết đúng câu <b>This is Alex’s tablet.</b> (0,1 điểm)."},
+      {n:6, type:"criteria", pts:0.2, q:"The bookcase is behind the armchair. (front)", prefix:"The armchair …", ans:"The armchair is in front of the bookcase.",
+        crit:[{rx:/in front of/, pts:0.1},{rx:/^(the armchair )?is in front of the bookcase$/, pts:0.1}],
+        ex:"Giá sách ở phía sau ghế bành → ghế bành ở <b>phía trước</b> giá sách. Dùng đúng <b>in front of</b> (0,1 điểm); câu đúng: The armchair <b>is in front of the bookcase</b> (0,1 điểm)."},
+      {n:7, type:"criteria", pts:0.2, q:"The west gate is wider than the east gate. (narrower)", prefix:"The east gate …", ans:"The east gate is narrower than the west gate.",
+        crit:[{rx:/narrower than/, pts:0.1},{rx:/^(the east gate )?is narrower than the west gate$/, pts:0.1}],
+        ex:"Cổng tây rộng hơn → cổng đông <b>hẹp hơn</b>. Dùng đúng <b>is narrower than</b> (0,1 điểm); so sánh đúng chiều: The east gate is narrower than <b>the west gate</b> (0,1 điểm)."},
+    ]},
+    { title: "C. Writing in Context (Câu 8–10)", inst: "Câu 8–9 được chấm tự động theo từng ý. Câu 10 cô sẽ chấm tay. Sau khi nộp, em xem bài mẫu và thang chấm để tự đối chiếu nhé.", qs: [
+      {n:8, type:"criteria", pts:0.2, q:"Write ONE sentence for your class chat. Use the present continuous to say what these two students are doing now.\nNina / hang pictures; Paul / move the chairs.", ans:"Nina is hanging pictures, and Paul is moving the chairs.",
+        crit:[{rx:/nina is hanging (the |some )?pictures/, pts:0.1},{rx:/paul is moving (the )?chairs/, pts:0.1}],
+        ex:"Hiện tại tiếp diễn: <b>is + V-ing</b>. hang → hang<b>ing</b>, move → mov<b>ing</b> (bỏ e). Mỗi ý đúng được 0,1 điểm: <b>Nina is hanging pictures</b>, and <b>Paul is moving the chairs</b>."},
+      {n:9, type:"criteria", pts:0.2, q:"Your pen pal is looking for a place to read. Use the information below to write ONE sentence with “than”. Recommend the quieter place.\nThe town square: noisy.\nThe reading garden: quiet.", ans:"Try the reading garden because it is quieter than the town square.",
+        crit:[{rx:/reading garden/, pts:0.1},{rx:/(quieter than the town square|town square is noisier than)/, pts:0.1}],
+        ex:"Giới thiệu đúng nơi yên tĩnh hơn: <b>the reading garden</b> (0,1 điểm); dùng đúng so sánh với than: <b>quieter than the town square</b> (0,1 điểm). Ví dụ: Try the reading garden because it is quieter than the town square."},
+      {n:10, type:"essay", pts:0.6, q:"Write a paragraph of 40–60 words about your favourite place at home.", words:"40–60 từ",
+        hint:"You can use these questions:<ul><li>What is your favourite place at home? Where is it?</li><li>What things are there? Where are they?</li><li>What do you usually do there?</li><li>Why do you like it?</li></ul><b>Cấu trúc gợi ý:</b><ul><li>My favourite place at home is my … (bedroom / living room / balcony / kitchen …).</li><li>It is next to / near / behind … .</li><li>There is a … and a … in it. / There are some … .</li><li>The … is on / under / next to / between … .</li><li>I usually … there (read books / draw / watch TV / do my homework …).</li><li>I like it because it is … (quiet / cosy / bright / beautiful …).</li></ul>",
+        ex:"<b>Bài mẫu:</b> My favourite place is the small balcony next to our living room. There is a chair by the wall and a little table near the door. I usually sit there and draw after school. I like the balcony because it is quiet and I can see the trees in our street.<table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Nội dung: nơi yêu thích, vị trí, hai đồ vật và vị trí của ít nhất một đồ vật (0,1); hoạt động thường làm và lý do yêu thích (0,1)</td><td>0,20</td></tr><tr><td>Hình thức và độ dài: một đoạn 40–60 từ</td><td>0,10</td></tr><tr><td>Bố cục, liên kết: ý hợp lý, các câu nối tiếp tự nhiên</td><td>0,10</td></tr><tr><td>Từ vựng – ngữ pháp: từ phù hợp, cấu trúc rõ nghĩa để tả nơi chốn, vị trí, thói quen</td><td>0,10</td></tr><tr><td>Chính tả, viết hoa và dấu câu</td><td>0,10</td></tr></table>"},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../exam.js"></script>
+</body>
+</html>
