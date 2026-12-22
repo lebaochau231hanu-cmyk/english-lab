@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Khối 6 · Unit 5 · Bài bổ trợ · Châu's English Lab</title>
+<style>
+:root{--ink:#16181d;--muted:#5b6270;--line:#e7e8ec;--g:#1f8a4c;--gbg:#e3f6ec;--ok:#1f8a4c;--okbg:#e3f6ec;--bad:#c62828;--badbg:#fdecec;--y:#f6d365}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:"Inter","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;background:#fbfbfd}
+body{background:radial-gradient(900px 500px at 0% 0%,#fff7d6 0,transparent 60%),radial-gradient(800px 500px at 100% 0%,#fde4ec 0,transparent 60%),#fbfbfd}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+header{display:flex;align-items:center;gap:18px;padding:14px clamp(16px,4vw,56px);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px;color:inherit;text-decoration:none}
+.dots{display:flex}.dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px}
+.crumb{color:var(--muted);font-weight:600}.crumb a{color:inherit}
+.score{margin-left:auto;background:var(--gbg);color:#11593a;font-weight:800;border-radius:999px;padding:6px 16px}
+main{max-width:900px;margin:0 auto;padding:28px clamp(14px,4vw,40px) 80px}
+.tag{display:inline-block;background:#dfeee6;color:#1d4d36;font-weight:700;letter-spacing:2px;font-size:13px;padding:7px 16px;border-radius:999px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;font-weight:900;margin:16px 0 20px}
+h1 mark{background:var(--y);color:#3a2c00;padding:0 12px;border-radius:12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;cursor:pointer;text-align:left}
+.tabs button small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.tabs button.on{border-color:var(--g);background:var(--gbg);color:#11593a}
+.who{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}.who input{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 10px;margin-left:6px;width:200px}
+.part{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px clamp(14px,3vw,26px);margin:0 0 18px;box-shadow:0 4px 0 rgba(20,20,40,.05)}
+.part h2{margin:0;font-size:22px;letter-spacing:-.5px}.part .vi{margin:2px 0 12px;color:var(--muted);font-weight:600}
+.q{padding:10px 0;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}
+.q .n{display:inline-block;min-width:34px;font-weight:800;color:var(--g)}
+.opt{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 14px;margin:4px 6px 0 0;cursor:pointer;min-height:38px}
+.opt.sel{border-color:#4a9df0;background:#e8f2fe}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid #9aa0ab;text-align:center;font-weight:800;color:#1d4ed8;padding:0 6px}
+input.gap{font:inherit;border:2px solid var(--line);border-radius:10px;padding:4px 10px;width:170px;background:#f7f8fa}
+input.rw{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 10px;width:100%;margin-top:6px;background:#f7f8fa}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.no{border-color:var(--bad);background:var(--badbg)}
+.mcrow{margin-top:4px}
+.ex{display:none;margin-top:8px;background:#fffbea;border-left:4px solid var(--y);border-radius:8px;padding:8px 12px;font-size:15px}
+.q.done .ex{display:block}.ex b.k{color:var(--ok)}
+.mark{font-weight:900;margin-left:6px}.mark.y{color:var(--ok)}.mark.x{color:var(--bad)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;bottom:0;background:rgba(251,251,253,.95);padding:12px 0;border-top:1px solid var(--line)}
+.bar button{font:inherit;font-weight:800;border-radius:14px;padding:10px 20px;border:2px solid var(--g);cursor:pointer}
+.go{background:var(--g);color:#fff}.again{background:#fff;color:var(--g)}
+.res{font-weight:800}
+@media(max-width:560px){input.gap{width:130px}}
+</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 6</a> › <a href="../">Unit 5</a> › Bài bổ trợ</span><span class="score" id="score"></span></header>
+<main>
+<span class="tag">KHỐI 6 · UNIT 5 · BÀI BỔ TRỢ</span>
+<h1>Bài tập <mark>bổ trợ</mark></h1>
+<div class="who"><label>Tên<input id="nm" autocomplete="off"></label><label>Lớp<input id="cl" autocomplete="off" style="width:90px"></label></div>
+<div class="tabs" id="tabs"></div>
+<div id="sheet"></div>
+<div class="bar"><button type="button" class="go" id="check">Nộp bài &amp; chấm điểm</button><button type="button" class="again" id="reset">Làm lại phiếu này</button><span class="res" id="res"></span></div>
+</main>
+<script>
+const SETS=[
+{id:'p1',tab:'Phiếu 1 · Ngữ pháp Unit 5',sub:'a / an · some / any · much / many · must / mustn\'t',parts:[
+{t:'Part 1. A / AN',vi:'Điền a hoặc an vào chỗ trống.',type:'pick',opts:['a','an'],q:[
+['I have ___ apple.','an','"apple" bắt đầu bằng nguyên âm /æ/ → an.'],
+['She is ___ teacher.','a','"teacher" bắt đầu bằng phụ âm /t/ → a.'],
+['He has ___ umbrella.','an','"umbrella" bắt đầu bằng nguyên âm /ʌ/ → an.'],
+['This is ___ big dog.','a','Nhìn từ ngay sau: "big" bắt đầu bằng phụ âm → a.'],
+['My father is ___ engineer.','an','"engineer" bắt đầu bằng nguyên âm /e/ → an.'],
+['There is ___ egg on the plate.','an','"egg" bắt đầu bằng nguyên âm /e/ → an.'],
+['I want ___ banana.','a','"banana" bắt đầu bằng phụ âm /b/ → a.'],
+['It is ___ interesting book.','an','Từ ngay sau là "interesting" (nguyên âm /ɪ/) → an.'],
+['She has ___ orange bag.','an','Từ ngay sau là "orange" (nguyên âm /ɒ/) → an.'],
+['He is ___ student.','a','"student" bắt đầu bằng phụ âm /s/ → a.']]},
+{t:'Part 2. SOME / ANY',vi:'Điền some hoặc any vào chỗ trống.',type:'pick',opts:['some','any'],q:[
+['There are ___ apples on the table.','some','Câu khẳng định → some.'],
+['I don\'t have ___ money.','any','Câu phủ định (don\'t) → any.'],
+['Would you like ___ milk?','some','Lời mời "Would you like…?" dùng some.'],
+['There isn\'t ___ water in the bottle.','any','Câu phủ định (isn\'t) → any.'],
+['My mother buys ___ vegetables.','some','Câu khẳng định → some.'],
+['Are there ___ eggs in the fridge?','any','Câu hỏi Yes/No → any.'],
+['We need ___ sugar.','some','Câu khẳng định → some.'],
+['I don\'t have ___ brothers.','any','Câu phủ định → any.'],
+['There are ___ students in the classroom.','some','Câu khẳng định → some.'],
+['Do you have ___ pets?','any','Câu hỏi Yes/No → any.']]},
+{t:'Part 3. MUCH / MANY',vi:'Điền much hoặc many vào chỗ trống.',type:'pick',opts:['much','many'],q:[
+['How ___ books do you have?','many','"books" đếm được, số nhiều → How many.'],
+['How ___ water do you drink every day?','much','"water" không đếm được → How much.'],
+['How ___ students are there in your class?','many','"students" đếm được, số nhiều → How many.'],
+['How ___ milk is there in the fridge?','much','"milk" không đếm được → How much.'],
+['How ___ apples do you want?','many','"apples" đếm được, số nhiều → How many.'],
+['How ___ money do you need?','much','"money" không đếm được → How much.'],
+['How ___ chairs are there in the room?','many','"chairs" đếm được, số nhiều → How many.'],
+['How ___ rice do you eat every day?','much','"rice" không đếm được → How much.'],
+['How ___ friends do you have?','many','"friends" đếm được, số nhiều → How many.'],
+['How ___ time do we have?','much','"time" (thời gian) không đếm được → How much.']]},
+{t:'Part 4. MUST / MUSTN\'T',vi:'Điền must hoặc mustn\'t vào chỗ trống.',type:'pick',opts:['must','mustn\'t'],q:[
+['You ___ do your homework.','must','Làm bài tập là việc cần làm → must.'],
+['You ___ run in the hospital.','mustn\'t','Chạy trong bệnh viện là việc bị cấm → mustn\'t.'],
+['Students ___ wear uniforms at this school.','must','Mặc đồng phục là quy định bắt buộc → must.'],
+['You ___ eat in the library.','mustn\'t','Ăn trong thư viện là việc bị cấm → mustn\'t.'],
+['We ___ brush our teeth every day.','must','Đánh răng hằng ngày là việc cần làm → must.'],
+['You ___ touch the fire. It\'s dangerous.','mustn\'t','"It\'s dangerous" → không được chạm → mustn\'t.'],
+['Children ___ listen to their parents.','must','Nghe lời bố mẹ là việc nên/phải làm → must.'],
+['You ___ be late for school.','mustn\'t','Đi học muộn là việc không được làm → mustn\'t.'],
+['We ___ keep our classroom clean.','must','Giữ lớp sạch là việc phải làm → must.'],
+['You ___ talk loudly in the cinema.','mustn\'t','Nói to trong rạp phim là việc bị cấm → mustn\'t.']]}]},
+{id:'p2',tab:'Phiếu 2 · Ôn tập Unit 1–5',sub:'Hiện tại đơn · hiện tại tiếp diễn · there is/are · giới từ · so sánh · must',parts:[
+{t:'Part 1. Multiple choice',vi:'Chọn đáp án đúng A, B hoặc C.',type:'mc',q:[
+['My sister usually ___ to school at 7 a.m.',['go','goes','going'],1,'"usually" → hiện tại đơn; chủ ngữ "my sister" (she) → goes.'],
+['There ___ a big sofa in the living room.',['is','are','am'],0,'"a big sofa" số ít → There is.'],
+['Look! The boys ___ football in the garden.',['play','plays','are playing'],2,'"Look!" → đang xảy ra → hiện tại tiếp diễn: are playing.'],
+['Ha Noi is ___ than my hometown.',['big','bigger','biggest'],1,'Có "than" → so sánh hơn: big → bigger (gấp đôi g).'],
+['You ___ throw rubbish in the forest.',['must','mustn\'t','are'],1,'Vứt rác trong rừng là việc bị cấm → mustn\'t.'],
+['My bedroom is ___ the bathroom and the kitchen.',['between','on','under'],0,'"… and …" → between A and B (ở giữa).'],
+['How ___ apples are there in the fridge?',['much','many','any'],1,'"apples" đếm được, số nhiều → How many.'],
+['My best friend ___ very friendly and helpful.',['am','are','is'],2,'"my best friend" = he/she → is.'],
+['We ___ go swimming on Sundays.',['usually','now','at the moment'],0,'"go" (hiện tại đơn) + "on Sundays" (thói quen) → trạng từ tần suất usually.'],
+['There aren\'t ___ chairs in the classroom.',['some','any','a'],1,'Câu phủ định → any.'],
+['Mount Everest is the ___ mountain in the world.',['high','higher','highest'],2,'"the … in the world" → so sánh nhất: the highest.'],
+['You ___ bring a tent when you go camping.',['must','mustn\'t','isn\'t'],0,'Đi cắm trại cần mang lều → must.'],
+['My parents ___ watching TV now.',['is','are','am'],1,'"my parents" số nhiều + "now" → are watching.'],
+['There is ___ milk in the fridge.',['some','many','a'],0,'"milk" không đếm được, câu khẳng định → some.'],
+['My house is ___ than yours.',['comfortable','more comfortable','most comfortable'],1,'Tính từ dài + "than" → more comfortable.'],
+['The cat is sleeping ___ the table.',['under','between','opposite'],0,'Chỉ có một vật (the table) → under (bên dưới). "between" cần 2 vật.'],
+['How ___ water do you need?',['many','much','a'],1,'"water" không đếm được → How much.'],
+['Nam never ___ up late on school days.',['get','gets','getting'],1,'"never" → hiện tại đơn; chủ ngữ Nam (he) → gets.'],
+['They ___ dinner at the moment.',['have','has','are having'],2,'"at the moment" → hiện tại tiếp diễn: are having.'],
+['You ___ walk on the grass in this park.',['must','mustn\'t','are'],1,'Biển cấm giẫm cỏ → mustn\'t.']]},
+{t:'Part 2. Give the correct form of the verbs',vi:'Chia động từ trong ngoặc cho đúng.',type:'gap',q:[
+['My brother usually (watch) ___ TV after dinner.',['watches'],'"usually" → hiện tại đơn; he + watch → watches (thêm -es sau ch).'],
+['Listen! Someone (sing) ___ in the next room.',['is singing'],'"Listen!" → đang xảy ra; someone = số ít → is singing.'],
+['They (not go) ___ to school on Sundays.',['don\'t go','do not go'],'Thói quen "on Sundays", chủ ngữ they → don\'t go.'],
+['My mother (cook) ___ dinner right now.',['is cooking'],'"right now" → hiện tại tiếp diễn: is cooking.'],
+['Peter (have) ___ a round face and short hair.',['has'],'Miêu tả ngoại hình (sự thật) → hiện tại đơn; he + have → has.'],
+['We (visit) ___ our grandparents every weekend.',['visit'],'"every weekend" → hiện tại đơn; we → visit (giữ nguyên).'],
+['Look! The dog (run) ___ after the cat.',['is running'],'"Look!" → đang xảy ra; run → running (gấp đôi n).'],
+['She (not like) ___ playing basketball.',['doesn\'t like','does not like'],'Sở thích → hiện tại đơn; she → doesn\'t like.'],
+['My friends (study) ___ English at the moment.',['are studying'],'"at the moment" + số nhiều → are studying.'],
+['He always (do) ___ his homework in the evening.',['does'],'"always" → hiện tại đơn; he + do → does.']]},
+{t:'Part 3. Fill in the blanks',vi:'Điền từ thích hợp vào chỗ trống.',type:'gap',q:[
+['There ___ two bedrooms in my house.',['are'],'"two bedrooms" số nhiều → There are.'],
+['My school is ___ than your school. (large)',['larger'],'"than" → so sánh hơn: large → larger (tận cùng -e chỉ thêm -r).'],
+['The bookstore is ___ the cinema and the supermarket.',['between'],'"the cinema and the supermarket" → between A and B.'],
+['There isn\'t ___ juice in the bottle.',['any'],'Câu phủ định → any.'],
+['You ___ be careful when you visit a cave.',['must'],'Cẩn thận trong hang là việc cần làm → must.']]},
+{t:'Part 4. Rewrite the sentences',vi:'Viết lại câu sao cho nghĩa không đổi.',type:'rw',q:[
+['My house is smaller than your house.','Your house',['your house is bigger than my house','your house is larger than my house','your house is bigger than mine','your house is larger than mine'],'Đổi chủ ngữ thì đổi tính từ ngược nghĩa: smaller → bigger / larger.'],
+['There are five rooms in my house.','My house',['my house has five rooms','my house has 5 rooms'],'There are … in my house = My house has …'],
+['I like playing football.','I am interested',['i am interested in playing football'],'be interested in + V-ing = thích.'],
+['It is important to keep the environment clean.','We must',['we must keep the environment clean'],'"It is important to…" = việc cần làm → must + V nguyên mẫu.'],
+['No building in this town is taller than this building.','This building is',['this building is the tallest building in this town','this building is the tallest in this town','this building is the tallest building in the town','this building is the tallest in the town'],'"Không tòa nhà nào cao hơn" → so sánh nhất: the tallest … in this town.']]}]}];
+
+const KEY='lop6-u5-botro-v1';
+let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.a=st.a||{};st.done=st.done||{};
+let cur=st.cur||'p1';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
+['nm','cl'].forEach(id=>{$('#'+id).value=st[id]||'';$('#'+id).oninput=e=>{st[id]=e.target.value;save()}});
+function items(set){const out=[];let n=0;set.parts.forEach((p,pi)=>p.q.forEach((q,qi)=>{n++;out.push({p,q,n,id:set.id+'-'+pi+'-'+qi})}));return out}
+function correct(it){const {p,q}=it;return p.type==='pick'?q[1]:p.type==='mc'?q[1][q[2]]:p.type==='gap'?q[1][0]:q[2][0]}
+function isRight(it){const a=st.a[it.id];const {p,q}=it;if(a==null||a==='')return false;
+ if(p.type==='pick')return a===q[1];if(p.type==='mc')return +a===q[2];
+ const al=p.type==='gap'?q[1]:q[2];return al.map(norm).includes(norm(a))}
+function render(){
+ const set=SETS.find(s=>s.id===cur);const done=!!st.done[cur];
+ $('#tabs').innerHTML=SETS.map(s=>`<button type="button" data-s="${s.id}" class="${s.id===cur?'on':''}">${esc(s.tab)}<small>${esc(s.sub)}</small></button>`).join('');
+ let html='';let n=0;
+ set.parts.forEach((p,pi)=>{html+=`<section class="part"><h2>${esc(p.t)}</h2><p class="vi">${esc(p.vi)}</p>`;
+  p.q.forEach((q,qi)=>{n++;const id=set.id+'-'+pi+'-'+qi;const it={p,q,n,id};const a=st.a[id];const ok=done&&isRight(it);
+   let body='',ans='';
+   if(p.type==='pick'){const txt=esc(q[0]).replace('___',`<span class="blank">${a?esc(a):'&nbsp;'}</span>`);
+    body=txt+'<div class="mcrow">'+p.opts.map(o=>{let c='opt';if(a===o)c+=' sel';if(done){if(o===q[1])c+=' right';else if(a===o)c+=' wrong'}return `<button type="button" class="${c}" data-id="${id}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')+'</div>';ans=q[1];}
+   else if(p.type==='mc'){body=esc(q[0])+'<div class="mcrow">'+q[1].map((o,k)=>{let c='opt';if(a!=null&&+a===k)c+=' sel';if(done){if(k===q[2])c+=' right';else if(a!=null&&+a===k)c+=' wrong'}return `<button type="button" class="${c}" data-id="${id}" data-v="${k}">${'ABC'[k]}. ${esc(o)}</button>`}).join('')+'</div>';ans='ABC'[q[2]]+'. '+q[1][q[2]];}
+   else if(p.type==='gap'){const cls=done?(ok?' ok':' no'):'';body=esc(q[0]).replace('___',`<input class="gap${cls}" data-id="${id}" value="${esc(a||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"${done?' readonly':''}>`);ans=q[1].join(' / ');}
+   else{const cls=done?(ok?' ok':' no'):'';body=`${esc(q[0])}<input class="rw${cls}" data-id="${id}" value="${esc(a||'')}" placeholder="→ ${esc(q[1])} …" autocomplete="off" spellcheck="false"${done?' readonly':''}>`;ans=q[2][0].replace(/^./,c=>c.toUpperCase())+'.';}
+   const mk=done?`<span class="mark ${ok?'y':'x'}">${ok?'✓':'✗'}</span>`:'';
+   html+=`<div class="q${done?' done':''}"><span class="n">${n}.</span>${body}${mk}<div class="ex">${ok?'':`Đáp án: <b class="k">${esc(ans)}</b><br>`}💡 ${esc(q[q.length-1])}</div></div>`;});
+  html+='</section>'});
+ $('#sheet').innerHTML=html;score();
+ $('#check').style.display=done?'none':'';
+}
+function score(){const set=SETS.find(s=>s.id===cur);const its=items(set);const done=!!st.done[cur];
+ const answered=its.filter(it=>st.a[it.id]!=null&&st.a[it.id]!=='').length;
+ if(done){const r=its.filter(isRight).length;$('#score').textContent=`Điểm: ${r} / ${its.length}`;$('#res').textContent=r===its.length?'Xuất sắc! Đúng hết 🎉':`Em đúng ${r}/${its.length} câu. Xem 💡 ở các câu sai nhé.`}
+ else{$('#score').textContent=`Đã làm: ${answered} / ${its.length}`;$('#res').textContent=''}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t){cur=t.dataset.s;st.cur=cur;save();render();scrollTo(0,0);return}
+ const b=e.target.closest('.opt');if(b&&!st.done[cur]){st.a[b.dataset.id]=b.dataset.v;save();render()}});
+document.addEventListener('input',e=>{const i=e.target.closest('input[data-id]');if(i&&!st.done[cur]){st.a[i.dataset.id]=i.value;save();score()}});
+$('#check').onclick=()=>{const its=items(SETS.find(s=>s.id===cur));const left=its.length-its.filter(it=>st.a[it.id]!=null&&st.a[it.id]!=='').length;
+ if(left&&!confirmLeft(left))return;st.done[cur]=true;save();render();$('#res').scrollIntoView({block:'nearest'})};
+let warned=false;function confirmLeft(n){if(warned){warned=false;return true}warned=true;$('#res').textContent=`Em còn ${n} câu chưa làm. Bấm "Nộp bài" lần nữa nếu vẫn muốn nộp.`;return false}
+$('#reset').onclick=()=>{items(SETS.find(s=>s.id===cur)).forEach(it=>delete st.a[it.id]);delete st.done[cur];warned=false;save();render();scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>
