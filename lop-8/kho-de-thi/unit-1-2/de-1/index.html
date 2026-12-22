@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1–2 · Đề số 1 · Kho đề thi Khối 8 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 8</a> › <a href="../../">Kho đề thi</a> › Unit 1–2</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><span class="timer" id="prog"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>Cách làm bài</b><ul><li>Em chọn hoặc viết xong câu nào, đáp án và giải thích của câu đó <b>hiện ra ngay</b>.</li><li>Mỗi câu chỉ trả lời <b>một lần</b>, nên em nghĩ kĩ rồi hãy bấm.</li><li>Làm hết bài, em bấm “Nộp bài” để gửi kết quả cho cô.</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<main>
+  <span class="tag">KHỐI 8 · KHO ĐỀ THI</span>
+  <h1>Unit 1–2 <mark>Đề số 1</mark></h1>
+  <p class="lead">Leisure time · Life in the countryside · 36 câu · 60 phút, gồm phần nghe. <a class="pill dl-word" href="de-1.docx" download style="display:inline-block;margin-top:8px">📄 Tải đề (Word)</a></p>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div id="result" class="result hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài</button><button class="pill" id="resetBtn">Làm lại từ đầu</button></div>
+</main>
+<script>
+const G = n => `<span class="gap" data-gap="${n}">(${n})</span>`;
+const EXAM = {
+  id: "lop8-unit1-2-de-1", sheetName: "Kho đề thi – Unit 1–2 – Đề số 1", minutes: 60,
+  parts: [
+  { title: "I. LISTENING (2,5 điểm)", short: "Listening", sections: [
+    { title: "Part 1. True or False (Câu 1–5)", inst: "Listen to a conversation about a weekend hobby group. Choose True or False for each statement. You will hear the conversation twice.",
+      audio: {label:"Part 1 – Mai và Khoa nói về nhóm sở thích cuối tuần", src:"part-1.mp3"},
+      script: "<p><b>Mai:</b> Hi, Khoa. When does your hobby group meet? Is it on Sunday morning?</p><p><b>Khoa:</b> No, we meet on Saturday mornings, at nine.</p><p><b>Mai:</b> Where do you meet?</p><p><b>Khoa:</b> In the school art room. This week we’re going to make bookmarks.</p><p><b>Mai:</b> That sounds fun. Do I need to bring my own scissors?</p><p><b>Khoa:</b> No. There are scissors in the art room for everyone.</p><p><b>Mai:</b> Great! I’d like to join the group. Can I come this Saturday?</p><p><b>Khoa:</b> Of course. See you at nine!</p>", qs: [
+      {n:1, type:"tf", q:"The group meets on Sunday mornings.", a:1, ex:"Mai hỏi có phải sáng Chủ nhật không, Khoa trả lời: “No, we meet on <b>Saturday mornings</b>, at nine.” Nhóm họp sáng thứ Bảy."},
+      {n:2, type:"tf", q:"The group meets in the school art room.", a:0, ex:"Mai hỏi gặp nhau ở đâu, Khoa đáp: “<b>In the school art room.</b>” (phòng mỹ thuật của trường)."},
+      {n:3, type:"tf", q:"The group will make bookmarks this week.", a:0, ex:"“<b>This week we’re going to make bookmarks.</b>” Bookmark = thẻ đánh dấu trang sách."},
+      {n:4, type:"tf", q:"New members have to bring their own scissors.", a:1, ex:"Mai hỏi có cần mang kéo không, Khoa đáp: “No. <b>There are scissors in the art room for everyone.</b>” Phòng đã có sẵn kéo cho mọi người."},
+      {n:5, type:"tf", q:"Mai wants to join the group.", a:0, ex:"Mai nói: “<b>I’d like to join the group.</b>” I’d like to = I want to (tớ muốn)."},
+    ]},
+    { title: "Part 2. Note completion (Câu 6–10)", inst: "Listen to Nam talking about a morning on his uncle’s farm. Write <b>ONE WORD</b> from the recording in each blank. You will hear the talk twice.",
+      audio: {label:"Part 2 – A morning on Nam’s uncle’s farm", src:"part-2.mp3"},
+      script: "<p><b>Nam:</b> Last Saturday, I visited my uncle’s farm. The first thing I did was collect eggs. Then my cousin and I fed the ducks. We started at the same time, but my cousin finished before I did. A tractor was working nearby, so it was quite noisy. As soon as it stopped, I could hear the birds singing. On the way back to the house, we took a wider path. It was easier to walk along that path with our baskets.</p>", qs: [
+      {n:6, type:"text", ph:"Một từ", q:"Day of the visit", ans:"Saturday", acc:["saturday"], ex:"“<b>Last Saturday</b>, I visited my uncle’s farm.” Tên thứ trong tuần luôn viết hoa chữ đầu: <b>S</b>aturday."},
+      {n:7, type:"text", ph:"Một từ", q:"What Nam collected first", ans:"eggs", acc:["eggs"], ex:"“The first thing I did was <b>collect eggs</b>.” Nhớ viết số nhiều: egg<b>s</b>."},
+      {n:8, type:"text", ph:"Một từ", q:"The person who took less time than Nam to feed the ducks", prefix:"His", ans:"His cousin", acc:["cousin"], ex:"Hai bạn bắt đầu cùng lúc, “but <b>my cousin finished before I did</b>”. Xong trước tức là mất ít thời gian hơn."},
+      {n:9, type:"text", ph:"Một từ", q:"What Nam could hear once the tractor stopped", prefix:"The", ans:"The birds", acc:["birds"], ex:"“As soon as it stopped, I could hear <b>the birds</b> singing.” Trong đề, “once” nghĩa là “ngay khi”, giống “as soon as”."},
+      {n:10, type:"text", ph:"Một từ", q:"What made the trip back to the house easier", prefix:"A", suffix:"path", ans:"A wider path", acc:["wider"], ex:"“We took <b>a wider path</b>. It was easier to walk along that path.” wide → wide<b>r</b> (rộng hơn)."},
+    ]},
+  ]},
+  { title: "II. LANGUAGE (2,5 điểm)", short: "Language", sections: [
+    { title: "Part 1. Pronunciation (Câu 11–12)", inst: "Choose the word whose underlined part differs from the other three in pronunciation.", layout:"four", qs: [
+      {n:11, o:["l<u>oo</u>k","c<u>oo</u>k","f<u>oo</u>d","b<u>oo</u>k"], a:2, ex:"f<b>oo</b>d đọc là /uː/ (u dài). look, cook, book đọc là /ʊ/ (u ngắn)."},
+      {n:12, o:["vill<u>a</u>ge","<u>a</u>bout","<u>a</u>way","<u>a</u>round"], a:0, ex:"vill<b>a</b>ge đọc là /ˈvɪl<b>ɪ</b>dʒ/, chữ a đọc là /ɪ/. Trong about, away, around, chữ a đứng đầu và không có trọng âm nên đọc là /ə/."},
+    ]},
+    { title: "Part 2. Vocabulary and grammar (Câu 13–18)", inst: "Choose the correct answer to each question.", layout:"four", qs: [
+      {n:13, q:"Farmers in this village usually ______ rice in September.", o:["feed","herd","harvest","milk"], a:2, ex:"<b>harvest rice</b> = gặt lúa. feed = cho ăn, herd = chăn dắt, milk = vắt sữa: ba từ này đi với con vật."},
+      {n:14, q:"My sister makes candles and greeting cards. She enjoys doing ______.", o:["sports","crafts","puzzles","exercises"], a:1, ex:"Làm nến và thiệp là làm đồ thủ công → <b>do crafts</b>. do puzzles = giải câu đố, do exercises = làm bài tập / tập thể dục."},
+      {n:15, q:"Linh enjoys ______ photos of the hills near her village.", o:["take","taking","to take","takes"], a:1, ex:"<b>enjoy + V-ing</b> → enjoys <b>taking</b> photos."},
+      {n:16, q:"My uncle drives ______ than I do on narrow country roads.", o:["carefully","more carefully","most carefully","more careful"], a:1, ex:"Bổ nghĩa cho động từ “drives” → cần <b>trạng từ</b>; có “than” → so sánh hơn: <b>more carefully</b>. “more careful” là tính từ nên sai."},
+      {n:17, layout:"one", q:"“I don’t mind helping on the farm, but I’d rather go cycling this afternoon,” said Hoa. What does Hoa mean?", o:["She refuses to help on the farm.","She wants to help on the farm instead of cycling.","She likes both activities equally and cannot choose.","She is willing to help, but she prefers to go cycling this afternoon."], a:3, ex:"<b>don’t mind + V-ing</b> = không ngại, sẵn lòng làm. <b>I’d rather + V</b> = thích làm việc đó hơn. Hoa sẵn lòng giúp nhưng thích đi xe đạp hơn."},
+      {n:18, layout:"one", q:"There were puddles all along the lane, so Minh didn’t ride as fast as usual. Which sentence has the same meaning?", o:["Minh rode faster than usual because of the puddles.","Minh rode at his usual speed despite the puddles.","Minh rode more slowly than usual because of the puddles.","Minh usually rides more slowly than he did that day."], a:2, ex:"<b>not as fast as usual</b> (không nhanh bằng mọi khi) = <b>more slowly than usual</b> (chậm hơn mọi khi). Lý do là các vũng nước (puddles)."},
+    ]},
+    { title: "Câu 19–20", inst: "Read each situation and choose the sentence that fits all the information.", layout:"one", qs: [
+      {n:19, q:"Phúc and Tú want to spend the afternoon together. They will choose an activity only if they both enjoy it and can get home before 5 p.m.<table class='data'><tr><th>Activity</th><th>Who enjoys it?</th><th>Time they would get home</th></tr><tr><td>Playing badminton</td><td>Phúc only</td><td>4:40 p.m.</td></tr><tr><td>Making clay figures</td><td>Phúc and Tú</td><td>4:55 p.m.</td></tr><tr><td>Playing chess</td><td>Phúc and Tú</td><td>5:15 p.m.</td></tr></table>Which message should Phúc send to Tú?", o:["Let’s play badminton. We both enjoy it, and we’ll get home before five.","Let’s make clay figures. We both enjoy doing that, and we’ll get home earlier than we would after playing chess.","Let’s play chess. We both enjoy it, and we’ll get home earlier than we would after making clay figures.","Let’s make clay figures. You enjoy doing that, but I don’t. We’ll still get home before five."], a:1, ex:"Cần đủ 2 điều kiện: cả hai cùng thích và về nhà trước 5 giờ. Cầu lông: chỉ Phúc thích. Chơi cờ: 5:15 mới về. Chỉ <b>making clay figures</b> (nặn đất sét) đạt cả hai, và 4:55 sớm hơn 5:15. Câu D sai vì Phúc cũng thích nặn đất sét."},
+      {n:20, q:"A farm has two groups of goats. Lan moved 12 goats into a pen in eight minutes without help. Bình moved 12 goats into another pen in six minutes, but his brother helped him. Which sentence compares their times correctly <b>without claiming that either of them is better at herding goats</b>?", o:["Lan finished sooner than Bình and did not need any help.","Bình finished sooner than Lan, so he is better at herding goats.","Lan and Bình finished at the same time, but only Bình had help.","Bình finished sooner than Lan, but he had help and she didn’t."], a:3, ex:"Bình 6 phút, Lan 8 phút → <b>Bình finished sooner</b>, nhưng Bình có anh/em trai giúp còn Lan thì không. Câu B nêu đúng thời gian nhưng lại kết luận Bình giỏi hơn, điều đề bài không cho phép."},
+    ]},
+  ]},
+  { title: "III. READING (2,5 điểm)", short: "Reading", sections: [
+    { title: "Part 1. Gap fill (Câu 21–25)", inst: "Read the email and choose the best answer (A, B, C or D) for each blank.", layout:"four",
+      passage: `<p>Hi Mai,</p><p>Our puzzle group meets at the community centre every Sunday. We usually play board ${G(21)} in small groups. Last week, all the larger tables were in use. We wanted to play together at one small table, so we chose a game that needed ${G(22)} space than our usual one.</p><p>I used to think our group needed to buy new puzzles every month. Now we ${G(23)} puzzles with another group: we lend them one of ours and borrow one of theirs. This week, we have a picture puzzle with no instructions. Nam usually likes working alone, but this time he doesn’t mind ${G(24)} with a partner because the puzzle has so many pieces.</p><p>If you’re free this Sunday, come and join us. You don’t need to bring a puzzle of your own. We can ${G(25)} you one to try during the meeting.</p><p>See you,<br>Vy</p>`, qs: [
+      {n:21, o:["games","lessons","tickets","photos"], a:0, ex:"<b>board games</b> = trò chơi trên bàn cờ. Câu sau cũng nói “we chose a <b>game</b>”."},
+      {n:22, o:["more","enough","few","less"], a:3, ex:"Bàn nhỏ nên cần trò chơi tốn <b>ít chỗ hơn</b>. Có “than” → so sánh hơn; “space” không đếm được → <b>less space than</b>."},
+      {n:23, o:["collect","hide","swap","repair"], a:2, ex:"Sau dấu hai chấm giải thích: cho nhóm kia mượn một bộ và mượn lại một bộ → <b>swap</b> (trao đổi). collect = sưu tầm, hide = giấu, repair = sửa."},
+      {n:24, o:["working","to work","work","worked"], a:0, ex:"<b>mind + V-ing</b> → doesn’t mind <b>working</b> with a partner (không ngại làm cùng bạn)."},
+      {n:25, o:["borrow","carry","lend","share"], a:2, ex:"<b>lend somebody something</b> = cho ai mượn cái gì. “borrow” là đi mượn, ngược nghĩa. “share” không đi với cấu trúc “share you one”."},
+    ]},
+    { title: "Part 2. Reading comprehension (Câu 26–30)", inst: "Read the passage and choose the best answer (A, B, C or D) for each question.",
+      passage: "<p>Last October, Lan’s aunt invited Lan and her brother Minh to spend a Saturday at her pear orchard. The family sells pears at the village market, but that weekend they also wanted visitors to see what a morning on the farm was like.</p><p>At first, Lan’s aunt planned to take visitors along the river path to the orchard. It was the shortest way from the farm gate. However, after heavy rain on Friday night, she asked Lan to put up a sign pointing visitors towards the path past the village school. It took longer, but the ground there was dry.</p><p>At the orchard, visitors could pick pears or sort them into boxes. The family had only six picking baskets. When those baskets were all in use, new visitors could start at the sorting table without waiting. Lan’s aunt showed them how to put soft pears in a bowl for juice and firm ones in boxes for the market.</p><p>Minh picked pears faster than Lan at first, but he dropped several into his basket and left marks on them. After watching his aunt place each pear gently in her basket, he slowed down. By lunchtime, he had picked fewer pears than Lan, but there were no marks on the pears he picked after changing his way of working.</p>", qs: [
+      {n:26, q:"What did the family want visitors to learn about?", o:["How to run a shop at the village market.","How the village school got its name.","What people do on the farm in the morning.","What people do at the market in the evening."], a:2, ex:"Đoạn 1: “they also wanted visitors to see <b>what a morning on the farm was like</b>” (buổi sáng ở trang trại như thế nào)."},
+      {n:27, q:"Why did Lan’s aunt ask her to put up a sign?", o:["To show visitors where to buy pears.","To invite visitors to go inside the school.","To guide visitors along a drier route after the rain.","To help visitors find the shortest route to the orchard."], a:2, ex:"Đoạn 2: sau trận mưa to, tấm biển chỉ khách đi đường qua trường làng vì “<b>the ground there was dry</b>”. Đường ngắn nhất là đường ven sông, nên D sai."},
+      {n:28, q:"Two visitors arrive after the rain and want to start helping as soon as they get to the orchard. All the baskets are in use. Which plan fits the passage?", o:["Take the river path and wait for a basket.","Take the school path and wait at the farm gate.","Take the river path and start sorting pears.","Take the school path and start sorting pears."], a:3, ex:"Sau mưa → đi <b>đường qua trường</b> (đoạn 2). Hết giỏ → “new visitors could <b>start at the sorting table without waiting</b>” (đoạn 3)."},
+      {n:29, layout:"one", q:"Which of the following is NOT true according to the passage?", o:["Visitors could help even when no picking baskets were free.","Minh picked more pears than Lan by lunchtime.","The family kept soft pears separate from pears for the market.","The path past the school took longer than the river path."], a:1, ex:"Đoạn 4: “By lunchtime, he had picked <b>fewer pears than Lan</b>” → Minh hái <b>ít hơn</b> Lan, nên B sai. A, D (đoạn 3 và 2) và C (đoạn 3) đều đúng với bài."},
+      {n:30, layout:"one", q:"What lesson can visitors learn from the change in Minh’s work?", o:["You need a larger basket to keep pears from getting marked.","The person who picks the most pears always does the best job.","Working more carefully can give better results even if you work more slowly.","Sorting pears before picking them helps you finish earlier."], a:2, ex:"Lúc đầu Minh hái nhanh nhưng làm dập lê. Khi làm chậm và nhẹ tay hơn, lê không còn vết → <b>cẩn thận hơn thì kết quả tốt hơn, dù chậm hơn</b>."},
+    ]},
+  ]},
+  { title: "IV. WRITING (2,5 điểm)", short: "Writing (câu 31–35)", sections: [
+    { title: "Part 1. Sentence rewriting (Câu 31–35)", inst: "Rewrite the sentences as directed without changing their meaning. Use the word in brackets without changing it. Em chỉ cần viết tiếp phần còn thiếu.", qs: [
+      {n:31, open:1, type:"text", q:"Both clubs start at 4 p.m. The cooking club finishes at 5 p.m., and the painting club finishes at 5:30 p.m. (<b>LONGER</b>)", prefix:"The painting club", ans:"The painting club lasts longer than the cooking club.",
+        acc:[/^(the painting club )?(lasts|runs|goes on|is|takes)( (30|thirty) minutes| half an hour)? longer than the cooking club( does| is)?$/],
+        ex:"Nấu ăn: 1 tiếng. Vẽ: 1 tiếng rưỡi → CLB vẽ kéo dài lâu hơn: <b>lasts longer than</b> + the cooking club."},
+      {n:32, open:1, type:"text", q:"Tu really likes making paper models in his free time. (<b>KEEN</b>)", prefix:"Tu", ans:"Tu is keen on making paper models in his free time.",
+        acc:[/^(tu )?is (really |very )?keen on making paper models in his free time$/, /^in his free time tu is (really |very )?keen on making paper models$/],
+        ex:"really likes = <b>is keen on + V-ing</b> (rất thích làm gì). Đừng quên động từ <b>is</b> và giới từ <b>on</b>."},
+      {n:33, open:1, type:"text", q:"An reached the village library on foot in 10 minutes. His cousin took 15 minutes to walk the same route. (<b>FASTER</b>)", prefix:"An walked", ans:"An walked to the village library faster than his cousin did.",
+        acc:[/^(an walked )?((to the (village )?library|the same route) )?faster than his cousin( did)?( to the (village )?library)?$/, /^(an walked )?faster to the (village )?library than his cousin( did)?$/],
+        ex:"An mất ít thời gian hơn → đi <b>nhanh hơn</b>: walked … <b>faster than</b> his cousin (did). fast là trạng từ ngắn nên thêm -er, không dùng “more fast”."},
+      {n:34, open:1, type:"text", q:"Linh is happy to help at the farm, but she would rather feed the ducks than clean their pen. (<b>PREFERS</b>)", prefix:"At the farm, Linh doesn’t mind helping, but she", ans:"… she prefers feeding the ducks to cleaning their pen.",
+        acc:[/^((at the farm )?linh does not mind helping but )?(she )?prefers feeding (the )?ducks to cleaning (their|the|the ducks'|the duck) pen$/, /^((at the farm )?linh does not mind helping but )?(she )?prefers to feed (the )?ducks (rather than|than) (clean|cleaning|to clean) (their|the|the ducks'|the duck) pen$/],
+        ex:"would rather <b>feed</b> … than <b>clean</b> … = <b>prefers feeding</b> … <b>to cleaning</b> … (prefer V-ing to V-ing: thích làm việc này hơn việc kia)."},
+      {n:35, open:1, type:"text", q:"The old machine fills a sack with rice in two minutes. The new one does the same job in just one minute. (<b>QUICKLY</b>)", prefix:"The old machine fills a sack with rice less", ans:"… less quickly than the new one does.",
+        acc:[/^(the old machine fills a sack with rice )?(less )?quickly than the new (one|machine)( does)?$/],
+        ex:"Máy cũ mất nhiều thời gian hơn → làm <b>kém nhanh hơn</b>: <b>less + trạng từ + than</b> → less quickly than the new one (does)."},
+    ]},
+    { title: "Part 2. Write a paragraph (Câu 36)", inst: "Câu này cô chấm tay. Viết xong, em bấm nút để xem bài mẫu và bảng tiêu chí chấm.", qs: [
+      {n:36, type:"essay", pts:1.25, words:"60–80 từ", min:40, q:"An English-speaking friend is coming to your village or a village you know. Write a paragraph of <b>60–80 words</b> recommending <b>one leisure activity</b> you can do together there.<br><br>Say what the activity is, when and where you can do it, and why your friend might enjoy it. Compare it with another activity your friend could do in the same village.",
+        ex:"<b>Bài mẫu:</b> I think we should fly kites in the field behind my grandparents’ house on Sunday afternoon. There is plenty of space there, and the wind is usually stronger in the afternoon. You might enjoy watching your kite rise above the rice fields. Flying kites is more relaxing than playing football in the village yard because we can chat while we watch the kites. I can bring a kite for each of us.<table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Giới thiệu một hoạt động giải trí ở làng, có thời gian và địa điểm</td><td>0,25</td></tr><tr><td>Nêu lý do bạn có thể thích và so sánh với một hoạt động khác ở cùng làng</td><td>0,25</td></tr><tr><td>Một đoạn 60–80 từ, các ý sắp xếp và nối với nhau hợp lý</td><td>0,25</td></tr><tr><td>Từ vựng hợp chủ đề, diễn đạt được phép so sánh</td><td>0,25</td></tr><tr><td>Viết hoa, chính tả, dấu câu</td><td>0,25</td></tr></table>"},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../../de.js"></script>
+</body>
+</html>
