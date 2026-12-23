@@ -241,7 +241,7 @@ function active(){ return st.start && !st.submitted; }
 let lastExit = 0;
 function recordExit(why){
   if(!active() || Date.now()-lastExit < 1500) return;   /* thoát toàn màn hình + chuyển tab cùng lúc chỉ tính 1 lần */
-  lastExit = Date.now();
+  lastExit = st.lastExit = Date.now();
   const t = new Date();
   st.exits = (st.exits||0) + 1;
   st.log = (st.log||[]).concat(`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} ${why}`);
@@ -260,6 +260,7 @@ function syncDl(){ document.querySelectorAll(".dl-word").forEach(a=>a.classList.
 
 showWho(); render(); tick(); syncDl();
 /* Tải lại hoặc mở lại trang khi đang làm bài cũng tính là thoát; hộp nhập tên hiện lại để vào toàn màn hình */
-if(active()){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
+/* Khi tải lại, trang cũ đã ghi 1 lần "chuyển tab" ngay trước đó, nên trong 10 giây không đếm thêm lần nữa */
+if(active()){ if(Date.now()-(st.lastExit||0) > 10000) recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
 if(!st.submitted) askName();
 })();
