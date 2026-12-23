@@ -226,7 +226,7 @@ function recordExit(why){
   if(!active()) return;
   const now = Date.now();
   if(now - lastExit < 1500) return;   /* thoát toàn màn hình + chuyển tab cùng lúc chỉ tính 1 lần */
-  lastExit = now;
+  lastExit = now; st.lastExit = now;
   st.exits = (st.exits||0) + 1;
   const t = new Date(); st.log = (st.log||[]).concat(`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} ${why}`);
   save(); showExit();
@@ -239,7 +239,8 @@ $("backFs").onclick = ()=>{ $("exitBox").classList.add("hidden"); enterFs(); };
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev, ()=>{ if(!fsEl()) recordExit("thoát toàn màn hình"); }));
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) recordExit("chuyển tab/ứng dụng"); });
 /* Tải lại hoặc đóng rồi mở lại trang khi đang làm bài cũng tính là thoát */
-if(active()){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
+/* Trang cũ vừa ghi "thoát toàn màn hình/chuyển tab" lúc tải lại (dưới 10 giây) → không tính thêm lần nữa */
+if(active() && !(st.lastExit && Date.now() - st.lastExit < 10000)){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
 if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Máy này không hỗ trợ toàn màn hình; trang vẫn ghi lại mỗi lần em chuyển sang ứng dụng khác.</div>`);
 
 /* ---------- Nút tải đề (Word) – ẩn trong lúc đang làm bài ---------- */
