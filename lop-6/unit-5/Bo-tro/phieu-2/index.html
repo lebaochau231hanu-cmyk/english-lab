@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài bổ trợ – Phiếu 2 · Ôn tập Unit 1–5 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../../de-thi-unit-1-5/exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 6</a> › <a href="../../">Unit 5</a> › <a href="../">Bài bổ trợ</a> › Phiếu 2</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
+<main>
+  <span class="tag">KHỐI 6 · UNIT 5 · BÀI BỔ TRỢ</span>
+  <h1>Bài bổ trợ <mark>Phiếu 2</mark></h1>
+  <p class="lead">Ôn tập Unit 1–5 · Hiện tại đơn · hiện tại tiếp diễn · there is/are · giới từ · so sánh · must · 40 câu · 45 phút. Làm xong bấm “Nộp bài” để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+"id": "lop6-u5-botro-phieu-2",
+"sheetName": "Unit 5 – Bài bổ trợ – Phiếu 2 · Ôn tập Unit 1–5",
+"minutes": 45,
+"total": 10,
+"mcqPts": 0.25,
+"labels": [
+"Câu trắc nghiệm (chọn đáp án)",
+"Câu điền / viết lại câu"
+],
+"docx": "Bai-bo-tro-phieu-2.docx",
+"parts": [
+{
+"title": "Phiếu 2 · Ôn tập Unit 1–5 (40 câu · mỗi câu 0,25 điểm)",
+"sections": [
+{
+"title": "Part 1. Multiple choice (Câu 1–20)",
+"inst": "Chọn đáp án đúng A, B hoặc C.",
+"layout": "four",
+"qs": [
+{
+"n": 1,
+"q": "My sister usually ______ to school at 7 a.m.",
+"o": [
+"go",
+"goes",
+"going"
+],
+"a": 1,
+"ex": "\"usually\" → hiện tại đơn; chủ ngữ \"my sister\" (she) → goes.",
+"pts": 0.25
+},
+{
+"n": 2,
+"q": "There ______ a big sofa in the living room.",
+"o": [
+"is",
+"are",
+"am"
+],
+"a": 0,
+"ex": "\"a big sofa\" số ít → There is.",
+"pts": 0.25
+},
+{
+"n": 3,
+"q": "Look! The boys ______ football in the garden.",
+"o": [
+"play",
+"plays",
+"are playing"
+],
+"a": 2,
+"ex": "\"Look!\" → đang xảy ra → hiện tại tiếp diễn: are playing.",
+"pts": 0.25
+},
+{
+"n": 4,
+"q": "Ha Noi is ______ than my hometown.",
+"o": [
+"big",
+"bigger",
+"biggest"
+],
+"a": 1,
+"ex": "Có \"than\" → so sánh hơn: big → bigger (gấp đôi g).",
+"pts": 0.25
+},
+{
+"n": 5,
+"q": "You ______ throw rubbish in the forest.",
+"o": [
+"must",
+"mustn't",
+"are"
+],
+"a": 1,
+"ex": "Vứt rác trong rừng là việc bị cấm → mustn't.",
+"pts": 0.25
+},
+{
+"n": 6,
+"q": "My bedroom is ______ the bathroom and the kitchen.",
+"o": [
+"between",
+"on",
+"under"
+],
+"a": 0,
+"ex": "\"… and …\" → between A and B (ở giữa).",
+"pts": 0.25
+},
+{
+"n": 7,
+"q": "How ______ apples are there in the fridge?",
+"o": [
+"much",
+"many",
+"any"
+],
+"a": 1,
+"ex": "\"apples\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 8,
+"q": "My best friend ______ very friendly and helpful.",
+"o": [
+"am",
+"are",
+"is"
+],
+"a": 2,
+"ex": "\"my best friend\" = he/she → is.",
+"pts": 0.25
+},
+{
+"n": 9,
+"q": "We ______ go swimming on Sundays.",
+"o": [
+"usually",
+"now",
+"at the moment"
+],
+"a": 0,
+"ex": "\"go\" (hiện tại đơn) + \"on Sundays\" (thói quen) → trạng từ tần suất usually.",
+"pts": 0.25
+},
+{
+"n": 10,
+"q": "There aren't ______ chairs in the classroom.",
+"o": [
+"some",
+"any",
+"a"
+],
+"a": 1,
+"ex": "Câu phủ định → any.",
+"pts": 0.25
+},
+{
+"n": 11,
+"q": "Mount Everest is the ______ mountain in the world.",
+"o": [
+"high",
+"higher",
+"highest"
+],
+"a": 2,
+"ex": "\"the … in the world\" → so sánh nhất: the highest.",
+"pts": 0.25
+},
+{
+"n": 12,
+"q": "You ______ bring a tent when you go camping.",
+"o": [
+"must",
+"mustn't",
+"isn't"
+],
+"a": 0,
+"ex": "Đi cắm trại cần mang lều → must.",
+"pts": 0.25
+},
+{
+"n": 13,
+"q": "My parents ______ watching TV now.",
+"o": [
+"is",
+"are",
+"am"
+],
+"a": 1,
+"ex": "\"my parents\" số nhiều + \"now\" → are watching.",
+"pts": 0.25
+},
+{
+"n": 14,
+"q": "There is ______ milk in the fridge.",
+"o": [
+"some",
+"many",
+"a"
+],
+"a": 0,
+"ex": "\"milk\" không đếm được, câu khẳng định → some.",
+"pts": 0.25
+},
+{
+"n": 15,
+"q": "My house is ______ than yours.",
+"o": [
+"comfortable",
+"more comfortable",
+"most comfortable"
+],
+"a": 1,
+"ex": "Tính từ dài + \"than\" → more comfortable.",
+"pts": 0.25
+},
+{
+"n": 16,
+"q": "The cat is sleeping ______ the table.",
+"o": [
+"under",
+"between",
+"opposite"
+],
+"a": 0,
+"ex": "Chỉ có một vật (the table) → under (bên dưới). \"between\" cần 2 vật.",
+"pts": 0.25
+},
+{
+"n": 17,
+"q": "How ______ water do you need?",
+"o": [
+"many",
+"much",
+"a"
+],
+"a": 1,
+"ex": "\"water\" không đếm được → How much.",
+"pts": 0.25
+},
+{
+"n": 18,
+"q": "Nam never ______ up late on school days.",
+"o": [
+"get",
+"gets",
+"getting"
+],
+"a": 1,
+"ex": "\"never\" → hiện tại đơn; chủ ngữ Nam (he) → gets.",
+"pts": 0.25
+},
+{
+"n": 19,
+"q": "They ______ dinner at the moment.",
+"o": [
+"have",
+"has",
+"are having"
+],
+"a": 2,
+"ex": "\"at the moment\" → hiện tại tiếp diễn: are having.",
+"pts": 0.25
+},
+{
+"n": 20,
+"q": "You ______ walk on the grass in this park.",
+"o": [
+"must",
+"mustn't",
+"are"
+],
+"a": 1,
+"ex": "Biển cấm giẫm cỏ → mustn't.",
+"pts": 0.25
+}
+]
+},
+{
+"title": "Part 2. Give the correct form of the verbs (Câu 21–30)",
+"inst": "Chia động từ trong ngoặc cho đúng.",
+"layout": "four",
+"qs": [
+{
+"n": 21,
+"type": "text",
+"pts": 0.25,
+"q": "My brother usually (watch) ______ TV after dinner.",
+"ans": "watches",
+"acc": [
+"watches"
+],
+"ex": "\"usually\" → hiện tại đơn; he + watch → watches (thêm -es sau ch)."
+},
+{
+"n": 22,
+"type": "text",
+"pts": 0.25,
+"q": "Listen! Someone (sing) ______ in the next room.",
+"ans": "is singing",
+"acc": [
+"is singing"
+],
+"ex": "\"Listen!\" → đang xảy ra; someone = số ít → is singing."
+},
+{
+"n": 23,
+"type": "text",
+"pts": 0.25,
+"q": "They (not go) ______ to school on Sundays.",
+"ans": "don't go / do not go",
+"acc": [
+"don't go",
+"do not go"
+],
+"ex": "Thói quen \"on Sundays\", chủ ngữ they → don't go."
+},
+{
+"n": 24,
+"type": "text",
+"pts": 0.25,
+"q": "My mother (cook) ______ dinner right now.",
+"ans": "is cooking",
+"acc": [
+"is cooking"
+],
+"ex": "\"right now\" → hiện tại tiếp diễn: is cooking."
+},
+{
+"n": 25,
+"type": "text",
+"pts": 0.25,
+"q": "Peter (have) ______ a round face and short hair.",
+"ans": "has",
+"acc": [
+"has"
+],
+"ex": "Miêu tả ngoại hình (sự thật) → hiện tại đơn; he + have → has."
+},
+{
+"n": 26,
+"type": "text",
+"pts": 0.25,
+"q": "We (visit) ______ our grandparents every weekend.",
+"ans": "visit",
+"acc": [
+"visit"
+],
+"ex": "\"every weekend\" → hiện tại đơn; we → visit (giữ nguyên)."
+},
+{
+"n": 27,
+"type": "text",
+"pts": 0.25,
+"q": "Look! The dog (run) ______ after the cat.",
+"ans": "is running",
+"acc": [
+"is running"
+],
+"ex": "\"Look!\" → đang xảy ra; run → running (gấp đôi n)."
+},
+{
+"n": 28,
+"type": "text",
+"pts": 0.25,
+"q": "She (not like) ______ playing basketball.",
+"ans": "doesn't like / does not like",
+"acc": [
+"doesn't like",
+"does not like"
+],
+"ex": "Sở thích → hiện tại đơn; she → doesn't like."
+},
+{
+"n": 29,
+"type": "text",
+"pts": 0.25,
+"q": "My friends (study) ______ English at the moment.",
+"ans": "are studying",
+"acc": [
+"are studying"
+],
+"ex": "\"at the moment\" + số nhiều → are studying."
+},
+{
+"n": 30,
+"type": "text",
+"pts": 0.25,
+"q": "He always (do) ______ his homework in the evening.",
+"ans": "does",
+"acc": [
+"does"
+],
+"ex": "\"always\" → hiện tại đơn; he + do → does."
+}
+]
+},
+{
+"title": "Part 3. Fill in the blanks (Câu 31–35)",
+"inst": "Điền từ thích hợp vào chỗ trống.",
+"layout": "four",
+"qs": [
+{
+"n": 31,
+"type": "text",
+"pts": 0.25,
+"q": "There ______ two bedrooms in my house.",
+"ans": "are",
+"acc": [
+"are"
+],
+"ex": "\"two bedrooms\" số nhiều → There are."
+},
+{
+"n": 32,
+"type": "text",
+"pts": 0.25,
+"q": "My school is ______ than your school. (large)",
+"ans": "larger",
+"acc": [
+"larger"
+],
+"ex": "\"than\" → so sánh hơn: large → larger (tận cùng -e chỉ thêm -r)."
+},
+{
+"n": 33,
+"type": "text",
+"pts": 0.25,
+"q": "The bookstore is ______ the cinema and the supermarket.",
+"ans": "between",
+"acc": [
+"between"
+],
+"ex": "\"the cinema and the supermarket\" → between A and B."
+},
+{
+"n": 34,
+"type": "text",
+"pts": 0.25,
+"q": "There isn't ______ juice in the bottle.",
+"ans": "any",
+"acc": [
+"any"
+],
+"ex": "Câu phủ định → any."
+},
+{
+"n": 35,
+"type": "text",
+"pts": 0.25,
+"q": "You ______ be careful when you visit a cave.",
+"ans": "must",
+"acc": [
+"must"
+],
+"ex": "Cẩn thận trong hang là việc cần làm → must."
+}
+]
+},
+{
+"title": "Part 4. Rewrite the sentences (Câu 36–40)",
+"inst": "Viết lại câu sao cho nghĩa không đổi.",
+"layout": "four",
+"qs": [
+{
+"n": 36,
+"type": "text",
+"pts": 0.25,
+"q": "My house is smaller than your house.",
+"prefix": "Your house …",
+"ans": "Your house is bigger than my house.",
+"acc": [
+"your house is bigger than my house",
+"your house is larger than my house",
+"your house is bigger than mine",
+"your house is larger than mine"
+],
+"ex": "Đổi chủ ngữ thì đổi tính từ ngược nghĩa: smaller → bigger / larger."
+},
+{
+"n": 37,
+"type": "text",
+"pts": 0.25,
+"q": "There are five rooms in my house.",
+"prefix": "My house …",
+"ans": "My house has five rooms.",
+"acc": [
+"my house has five rooms",
+"my house has 5 rooms"
+],
+"ex": "There are … in my house = My house has …"
+},
+{
+"n": 38,
+"type": "text",
+"pts": 0.25,
+"q": "I like playing football.",
+"prefix": "I am interested …",
+"ans": "I am interested in playing football.",
+"acc": [
+"i am interested in playing football"
+],
+"ex": "be interested in + V-ing = thích."
+},
+{
+"n": 39,
+"type": "text",
+"pts": 0.25,
+"q": "It is important to keep the environment clean.",
+"prefix": "We must …",
+"ans": "We must keep the environment clean.",
+"acc": [
+"we must keep the environment clean"
+],
+"ex": "\"It is important to…\" = việc cần làm → must + V nguyên mẫu."
+},
+{
+"n": 40,
+"type": "text",
+"pts": 0.25,
+"q": "No building in this town is taller than this building.",
+"prefix": "This building is …",
+"ans": "This building is the tallest building in this town.",
+"acc": [
+"this building is the tallest building in this town",
+"this building is the tallest in this town",
+"this building is the tallest building in the town",
+"this building is the tallest in the town"
+],
+"ex": "\"Không tòa nhà nào cao hơn\" → so sánh nhất: the tallest … in this town."
+}
+]
+}
+]
+}
+]
+};
+</script>
+<script src="../../../de-thi-unit-1-5/exam.js"></script>
+</body>
+</html>

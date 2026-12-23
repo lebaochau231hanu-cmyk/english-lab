@@ -3,112 +3,708 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<title>Khối 6 · Unit 5 · Kiểm tra ngữ pháp Lesson 1–2 · Châu's English Lab</title>
-<style>
-:root{--ink:#16181d;--muted:#5b6270;--line:#e7e8ec;--g:#1f8a4c;--gbg:#e3f6ec;--ok:#1f8a4c;--okbg:#e3f6ec;--bad:#c62828;--badbg:#fdecec;--y:#f6d365}
-*{box-sizing:border-box}
-html,body{margin:0;color:var(--ink);font-family:"Inter","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;background:#fbfbfd}
-body{background:radial-gradient(900px 500px at 0% 0%,#fff7d6 0,transparent 60%),radial-gradient(800px 500px at 100% 0%,#fde4ec 0,transparent 60%),#fbfbfd}
-.stripe{display:flex;height:6px}.stripe i{flex:1}
-header{display:flex;align-items:center;gap:18px;padding:14px clamp(16px,4vw,56px);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px;color:inherit;text-decoration:none}
-.dots{display:flex}.dots i{width:16px;height:16px;border-radius:50%;margin-right:-4px}
-.crumb{color:var(--muted);font-weight:600}.crumb a{color:inherit}
-.score{margin-left:auto;background:var(--gbg);color:#11593a;font-weight:800;border-radius:999px;padding:6px 16px}
-main{max-width:900px;margin:0 auto;padding:28px clamp(14px,4vw,40px) 80px}
-.tag{display:inline-block;background:#dfeee6;color:#1d4d36;font-weight:700;letter-spacing:2px;font-size:13px;padding:7px 16px;border-radius:999px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;font-weight:900;margin:16px 0 20px}
-h1 mark{background:var(--y);color:#3a2c00;padding:0 12px;border-radius:12px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;cursor:pointer;text-align:left}
-.tabs button small{display:block;font-weight:600;color:var(--muted);font-size:13px}
-.tabs button.on{border-color:var(--g);background:var(--gbg);color:#11593a}
-.who{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}.who input{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 10px;margin-left:6px;width:200px}
-.part{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px clamp(14px,3vw,26px);margin:0 0 18px;box-shadow:0 4px 0 rgba(20,20,40,.05)}
-.part h2{margin:0;font-size:22px;letter-spacing:-.5px}.part .vi{margin:2px 0 12px;color:var(--muted);font-weight:600}
-.q{padding:10px 0;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}
-.q .n{display:inline-block;min-width:34px;font-weight:800;color:var(--g)}
-.opt{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 14px;margin:4px 6px 0 0;cursor:pointer;min-height:38px}
-.opt.sel{border-color:#4a9df0;background:#e8f2fe}
-.q.done .opt{cursor:default}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.blank{display:inline-block;min-width:70px;border-bottom:2px solid #9aa0ab;text-align:center;font-weight:800;color:#1d4ed8;padding:0 6px}
-input.gap{font:inherit;border:2px solid var(--line);border-radius:10px;padding:4px 10px;width:170px;background:#f7f8fa}
-input.rw{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 10px;width:100%;margin-top:6px;background:#f7f8fa}
-input.ok{border-color:var(--ok);background:var(--okbg)}input.no{border-color:var(--bad);background:var(--badbg)}
-.mcrow{margin-top:4px}
-.ex{display:none;margin-top:8px;background:#fffbea;border-left:4px solid var(--y);border-radius:8px;padding:8px 12px;font-size:15px}
-.q.done .ex{display:block}.ex b.k{color:var(--ok)}
-.mark{font-weight:900;margin-left:6px}.mark.y{color:var(--ok)}.mark.x{color:var(--bad)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;bottom:0;background:rgba(251,251,253,.95);padding:12px 0;border-top:1px solid var(--line)}
-.bar button{font:inherit;font-weight:800;border-radius:14px;padding:10px 20px;border:2px solid var(--g);cursor:pointer}
-.go{background:var(--g);color:#fff}.again{background:#fff;color:var(--g)}
-.res{font-weight:800}
-.dl{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.dl a{font-weight:800;text-decoration:none;color:#11593a;background:var(--gbg);border:2px solid #b9e2cb;border-radius:14px;padding:9px 16px}
-.tabs{display:none}
-@media(max-width:560px){input.gap{width:130px}}
-</style>
+<title>Kiểm tra ngữ pháp Lesson 1–2 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../../de-thi-unit-1-5/exam.css">
 </head>
 <body>
 <div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
-<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 6</a> › <a href="../../">Unit 5</a> › <a href="../">Kho bài tập</a> › Kiểm tra ngữ pháp</span><span class="score" id="score"></span></header>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 6</a> › <a href="../../">Unit 5</a> › <a href="../">Kho bài tập</a> › Kiểm tra ngữ pháp</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
 <main>
-<span class="tag">KHỐI 6 · UNIT 5 · KHO BÀI TẬP</span>
-<h1>Kiểm tra <mark>ngữ pháp</mark> Lesson 1–2</h1>
-<p class="vi" style="color:var(--muted);font-weight:600;margin:-6px 0 14px">50 câu · 45 phút · Danh từ số ít – số nhiều · Quá khứ đơn · a / an / some · There is / are + giới từ · many / much / a few / a little · Let's / Don't forget / Should I</p>
-<div class="dl"><a href="Kiem-tra-ngu-phap-Lesson-1-2-de-hoc-sinh.docx" download>⬇️ Tải đề Word (bản học sinh)</a><a href="Kiem-tra-ngu-phap-Lesson-1-2-co-dap-an.docx" download>⬇️ Tải bản Word có đáp án</a></div>
-<div class="who"><label>Tên<input id="nm" autocomplete="off"></label><label>Lớp<input id="cl" autocomplete="off" style="width:90px"></label></div>
-<div class="tabs" id="tabs"></div>
-<div id="sheet"></div>
-<div class="bar"><button type="button" class="go" id="check">Nộp bài &amp; chấm điểm</button><button type="button" class="again" id="reset">Làm lại phiếu này</button><span class="res" id="res"></span></div>
+  <span class="tag">KHỐI 6 · UNIT 5 · KHO BÀI TẬP</span>
+  <h1>Kiểm tra <mark>ngữ pháp</mark> Lesson 1–2</h1>
+  <p class="lead">50 câu · 45 phút · mỗi câu 0,2 điểm. Danh từ số ít – số nhiều · Quá khứ đơn · a / an / some · There is / are + giới từ · many / much / a few / a little · Let's / Don't forget / Should I. Làm xong bấm “Nộp bài” để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
 </main>
 <script>
-const SETS=[{"id": "kt1", "tab": "Kiểm tra ngữ pháp · Lesson 1–2", "sub": "50 câu · 45 phút", "parts": [{"t": "Part 1. Danh từ số ít – số nhiều", "vi": "Viết dạng số nhiều của từ trong ngoặc.", "type": "gap", "q": [["There are many beautiful ___ (beach) in Phu Quoc.", ["beaches"], "beach tận cùng -ch → thêm -es."], ["Sa Pa has green ___ (valley) and high mountains.", ["valleys"], "Nguyên âm + y (valley) → chỉ thêm -s."], ["Ten ___ (family) stayed at the campsite last night.", ["families"], "Phụ âm + y (family) → bỏ y, thêm -ies."], ["Look! The ___ (child) are swimming in the lake.", ["children"], "Số nhiều đặc biệt: child → children."], ["We saw a lot of ___ (fish) in the clear water.", ["fish"], "fish giữ nguyên ở số nhiều."], ["How many ___ (person) are there on the boat?", ["people"], "Số nhiều đặc biệt: person → people."]]}, {"t": "Part 2. Quá khứ đơn – dạng quá khứ", "vi": "Viết dạng quá khứ của động từ.", "type": "gap", "q": [["fly → ___", ["flew"], "Bất quy tắc: fly → flew."], ["swim → ___", ["swam"], "Bất quy tắc: swim → swam."], ["drink → ___", ["drank"], "Bất quy tắc: drink → drank."], ["get up → ___", ["got up"], "Bất quy tắc: get → got, giữ \"up\"."], ["become → ___", ["became"], "Bất quy tắc: become → became."]]}, {"t": "Part 2. Quá khứ đơn – chia động từ", "vi": "Chia động từ trong ngoặc ở quá khứ.", "type": "gap", "q": [["Last summer, my family ___ (go) to Cat Ba Island.", ["went"], "\"Last summer\" → quá khứ; go → went."], ["We ___ (see) thousands of bats in the cave.", ["saw"], "see → saw (bất quy tắc)."], ["Yesterday, Nam ___ (climb) a small hill with his dad.", ["climbed"], "\"Yesterday\" → quá khứ; climb có quy tắc → climbed."], ["It ___ (be) very cold and windy at the top of the mountain.", ["was"], "Chủ ngữ \"it\" → was."]]}, {"t": "Part 2. Quá khứ đơn – Mai's trip to Trang An", "vi": "Chuyến đi Tràng An của Mai: chia động từ ở quá khứ.", "type": "gap", "q": [["Last Sunday, Mai and her family ___ (visit) Trang An.", ["visited"], "Có quy tắc: visit → visited."], ["They ___ (take) a boat through three caves.", ["took"], "Bất quy tắc: take → took."], ["At lunchtime, they ___ (eat) rice and fish.", ["ate"], "Bất quy tắc: eat → ate."], ["After lunch, Mai ___ (buy) a hat for her grandma.", ["bought"], "Bất quy tắc: buy → bought."], ["They ___ (enjoy) the trip very much!", ["enjoyed"], "Nguyên âm + y (enjoy) → thêm -ed: enjoyed."]]}, {"t": "Part 3. A / AN / SOME", "vi": "Chọn a, an hoặc some.", "type": "pick", "opts": ["a", "an", "some"], "q": [["Can I have ___ glass of water, please?", "a", "glass đếm được, số ít, bắt đầu bằng phụ âm → a."], ["There is ___ island in the middle of the lake.", "an", "island đọc /ˈaɪ-/, bắt đầu bằng nguyên âm → an."], ["We bought ___ rice for dinner.", "some", "rice không đếm được → some."], ["Look! There's ___ old boat on the beach.", "an", "old bắt đầu bằng nguyên âm → an."], ["My teacher gave me ___ advice about the trip.", "some", "advice không đếm được → some (không dùng a)."], ["Take ___ umbrella. It's going to rain.", "an", "umbrella bắt đầu bằng nguyên âm → an."]]}, {"t": "Part 3. Đếm được – không đếm được", "vi": "Chọn đáp án đúng.", "type": "mc", "q": [["The scenery in Ha Long Bay ___ amazing.", ["is", "are"], 0, "scenery không đếm được → động từ số ít: is."], ["Can you give me some ___ about Cuc Phuong?", ["information", "informations"], 0, "information không đếm được → không thêm -s."], ["We need two ___ of water for the hike.", ["bottle", "bottles"], 1, "two → đơn vị đếm ở số nhiều: two bottles of water."], ["There ___ some sand in my shoes!", ["is", "are"], 0, "sand không đếm được → There is."]]}, {"t": "Part 4. There is / There are · Giới từ nơi chốn", "vi": "Chọn đáp án đúng.", "type": "mc", "q": [["___ a tent next to the river.", ["There is", "There are"], 0, "a tent số ít → There is."], ["___ any toilets at the campsite? – Yes, there are.", ["Is there", "Are there"], 1, "toilets số nhiều → Are there."], ["There ___ any water in my bottle. Can I have some of yours?", ["isn't", "aren't"], 0, "water không đếm được → isn't."], ["Your sleeping bag is ___ the tent. Go inside and get it.", ["in", "on", "under"], 0, "\"Go inside\" → ở trong lều: in."], ["The lake is ___ the forest and the village.", ["between", "next", "in front"], 0, "between A and B = ở giữa A và B."], ["There is a small shop ___ the campsite. It's only 50 metres away.", ["near", "under", "between"], 0, "Cách 50 mét → gần: near."]]}, {"t": "Part 5. Many / much", "vi": "Chọn many hoặc much.", "type": "pick", "opts": ["many", "much"], "q": [["How ___ plasters do we need?", "many", "plasters đếm được, số nhiều → How many."], ["How ___ suncream is there in the bottle?", "much", "suncream không đếm được → How much."], ["Hurry up! We don't have ___ time.", "much", "time không đếm được, câu phủ định → much."], ["There aren't ___ tourists on the beach in winter.", "many", "tourists đếm được, số nhiều → many."]]}, {"t": "Part 5. A few / a little / a lot of · How many / How much", "vi": "Chọn đáp án đúng.", "type": "mc", "q": [["I've got ___ snacks in my backpack: two bananas and an apple.", ["a few", "a little"], 0, "snacks đếm được, số nhiều → a few."], ["It's very sunny. Put ___ suncream on your face.", ["a few", "a little"], 1, "suncream không đếm được → a little."], ["There is ___ sand on the beach.", ["a lot of", "many"], 0, "sand không đếm được, câu khẳng định → a lot of."], ["A: ___ water do we need? – B: Three bottles.", ["How many", "How much"], 1, "water không đếm được → How much."], ["A: ___ tents are there at the campsite? – B: Twenty.", ["How many", "How much"], 0, "tents đếm được → How many."], ["Oh no! There's ___ water in my bottle. I need more!", ["little", "a little", "a few"], 0, "\"I need more\" → rất ít, gần như không có: little."]]}, {"t": "Part 6. Let's / Don't forget / Should I…?", "vi": "Chọn đáp án đúng.", "type": "mc", "q": [["It's raining. ___ take our raincoats.", ["Let's", "Should", "Don't"], 0, "Rủ cùng làm → Let's + V."], ["___ to bring a torch. The cave is very dark.", ["Don't forget", "Let's", "Should I"], 0, "Nhắc nhở → Don't forget to + V."], ["A: ___ I take my sunglasses? – B: Yes, you should. It's sunny.", ["Should", "Let's", "Don't"], 0, "Hỏi ý kiến → Should I + V…?"], ["Let's ___ a boat trip around the island.", ["take", "to take", "takes"], 0, "Sau Let's là động từ nguyên mẫu: take."]]}]}];
-
-const KEY='lop6-u5-kt-ngu-phap-l12-v1';
-let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.a=st.a||{};st.done=st.done||{};
-let cur='kt1';
-const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
-const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
-['nm','cl'].forEach(id=>{$('#'+id).value=st[id]||'';$('#'+id).oninput=e=>{st[id]=e.target.value;save()}});
-function items(set){const out=[];let n=0;set.parts.forEach((p,pi)=>p.q.forEach((q,qi)=>{n++;out.push({p,q,n,id:set.id+'-'+pi+'-'+qi})}));return out}
-function correct(it){const {p,q}=it;return p.type==='pick'?q[1]:p.type==='mc'?q[1][q[2]]:p.type==='gap'?q[1][0]:q[2][0]}
-function isRight(it){const a=st.a[it.id];const {p,q}=it;if(a==null||a==='')return false;
- if(p.type==='pick')return a===q[1];if(p.type==='mc')return +a===q[2];
- const al=p.type==='gap'?q[1]:q[2];return al.map(norm).includes(norm(a))}
-function render(){
- const set=SETS.find(s=>s.id===cur);const done=!!st.done[cur];
- $('#tabs').innerHTML=SETS.map(s=>`<button type="button" data-s="${s.id}" class="${s.id===cur?'on':''}">${esc(s.tab)}<small>${esc(s.sub)}</small></button>`).join('');
- let html='';let n=0;
- set.parts.forEach((p,pi)=>{html+=`<section class="part"><h2>${esc(p.t)}</h2><p class="vi">${esc(p.vi)}</p>`;
-  p.q.forEach((q,qi)=>{n++;const id=set.id+'-'+pi+'-'+qi;const it={p,q,n,id};const a=st.a[id];const ok=done&&isRight(it);
-   let body='',ans='';
-   if(p.type==='pick'){const txt=esc(q[0]).replace('___',`<span class="blank">${a?esc(a):'&nbsp;'}</span>`);
-    body=txt+'<div class="mcrow">'+p.opts.map(o=>{let c='opt';if(a===o)c+=' sel';if(done){if(o===q[1])c+=' right';else if(a===o)c+=' wrong'}return `<button type="button" class="${c}" data-id="${id}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')+'</div>';ans=q[1];}
-   else if(p.type==='mc'){body=esc(q[0])+'<div class="mcrow">'+q[1].map((o,k)=>{let c='opt';if(a!=null&&+a===k)c+=' sel';if(done){if(k===q[2])c+=' right';else if(a!=null&&+a===k)c+=' wrong'}return `<button type="button" class="${c}" data-id="${id}" data-v="${k}">${'ABC'[k]}. ${esc(o)}</button>`}).join('')+'</div>';ans='ABC'[q[2]]+'. '+q[1][q[2]];}
-   else if(p.type==='gap'){const cls=done?(ok?' ok':' no'):'';body=esc(q[0]).replace('___',`<input class="gap${cls}" data-id="${id}" value="${esc(a||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"${done?' readonly':''}>`);ans=q[1].join(' / ');}
-   else{const cls=done?(ok?' ok':' no'):'';body=`${esc(q[0])}<input class="rw${cls}" data-id="${id}" value="${esc(a||'')}" placeholder="→ ${esc(q[1])} …" autocomplete="off" spellcheck="false"${done?' readonly':''}>`;ans=q[2][0].replace(/^./,c=>c.toUpperCase())+'.';}
-   const mk=done?`<span class="mark ${ok?'y':'x'}">${ok?'✓':'✗'}</span>`:'';
-   html+=`<div class="q${done?' done':''}"><span class="n">${n}.</span>${body}${mk}<div class="ex">${ok?'':`Đáp án: <b class="k">${esc(ans)}</b><br>`}💡 ${esc(q[q.length-1])}</div></div>`;});
-  html+='</section>'});
- $('#sheet').innerHTML=html;score();
- $('#check').style.display=done?'none':'';
+const EXAM = {
+"id": "lop6-u5-kt-ngu-phap-l12",
+"sheetName": "Unit 5 – Kiểm tra ngữ pháp Lesson 1–2",
+"minutes": 45,
+"total": 10,
+"labels": [
+"Câu trắc nghiệm (chọn đáp án)",
+"Câu điền / viết"
+],
+"docx": "Kiem-tra-ngu-phap-Lesson-1-2-de-hoc-sinh.docx",
+"parts": [
+{
+"title": "PHẦN 1. DANH TỪ SỐ ÍT – SỐ NHIỀU (1,2 điểm)",
+"sections": [
+{
+"title": "Part 1. Danh từ số ít – số nhiều (Câu 1–6)",
+"inst": "Viết dạng số nhiều của từ trong ngoặc.",
+"layout": "four",
+"qs": [
+{
+"n": 1,
+"type": "text",
+"pts": 0.2,
+"q": "There are many beautiful ______ (beach) in Phu Quoc.",
+"ans": "beaches",
+"acc": [
+"beaches"
+],
+"ex": "beach tận cùng -ch → thêm -es."
+},
+{
+"n": 2,
+"type": "text",
+"pts": 0.2,
+"q": "Sa Pa has green ______ (valley) and high mountains.",
+"ans": "valleys",
+"acc": [
+"valleys"
+],
+"ex": "Nguyên âm + y (valley) → chỉ thêm -s."
+},
+{
+"n": 3,
+"type": "text",
+"pts": 0.2,
+"q": "Ten ______ (family) stayed at the campsite last night.",
+"ans": "families",
+"acc": [
+"families"
+],
+"ex": "Phụ âm + y (family) → bỏ y, thêm -ies."
+},
+{
+"n": 4,
+"type": "text",
+"pts": 0.2,
+"q": "Look! The ______ (child) are swimming in the lake.",
+"ans": "children",
+"acc": [
+"children"
+],
+"ex": "Số nhiều đặc biệt: child → children."
+},
+{
+"n": 5,
+"type": "text",
+"pts": 0.2,
+"q": "We saw a lot of ______ (fish) in the clear water.",
+"ans": "fish",
+"acc": [
+"fish"
+],
+"ex": "fish giữ nguyên ở số nhiều."
+},
+{
+"n": 6,
+"type": "text",
+"pts": 0.2,
+"q": "How many ______ (person) are there on the boat?",
+"ans": "people",
+"acc": [
+"people"
+],
+"ex": "Số nhiều đặc biệt: person → people."
 }
-function score(){const set=SETS.find(s=>s.id===cur);const its=items(set);const done=!!st.done[cur];
- const answered=its.filter(it=>st.a[it.id]!=null&&st.a[it.id]!=='').length;
- if(done){const r=its.filter(isRight).length;$('#score').textContent=`Điểm: ${r} / ${its.length}`;$('#res').textContent=r===its.length?'Xuất sắc! Đúng hết 🎉':`Em đúng ${r}/${its.length} câu. Xem 💡 ở các câu sai nhé.`}
- else{$('#score').textContent=`Đã làm: ${answered} / ${its.length}`;$('#res').textContent=''}}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t){cur=t.dataset.s;st.cur=cur;save();render();scrollTo(0,0);return}
- const b=e.target.closest('.opt');if(b&&!st.done[cur]){st.a[b.dataset.id]=b.dataset.v;save();render()}});
-document.addEventListener('input',e=>{const i=e.target.closest('input[data-id]');if(i&&!st.done[cur]){st.a[i.dataset.id]=i.value;save();score()}});
-$('#check').onclick=()=>{const its=items(SETS.find(s=>s.id===cur));const left=its.length-its.filter(it=>st.a[it.id]!=null&&st.a[it.id]!=='').length;
- if(left&&!confirmLeft(left))return;st.done[cur]=true;save();render();$('#res').scrollIntoView({block:'nearest'})};
-let warned=false;function confirmLeft(n){if(warned){warned=false;return true}warned=true;$('#res').textContent=`Em còn ${n} câu chưa làm. Bấm "Nộp bài" lần nữa nếu vẫn muốn nộp.`;return false}
-$('#reset').onclick=()=>{items(SETS.find(s=>s.id===cur)).forEach(it=>delete st.a[it.id]);delete st.done[cur];warned=false;save();render();scrollTo(0,0)};
-render();
+]
+}
+]
+},
+{
+"title": "PHẦN 2. QUÁ KHỨ ĐƠN (2,8 điểm)",
+"sections": [
+{
+"title": "Part 2. Quá khứ đơn – dạng quá khứ (Câu 7–11)",
+"inst": "Viết dạng quá khứ của động từ.",
+"layout": "four",
+"qs": [
+{
+"n": 7,
+"type": "text",
+"pts": 0.2,
+"q": "fly → ______",
+"ans": "flew",
+"acc": [
+"flew"
+],
+"ex": "Bất quy tắc: fly → flew."
+},
+{
+"n": 8,
+"type": "text",
+"pts": 0.2,
+"q": "swim → ______",
+"ans": "swam",
+"acc": [
+"swam"
+],
+"ex": "Bất quy tắc: swim → swam."
+},
+{
+"n": 9,
+"type": "text",
+"pts": 0.2,
+"q": "drink → ______",
+"ans": "drank",
+"acc": [
+"drank"
+],
+"ex": "Bất quy tắc: drink → drank."
+},
+{
+"n": 10,
+"type": "text",
+"pts": 0.2,
+"q": "get up → ______",
+"ans": "got up",
+"acc": [
+"got up"
+],
+"ex": "Bất quy tắc: get → got, giữ \"up\"."
+},
+{
+"n": 11,
+"type": "text",
+"pts": 0.2,
+"q": "become → ______",
+"ans": "became",
+"acc": [
+"became"
+],
+"ex": "Bất quy tắc: become → became."
+}
+]
+},
+{
+"title": "Part 2. Quá khứ đơn – chia động từ (Câu 12–15)",
+"inst": "Chia động từ trong ngoặc ở quá khứ.",
+"layout": "four",
+"qs": [
+{
+"n": 12,
+"type": "text",
+"pts": 0.2,
+"q": "Last summer, my family ______ (go) to Cat Ba Island.",
+"ans": "went",
+"acc": [
+"went"
+],
+"ex": "\"Last summer\" → quá khứ; go → went."
+},
+{
+"n": 13,
+"type": "text",
+"pts": 0.2,
+"q": "We ______ (see) thousands of bats in the cave.",
+"ans": "saw",
+"acc": [
+"saw"
+],
+"ex": "see → saw (bất quy tắc)."
+},
+{
+"n": 14,
+"type": "text",
+"pts": 0.2,
+"q": "Yesterday, Nam ______ (climb) a small hill with his dad.",
+"ans": "climbed",
+"acc": [
+"climbed"
+],
+"ex": "\"Yesterday\" → quá khứ; climb có quy tắc → climbed."
+},
+{
+"n": 15,
+"type": "text",
+"pts": 0.2,
+"q": "It ______ (be) very cold and windy at the top of the mountain.",
+"ans": "was",
+"acc": [
+"was"
+],
+"ex": "Chủ ngữ \"it\" → was."
+}
+]
+},
+{
+"title": "Part 2. Quá khứ đơn – Mai's trip to Trang An (Câu 16–20)",
+"inst": "Chuyến đi Tràng An của Mai: chia động từ ở quá khứ.",
+"layout": "four",
+"qs": [
+{
+"n": 16,
+"type": "text",
+"pts": 0.2,
+"q": "Last Sunday, Mai and her family ______ (visit) Trang An.",
+"ans": "visited",
+"acc": [
+"visited"
+],
+"ex": "Có quy tắc: visit → visited."
+},
+{
+"n": 17,
+"type": "text",
+"pts": 0.2,
+"q": "They ______ (take) a boat through three caves.",
+"ans": "took",
+"acc": [
+"took"
+],
+"ex": "Bất quy tắc: take → took."
+},
+{
+"n": 18,
+"type": "text",
+"pts": 0.2,
+"q": "At lunchtime, they ______ (eat) rice and fish.",
+"ans": "ate",
+"acc": [
+"ate"
+],
+"ex": "Bất quy tắc: eat → ate."
+},
+{
+"n": 19,
+"type": "text",
+"pts": 0.2,
+"q": "After lunch, Mai ______ (buy) a hat for her grandma.",
+"ans": "bought",
+"acc": [
+"bought"
+],
+"ex": "Bất quy tắc: buy → bought."
+},
+{
+"n": 20,
+"type": "text",
+"pts": 0.2,
+"q": "They ______ (enjoy) the trip very much!",
+"ans": "enjoyed",
+"acc": [
+"enjoyed"
+],
+"ex": "Nguyên âm + y (enjoy) → thêm -ed: enjoyed."
+}
+]
+}
+]
+},
+{
+"title": "PHẦN 3. ĐẾM ĐƯỢC – KHÔNG ĐẾM ĐƯỢC · A / AN / SOME (2,0 điểm)",
+"sections": [
+{
+"title": "Part 3. A / AN / SOME (Câu 21–26)",
+"inst": "Chọn a, an hoặc some.",
+"layout": "four",
+"qs": [
+{
+"n": 21,
+"q": "Can I have ______ glass of water, please?",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 0,
+"ex": "glass đếm được, số ít, bắt đầu bằng phụ âm → a.",
+"pts": 0.2
+},
+{
+"n": 22,
+"q": "There is ______ island in the middle of the lake.",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 1,
+"ex": "island đọc /ˈaɪ-/, bắt đầu bằng nguyên âm → an.",
+"pts": 0.2
+},
+{
+"n": 23,
+"q": "We bought ______ rice for dinner.",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 2,
+"ex": "rice không đếm được → some.",
+"pts": 0.2
+},
+{
+"n": 24,
+"q": "Look! There's ______ old boat on the beach.",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 1,
+"ex": "old bắt đầu bằng nguyên âm → an.",
+"pts": 0.2
+},
+{
+"n": 25,
+"q": "My teacher gave me ______ advice about the trip.",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 2,
+"ex": "advice không đếm được → some (không dùng a).",
+"pts": 0.2
+},
+{
+"n": 26,
+"q": "Take ______ umbrella. It's going to rain.",
+"o": [
+"a",
+"an",
+"some"
+],
+"a": 1,
+"ex": "umbrella bắt đầu bằng nguyên âm → an.",
+"pts": 0.2
+}
+]
+},
+{
+"title": "Part 3. Đếm được – không đếm được (Câu 27–30)",
+"inst": "Chọn đáp án đúng.",
+"layout": "four",
+"qs": [
+{
+"n": 27,
+"q": "The scenery in Ha Long Bay ______ amazing.",
+"o": [
+"is",
+"are"
+],
+"a": 0,
+"ex": "scenery không đếm được → động từ số ít: is.",
+"pts": 0.2
+},
+{
+"n": 28,
+"q": "Can you give me some ______ about Cuc Phuong?",
+"o": [
+"information",
+"informations"
+],
+"a": 0,
+"ex": "information không đếm được → không thêm -s.",
+"pts": 0.2
+},
+{
+"n": 29,
+"q": "We need two ______ of water for the hike.",
+"o": [
+"bottle",
+"bottles"
+],
+"a": 1,
+"ex": "two → đơn vị đếm ở số nhiều: two bottles of water.",
+"pts": 0.2
+},
+{
+"n": 30,
+"q": "There ______ some sand in my shoes!",
+"o": [
+"is",
+"are"
+],
+"a": 0,
+"ex": "sand không đếm được → There is.",
+"pts": 0.2
+}
+]
+}
+]
+},
+{
+"title": "PHẦN 4. THERE IS / THERE ARE · GIỚI TỪ (1,2 điểm)",
+"sections": [
+{
+"title": "Part 4. There is / There are · Giới từ nơi chốn (Câu 31–36)",
+"inst": "Chọn đáp án đúng.",
+"layout": "four",
+"qs": [
+{
+"n": 31,
+"q": "______ a tent next to the river.",
+"o": [
+"There is",
+"There are"
+],
+"a": 0,
+"ex": "a tent số ít → There is.",
+"pts": 0.2
+},
+{
+"n": 32,
+"q": "______ any toilets at the campsite? – Yes, there are.",
+"o": [
+"Is there",
+"Are there"
+],
+"a": 1,
+"ex": "toilets số nhiều → Are there.",
+"pts": 0.2
+},
+{
+"n": 33,
+"q": "There ______ any water in my bottle. Can I have some of yours?",
+"o": [
+"isn't",
+"aren't"
+],
+"a": 0,
+"ex": "water không đếm được → isn't.",
+"pts": 0.2
+},
+{
+"n": 34,
+"q": "Your sleeping bag is ______ the tent. Go inside and get it.",
+"o": [
+"in",
+"on",
+"under"
+],
+"a": 0,
+"ex": "\"Go inside\" → ở trong lều: in.",
+"pts": 0.2
+},
+{
+"n": 35,
+"q": "The lake is ______ the forest and the village.",
+"o": [
+"between",
+"next",
+"in front"
+],
+"a": 0,
+"ex": "between A and B = ở giữa A và B.",
+"pts": 0.2
+},
+{
+"n": 36,
+"q": "There is a small shop ______ the campsite. It's only 50 metres away.",
+"o": [
+"near",
+"under",
+"between"
+],
+"a": 0,
+"ex": "Cách 50 mét → gần: near.",
+"pts": 0.2
+}
+]
+}
+]
+},
+{
+"title": "PHẦN 5. MANY / MUCH / A FEW / A LITTLE · HOW MANY / HOW MUCH (2,0 điểm)",
+"sections": [
+{
+"title": "Part 5. Many / much (Câu 37–40)",
+"inst": "Chọn many hoặc much.",
+"layout": "four",
+"qs": [
+{
+"n": 37,
+"q": "How ______ plasters do we need?",
+"o": [
+"many",
+"much"
+],
+"a": 0,
+"ex": "plasters đếm được, số nhiều → How many.",
+"pts": 0.2
+},
+{
+"n": 38,
+"q": "How ______ suncream is there in the bottle?",
+"o": [
+"many",
+"much"
+],
+"a": 1,
+"ex": "suncream không đếm được → How much.",
+"pts": 0.2
+},
+{
+"n": 39,
+"q": "Hurry up! We don't have ______ time.",
+"o": [
+"many",
+"much"
+],
+"a": 1,
+"ex": "time không đếm được, câu phủ định → much.",
+"pts": 0.2
+},
+{
+"n": 40,
+"q": "There aren't ______ tourists on the beach in winter.",
+"o": [
+"many",
+"much"
+],
+"a": 0,
+"ex": "tourists đếm được, số nhiều → many.",
+"pts": 0.2
+}
+]
+},
+{
+"title": "Part 5. A few / a little / a lot of · How many / How much (Câu 41–46)",
+"inst": "Chọn đáp án đúng.",
+"layout": "four",
+"qs": [
+{
+"n": 41,
+"q": "I've got ______ snacks in my backpack: two bananas and an apple.",
+"o": [
+"a few",
+"a little"
+],
+"a": 0,
+"ex": "snacks đếm được, số nhiều → a few.",
+"pts": 0.2
+},
+{
+"n": 42,
+"q": "It's very sunny. Put ______ suncream on your face.",
+"o": [
+"a few",
+"a little"
+],
+"a": 1,
+"ex": "suncream không đếm được → a little.",
+"pts": 0.2
+},
+{
+"n": 43,
+"q": "There is ______ sand on the beach.",
+"o": [
+"a lot of",
+"many"
+],
+"a": 0,
+"ex": "sand không đếm được, câu khẳng định → a lot of.",
+"pts": 0.2
+},
+{
+"n": 44,
+"q": "A: ______ water do we need? – B: Three bottles.",
+"o": [
+"How many",
+"How much"
+],
+"a": 1,
+"ex": "water không đếm được → How much.",
+"pts": 0.2
+},
+{
+"n": 45,
+"q": "A: ______ tents are there at the campsite? – B: Twenty.",
+"o": [
+"How many",
+"How much"
+],
+"a": 0,
+"ex": "tents đếm được → How many.",
+"pts": 0.2
+},
+{
+"n": 46,
+"q": "Oh no! There's ______ water in my bottle. I need more!",
+"o": [
+"little",
+"a little",
+"a few"
+],
+"a": 0,
+"ex": "\"I need more\" → rất ít, gần như không có: little.",
+"pts": 0.2
+}
+]
+}
+]
+},
+{
+"title": "PHẦN 6. LET'S / DON'T FORGET / SHOULD I…? (0,8 điểm)",
+"sections": [
+{
+"title": "Part 6. Let's / Don't forget / Should I…? (Câu 47–50)",
+"inst": "Chọn đáp án đúng.",
+"layout": "four",
+"qs": [
+{
+"n": 47,
+"q": "It's raining. ______ take our raincoats.",
+"o": [
+"Let's",
+"Should",
+"Don't"
+],
+"a": 0,
+"ex": "Rủ cùng làm → Let's + V.",
+"pts": 0.2
+},
+{
+"n": 48,
+"q": "______ to bring a torch. The cave is very dark.",
+"o": [
+"Don't forget",
+"Let's",
+"Should I"
+],
+"a": 0,
+"ex": "Nhắc nhở → Don't forget to + V.",
+"pts": 0.2
+},
+{
+"n": 49,
+"q": "A: ______ I take my sunglasses? – B: Yes, you should. It's sunny.",
+"o": [
+"Should",
+"Let's",
+"Don't"
+],
+"a": 0,
+"ex": "Hỏi ý kiến → Should I + V…?",
+"pts": 0.2
+},
+{
+"n": 50,
+"q": "Let's ______ a boat trip around the island.",
+"o": [
+"take",
+"to take",
+"takes"
+],
+"a": 0,
+"ex": "Sau Let's là động từ nguyên mẫu: take.",
+"pts": 0.2
+}
+]
+}
+]
+}
+]
+};
 </script>
+<script src="../../../de-thi-unit-1-5/exam.js"></script>
 </body>
 </html>

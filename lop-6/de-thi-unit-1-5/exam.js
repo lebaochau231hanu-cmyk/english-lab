@@ -9,7 +9,7 @@
      hoặc tải lại trang khi chưa nộp bài đều bị đếm; số lần thoát được gửi về Google Sheet khi nộp bài. */
 (function(){
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
-const L = "ABCD", MCQ_PTS = 0.2;
+const L = "ABCD", MCQ_PTS = EXAM.mcqPts || 0.2;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* [s] trong phương án = phần được gạch chân */
@@ -124,12 +124,12 @@ function showScore(scroll){
   r.classList.remove("hidden");
   r.innerHTML = `<div class="score">Điểm: ${vn(t.auto)} / ${vn(t.autoMax)}</div>
     <table>
-      <tr><td>Phần I – Trắc nghiệm</td><td><b>${vn(mcqPts)} / ${vn(t.mcqN*MCQ_PTS)}</b> (đúng ${t.mcqR}/${t.mcqN} câu)</td></tr>
-      <tr><td>Phần II – Sắp xếp &amp; viết lại câu</td><td><b>${vn(shortPts)} / ${vn(shortMax)}</b></td></tr>
-      <tr><td>Phần II – Viết đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr>
+      <tr><td>${(EXAM.labels||[])[0]||"Phần I – Trắc nghiệm"}</td><td><b>${vn(mcqPts)} / ${vn(t.mcqN*MCQ_PTS)}</b> (đúng ${t.mcqR}/${t.mcqN} câu)</td></tr>
+      ${shortMax>0?`<tr><td>${(EXAM.labels||[])[1]||"Phần II – Sắp xếp &amp; viết lại câu"}</td><td><b>${vn(shortPts)} / ${vn(shortMax)}</b></td></tr>`:""}
+      ${t.pend>0?`<tr><td>Phần II – Viết đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr>`:""}
       <tr><td>Số lần thoát khỏi bài</td><td class="${st.exits?"exits":""}"><b>${st.exits||0}</b>${st.exits?" (đã gửi về cho cô Châu)":""}</td></tr>
     </table>
-    <div style="margin-top:8px">Điểm cả bài sẽ là ${vn(t.auto)} + điểm bài viết (thang ${TOTAL}). Kéo xuống để xem đáp án và giải thích từng câu: <b style="color:#145c34">nền xanh</b> là đúng, <b style="color:#8a1f28">nền đỏ</b> là sai.</div>`;
+    <div style="margin-top:8px">${t.pend>0?`Điểm cả bài sẽ là ${vn(t.auto)} + điểm bài viết (thang ${TOTAL}). `:""}Kéo xuống để xem đáp án và giải thích từng câu: <b style="color:#145c34">nền xanh</b> là đúng, <b style="color:#8a1f28">nền đỏ</b> là sai.</div>`;
   if(scroll) r.scrollIntoView({behavior:"smooth",block:"start"});
 }
 let warned = false;

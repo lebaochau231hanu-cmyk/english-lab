@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài bổ trợ – Phiếu 1 · Ngữ pháp Unit 5 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../../de-thi-unit-1-5/exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 6</a> › <a href="../../">Unit 5</a> › <a href="../">Bài bổ trợ</a> › Phiếu 1</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
+<main>
+  <span class="tag">KHỐI 6 · UNIT 5 · BÀI BỔ TRỢ</span>
+  <h1>Bài bổ trợ <mark>Phiếu 1</mark></h1>
+  <p class="lead">Ngữ pháp Unit 5 · a / an · some / any · much / many · must / mustn't · 40 câu · 45 phút. Làm xong bấm “Nộp bài” để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+"id": "lop6-u5-botro-phieu-1",
+"sheetName": "Unit 5 – Bài bổ trợ – Phiếu 1 · Ngữ pháp Unit 5",
+"minutes": 45,
+"total": 10,
+"mcqPts": 0.25,
+"labels": [
+"Câu trắc nghiệm (chọn đáp án)",
+"Câu điền / viết lại câu"
+],
+"docx": "Bai-bo-tro-phieu-1.docx",
+"parts": [
+{
+"title": "Phiếu 1 · Ngữ pháp Unit 5 (40 câu · mỗi câu 0,25 điểm)",
+"sections": [
+{
+"title": "Part 1. A / AN (Câu 1–10)",
+"inst": "Điền a hoặc an vào chỗ trống.",
+"layout": "four",
+"qs": [
+{
+"n": 1,
+"q": "I have ______ apple.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "\"apple\" bắt đầu bằng nguyên âm /æ/ → an.",
+"pts": 0.25
+},
+{
+"n": 2,
+"q": "She is ______ teacher.",
+"o": [
+"a",
+"an"
+],
+"a": 0,
+"ex": "\"teacher\" bắt đầu bằng phụ âm /t/ → a.",
+"pts": 0.25
+},
+{
+"n": 3,
+"q": "He has ______ umbrella.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "\"umbrella\" bắt đầu bằng nguyên âm /ʌ/ → an.",
+"pts": 0.25
+},
+{
+"n": 4,
+"q": "This is ______ big dog.",
+"o": [
+"a",
+"an"
+],
+"a": 0,
+"ex": "Nhìn từ ngay sau: \"big\" bắt đầu bằng phụ âm → a.",
+"pts": 0.25
+},
+{
+"n": 5,
+"q": "My father is ______ engineer.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "\"engineer\" bắt đầu bằng nguyên âm /e/ → an.",
+"pts": 0.25
+},
+{
+"n": 6,
+"q": "There is ______ egg on the plate.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "\"egg\" bắt đầu bằng nguyên âm /e/ → an.",
+"pts": 0.25
+},
+{
+"n": 7,
+"q": "I want ______ banana.",
+"o": [
+"a",
+"an"
+],
+"a": 0,
+"ex": "\"banana\" bắt đầu bằng phụ âm /b/ → a.",
+"pts": 0.25
+},
+{
+"n": 8,
+"q": "It is ______ interesting book.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "Từ ngay sau là \"interesting\" (nguyên âm /ɪ/) → an.",
+"pts": 0.25
+},
+{
+"n": 9,
+"q": "She has ______ orange bag.",
+"o": [
+"a",
+"an"
+],
+"a": 1,
+"ex": "Từ ngay sau là \"orange\" (nguyên âm /ɒ/) → an.",
+"pts": 0.25
+},
+{
+"n": 10,
+"q": "He is ______ student.",
+"o": [
+"a",
+"an"
+],
+"a": 0,
+"ex": "\"student\" bắt đầu bằng phụ âm /s/ → a.",
+"pts": 0.25
+}
+]
+},
+{
+"title": "Part 2. SOME / ANY (Câu 11–20)",
+"inst": "Điền some hoặc any vào chỗ trống.",
+"layout": "four",
+"qs": [
+{
+"n": 11,
+"q": "There are ______ apples on the table.",
+"o": [
+"some",
+"any"
+],
+"a": 0,
+"ex": "Câu khẳng định → some.",
+"pts": 0.25
+},
+{
+"n": 12,
+"q": "I don't have ______ money.",
+"o": [
+"some",
+"any"
+],
+"a": 1,
+"ex": "Câu phủ định (don't) → any.",
+"pts": 0.25
+},
+{
+"n": 13,
+"q": "Would you like ______ milk?",
+"o": [
+"some",
+"any"
+],
+"a": 0,
+"ex": "Lời mời \"Would you like…?\" dùng some.",
+"pts": 0.25
+},
+{
+"n": 14,
+"q": "There isn't ______ water in the bottle.",
+"o": [
+"some",
+"any"
+],
+"a": 1,
+"ex": "Câu phủ định (isn't) → any.",
+"pts": 0.25
+},
+{
+"n": 15,
+"q": "My mother buys ______ vegetables.",
+"o": [
+"some",
+"any"
+],
+"a": 0,
+"ex": "Câu khẳng định → some.",
+"pts": 0.25
+},
+{
+"n": 16,
+"q": "Are there ______ eggs in the fridge?",
+"o": [
+"some",
+"any"
+],
+"a": 1,
+"ex": "Câu hỏi Yes/No → any.",
+"pts": 0.25
+},
+{
+"n": 17,
+"q": "We need ______ sugar.",
+"o": [
+"some",
+"any"
+],
+"a": 0,
+"ex": "Câu khẳng định → some.",
+"pts": 0.25
+},
+{
+"n": 18,
+"q": "I don't have ______ brothers.",
+"o": [
+"some",
+"any"
+],
+"a": 1,
+"ex": "Câu phủ định → any.",
+"pts": 0.25
+},
+{
+"n": 19,
+"q": "There are ______ students in the classroom.",
+"o": [
+"some",
+"any"
+],
+"a": 0,
+"ex": "Câu khẳng định → some.",
+"pts": 0.25
+},
+{
+"n": 20,
+"q": "Do you have ______ pets?",
+"o": [
+"some",
+"any"
+],
+"a": 1,
+"ex": "Câu hỏi Yes/No → any.",
+"pts": 0.25
+}
+]
+},
+{
+"title": "Part 3. MUCH / MANY (Câu 21–30)",
+"inst": "Điền much hoặc many vào chỗ trống.",
+"layout": "four",
+"qs": [
+{
+"n": 21,
+"q": "How ______ books do you have?",
+"o": [
+"much",
+"many"
+],
+"a": 1,
+"ex": "\"books\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 22,
+"q": "How ______ water do you drink every day?",
+"o": [
+"much",
+"many"
+],
+"a": 0,
+"ex": "\"water\" không đếm được → How much.",
+"pts": 0.25
+},
+{
+"n": 23,
+"q": "How ______ students are there in your class?",
+"o": [
+"much",
+"many"
+],
+"a": 1,
+"ex": "\"students\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 24,
+"q": "How ______ milk is there in the fridge?",
+"o": [
+"much",
+"many"
+],
+"a": 0,
+"ex": "\"milk\" không đếm được → How much.",
+"pts": 0.25
+},
+{
+"n": 25,
+"q": "How ______ apples do you want?",
+"o": [
+"much",
+"many"
+],
+"a": 1,
+"ex": "\"apples\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 26,
+"q": "How ______ money do you need?",
+"o": [
+"much",
+"many"
+],
+"a": 0,
+"ex": "\"money\" không đếm được → How much.",
+"pts": 0.25
+},
+{
+"n": 27,
+"q": "How ______ chairs are there in the room?",
+"o": [
+"much",
+"many"
+],
+"a": 1,
+"ex": "\"chairs\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 28,
+"q": "How ______ rice do you eat every day?",
+"o": [
+"much",
+"many"
+],
+"a": 0,
+"ex": "\"rice\" không đếm được → How much.",
+"pts": 0.25
+},
+{
+"n": 29,
+"q": "How ______ friends do you have?",
+"o": [
+"much",
+"many"
+],
+"a": 1,
+"ex": "\"friends\" đếm được, số nhiều → How many.",
+"pts": 0.25
+},
+{
+"n": 30,
+"q": "How ______ time do we have?",
+"o": [
+"much",
+"many"
+],
+"a": 0,
+"ex": "\"time\" (thời gian) không đếm được → How much.",
+"pts": 0.25
+}
+]
+},
+{
+"title": "Part 4. MUST / MUSTN'T (Câu 31–40)",
+"inst": "Điền must hoặc mustn't vào chỗ trống.",
+"layout": "four",
+"qs": [
+{
+"n": 31,
+"q": "You ______ do your homework.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 0,
+"ex": "Làm bài tập là việc cần làm → must.",
+"pts": 0.25
+},
+{
+"n": 32,
+"q": "You ______ run in the hospital.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 1,
+"ex": "Chạy trong bệnh viện là việc bị cấm → mustn't.",
+"pts": 0.25
+},
+{
+"n": 33,
+"q": "Students ______ wear uniforms at this school.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 0,
+"ex": "Mặc đồng phục là quy định bắt buộc → must.",
+"pts": 0.25
+},
+{
+"n": 34,
+"q": "You ______ eat in the library.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 1,
+"ex": "Ăn trong thư viện là việc bị cấm → mustn't.",
+"pts": 0.25
+},
+{
+"n": 35,
+"q": "We ______ brush our teeth every day.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 0,
+"ex": "Đánh răng hằng ngày là việc cần làm → must.",
+"pts": 0.25
+},
+{
+"n": 36,
+"q": "You ______ touch the fire. It's dangerous.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 1,
+"ex": "\"It's dangerous\" → không được chạm → mustn't.",
+"pts": 0.25
+},
+{
+"n": 37,
+"q": "Children ______ listen to their parents.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 0,
+"ex": "Nghe lời bố mẹ là việc nên/phải làm → must.",
+"pts": 0.25
+},
+{
+"n": 38,
+"q": "You ______ be late for school.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 1,
+"ex": "Đi học muộn là việc không được làm → mustn't.",
+"pts": 0.25
+},
+{
+"n": 39,
+"q": "We ______ keep our classroom clean.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 0,
+"ex": "Giữ lớp sạch là việc phải làm → must.",
+"pts": 0.25
+},
+{
+"n": 40,
+"q": "You ______ talk loudly in the cinema.",
+"o": [
+"must",
+"mustn't"
+],
+"a": 1,
+"ex": "Nói to trong rạp phim là việc bị cấm → mustn't.",
+"pts": 0.25
+}
+]
+}
+]
+}
+]
+};
+</script>
+<script src="../../../de-thi-unit-1-5/exam.js"></script>
+</body>
+</html>
