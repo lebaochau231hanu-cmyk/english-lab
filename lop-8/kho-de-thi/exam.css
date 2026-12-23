@@ -122,6 +122,23 @@ a.pill.dl-word:hover{background:#eef4ff}
 .gap.done{border-bottom:2px solid var(--ok);color:#145c34;background:#dff6e7;border-radius:6px 6px 0 0}
 .data{border-collapse:collapse;margin:8px 0;font-weight:500;font-size:15px;background:rgba(255,255,255,.8);width:100%;max-width:560px}
 .data td,.data th{border:1px solid #d5d7de;padding:6px 10px;text-align:left}
+.gap.in{border:none;padding:0;white-space:nowrap}
+.gap-in{font:inherit;font-weight:700;color:var(--ink);width:128px;text-align:center;padding:3px 6px;border:none;border-bottom:2px dashed #b89a3a;border-radius:8px 8px 0 0;background:#fff4c7;outline:none}
+.gap-in::placeholder{color:#7a5b00;opacity:.85}
+.gap-in:focus{border-bottom:2px solid var(--purple);background:#fff}
+.gap-ok{border:none;background:var(--purple);color:#fff;border-radius:8px;padding:3px 10px;margin-left:4px;font-weight:800}
+.gap-in:placeholder-shown+.gap-ok{display:none}
+.gap.done.bad{border-bottom-color:var(--bad);background:#fde9ea}
+.gap s,.gfb s{color:#8a1f28;font-weight:500}
+.gall{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gfb{margin-top:8px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.9);color:var(--ink);border-left:5px solid var(--ok);scroll-margin-top:110px}
+.gfb.bad{border-left-color:var(--bad)}.gfb .key{color:#145c34}
+.wpick{font:inherit;color:inherit;background:rgba(255,255,255,.85);border:2px solid transparent;border-radius:10px;padding:3px 10px;margin:2px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.wpick:hover:not(:disabled){border-color:#b9c6f5}
+.wpick.picked{background:#fff;border-color:var(--purple);color:var(--purple);box-shadow:0 0 0 3px rgba(59,42,158,.15)}
+.wpick:disabled{cursor:default}
+.wpick.correct{background:var(--ok-bg);border-color:var(--ok);color:#0f5130}
+.wpick.wrong{background:var(--bad-bg);border-color:var(--bad);color:#7b1620}
 .script{margin-top:12px;background:rgba(255,255,255,.85);color:var(--ink);border-radius:14px;padding:10px 16px}
 .script summary{cursor:pointer;font-weight:700;color:var(--purple)}
 .script p{margin:6px 0}
