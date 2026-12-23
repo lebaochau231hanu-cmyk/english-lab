@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>Flashcard SGK Unit 1–6 · Khối 7 · Châu's English Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--main:#B8501A;--tint:#fbeee4;--ink:#17252a;--mute:#5b6b70;--line:#e6e2dd}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fbfbfd!important;color:var(--ink)}
+body{font:17px/1.45 Nunito,"Segoe UI",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+header{display:flex;align-items:center;gap:6px 18px;padding:12px clamp(14px,4vw,56px);background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:900;font-size:21px;letter-spacing:-.4px;color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.dots{display:flex}.dots i{width:15px;height:15px;border-radius:50%;margin-right:-4px}
+.crumb{color:var(--mute);font-weight:700}.crumb a{color:inherit}
+#tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px clamp(14px,4vw,56px)}
+#tabs button{flex:none;border:2px solid var(--c);background:#fff;color:var(--c);border-radius:12px;padding:7px 18px;font-weight:900}
+#tabs button[aria-selected=true]{background:var(--c);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:22px clamp(14px,4vw,56px) 80px}
+h1{margin:0;font-size:clamp(27px,4vw,40px);font-weight:900;line-height:1.1;color:var(--main);letter-spacing:-.8px;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--mute);font-weight:700}
+h2{margin:30px 0 12px;font-size:21px;font-weight:900;color:var(--main)}
+h2 small{font-size:15px;color:var(--mute);font-weight:700;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{perspective:1100px;cursor:pointer;border-radius:18px;outline:none;position:relative}
+.inner{display:grid;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);background:#fff;min-height:268px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.back{transform:rotateY(180deg);background:var(--tint);border-color:var(--main);justify-content:center;gap:12px}
+.card:focus-visible .face{border-color:var(--main);box-shadow:0 0 0 3px var(--tint)}
+@media(hover:hover){.card:hover .face{border-color:var(--main)}}
+.pic{width:100%;height:124px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pic img{display:block;object-fit:contain;min-width:0}
+.n1 img{height:118px;width:118px}.n2 img{height:88px;width:88px;max-width:47%}.n3 img{height:62px;width:62px;max-width:31%}
+.word{font-size:22px;font-weight:900;line-height:1.15;margin-top:12px;overflow-wrap:anywhere}
+.ipa{color:var(--mute);font:600 16px/1.35 "Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;margin-top:4px}
+.ipa i{font-style:italic}
+.spk{margin-top:auto;border:0;background:var(--tint);color:var(--main);border-radius:999px;width:44px;height:44px;display:grid;place-items:center}
+.spk svg{width:23px;height:23px}
+.spk.on{background:var(--main);color:#fff}
+.front .spk{position:relative;top:4px}
+.vi{font-size:23px;font-weight:900;line-height:1.25;color:var(--ink);text-wrap:balance}
+.back .pic{height:78px}.back .n1 img{height:74px;width:74px}.back .n2 img{height:60px;width:60px}.back .n3 img{height:48px;width:48px}
+footer{max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,56px) 30px;color:var(--mute);font-size:13px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.face{padding:10px 8px;min-height:236px}.pic{height:92px}.n1 img{height:88px;width:88px}.n2 img{height:62px;width:62px}.n3 img{height:46px;width:46px}.word{font-size:18px}.ipa{font-size:14px}.vi{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 7</a> › <a href="../">SGK Global 7</a> › Flashcard</span></header>
+<nav id="tabs" role="tablist" aria-label="Chọn unit"></nav>
+<main id="main"></main>
+<footer>Hình: Fluent Emoji (Microsoft, MIT), OpenMoji (CC BY-SA 4.0) và hình Châu's English Lab tự vẽ.</footer>
+<script src="data.js"></script>
+<script>
+const C=['#1f7a4c','#b8501a','#2563a8','#8a3fb0','#b3372f','#0f766e'],K='g7-sgk-fc-unit';
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/></svg>';
+let cur=1;try{cur=+localStorage.getItem(K)||1}catch(e){}
+const hash=()=>{const m=location.hash.match(/^#unit-([1-6])$/);return m&&+m[1]};
+cur=hash()||cur;
+const au=new Audio();let on=null;
+au.onended=au.onerror=()=>{on&&on.classList.remove('on');on=null};
+function say(b,s){on&&on.classList.remove('on');on=b;b.classList.add('on');au.src='aud/'+s+'.mp3';au.play().catch(()=>{b.classList.remove('on')})}
+/* w = [từ, từ loại, phiên âm, nghĩa, [hình], tên file âm thanh] */
+function card(w){const pic=`<div class="pic n${w[4].length}">${w[4].map(i=>`<img src="img/${i}.svg" alt="" loading="lazy">`).join('')}</div>`,s=`<button class="spk" data-s="${w[5]}" aria-label="Nghe từ ${esc(w[0])}">${SPK}</button>`;
+ return `<div class="card" tabindex="0" role="button" aria-label="${esc(w[0])}, bấm để xem nghĩa"><div class="inner"><div class="face front">${pic}<div class="word">${esc(w[0])}</div><div class="ipa">${w[1]?`<i>(${w[1]})</i> `:''}/${esc(w[2])}/</div>${s}</div><div class="face back" aria-hidden="true">${pic}<div class="vi">${esc(w[3])}</div></div></div></div>`}
+function draw(){const u=FC[cur-1],r=document.documentElement.style;r.setProperty('--main',C[cur-1]);r.setProperty('--tint',C[cur-1]+'18');
+ $('#tabs').innerHTML=FC.map((x,i)=>`<button role="tab" aria-selected="${i===cur-1}" style="--c:${C[i]}" data-u="${i+1}">Unit ${i+1}</button>`).join('');
+ $('#main').innerHTML=`<h1>Unit ${cur}: ${esc(u.en)}</h1><p class="sub">${esc(u.vi)} · ${u.g.reduce((a,g)=>a+g.w.length,0)} từ. Bấm vào thẻ để xem nghĩa, bấm loa để nghe.</p>`+u.g.map(g=>`<h2>${esc(g.t)}<small>${g.w.length} từ</small></h2><div class="grid">${g.w.map(card).join('')}</div>`).join('');
+ try{localStorage.setItem(K,cur)}catch(e){}}
+function flip(c){const f=c.classList.toggle('flip');c.querySelector('.back').setAttribute('aria-hidden',!f);c.querySelector('.front').setAttribute('aria-hidden',f)}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.u;history.replaceState(null,'','#unit-'+cur);draw();scrollTo(0,0)};
+addEventListener('hashchange',()=>{const n=hash();if(n&&n!==cur){cur=n;draw();scrollTo(0,0)}});
+$('#main').onclick=e=>{const s=e.target.closest('.spk');if(s){say(s,s.dataset.s);return}const c=e.target.closest('.card');if(c)flip(c)};
+$('#main').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();flip(e.target)}};
+draw();
+</script>
+</body>
+</html>
