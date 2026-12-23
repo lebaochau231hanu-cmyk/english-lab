@@ -1,6 +1,7 @@
-/* Bộ chấm dùng chung cho Khối 8 › Kho đề thi. Mỗi trang đề khai báo biến EXAM rồi nạp file này.
+/* Bộ chấm dùng chung cho Kho đề thi các khối (Khối 7 cũng nạp file này; khối lấy từ EXAM.grade, mặc định 8). Mỗi trang đề khai báo biến EXAM rồi nạp file này.
    Làm xong câu nào hiện đáp án + giải thích câu đó, và câu đó khóa lại.
-   Loại câu: mcq (A–D), tf (True/False), text (điền/viết lại câu, chấm theo acc), essay (cô chấm tay, hiện bài mẫu).
+   Loại câu: mcq (A–D), tf (True/False), text (điền/viết lại câu, chấm theo acc; có near thì sai 1 chữ cái vẫn được near điểm),
+   fix (chọn phần sai rồi viết từ đúng, mỗi bước nửa số điểm), essay (cô chấm tay, hiện bài mẫu).
    Khi bấm "Nộp bài", kết quả và bài viết được gửi về Google Sheet của cô. */
 (function(){
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
@@ -9,6 +10,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const vn = x => (Math.round(x*100)/100).toString().replace(".",",");
 const KEY = "exam-" + EXAM.id;
+const GRADE = EXAM.grade || "8";
 const QS = EXAM.parts.flatMap(p=>p.sections.flatMap(s=>s.qs));
 const byN = n => QS.find(q=>q.n===+n);
 QS.forEach(q=>{ q.type = q.type || "mcq"; q.pts = q.pts || 0.25; if(q.type==="tf") q.o = ["True (Đúng)","False (Sai)"]; });
@@ -22,7 +24,23 @@ try { student = JSON.parse(localStorage.getItem("student")); } catch(e) {}
 /* So đáp án viết: bỏ qua hoa/thường, dấu câu, khoảng trắng thừa, dạng viết tắt */
 const norm = s => String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/n't\b/g," not").replace(/[.!?,;:"“”]+/g," ").replace(/\s+/g," ").trim();
 const words = s => (String(s||"").trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g)||[]).length;
-const right = q => q.type==="text" ? q.acc.some(a=>a instanceof RegExp ? a.test(norm(st.ans[q.n])) : norm(a)===norm(st.ans[q.n])) : st.ans[q.n]===q.a;
+const match = (q,v) => q.acc.some(a=>a instanceof RegExp ? a.test(norm(v)) : norm(a)===norm(v));
+/* Hai từ chỉ lệch nhau 1 chữ cái (thừa, thiếu, sai hoặc đảo 2 chữ liền nhau) */
+function near1(a,b){
+  if(a===b) return true;
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i = 0; while(i<a.length && a[i]===b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1)===y.slice(1) || x.slice(1)===y || x===y.slice(1) || (x.length>1 && x[0]===y[1] && x[1]===y[0] && x.slice(2)===y.slice(2));
+}
+/* Điểm của câu: câu fix được nửa điểm mỗi bước, câu nghe điền từ có near được điểm một phần */
+function earn(q){
+  const v = st.ans[q.n];
+  if(q.type==="fix") return v ? ((v.o===q.a?1:0) + (match(q,v.t)?1:0)) * q.pts/2 : 0;
+  if(q.type==="text") return match(q,v) ? q.pts : q.near && norm(v) && near1(norm(v),norm(q.ans)) ? q.near : 0;
+  return v===q.a ? q.pts : 0;
+}
+const right = q => earn(q) >= q.pts - 1e-9;
 const shown = q => !!st.done[q.n] || st.submitted;
 
 function qHTML(q, layout){
@@ -33,6 +51,10 @@ function qHTML(q, layout){
       `<button class="opt${d ? (j===q.a?" correct":j===v?" wrong":"") : ""}" data-n="${q.n}" data-o="${j}" ${lock}>${q.type==="mcq"?`<b>${L[j]}.</b> `:""}${t}</button>`).join("") + `</div>`;
   } else if(q.type==="text"){
     body = `<div class="in-row"><span class="prefix">${q.prefix||"→"}</span><input class="line-in" data-n="${q.n}" aria-label="Câu ${q.n}" value="${esc(v||"")}" ${lock} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.ph||"Viết câu trả lời…"}">${q.suffix?`<span class="prefix">${q.suffix}</span>`:""}${d?"":`<button class="btn-check" data-check="${q.n}">Kiểm tra</button>`}</div><div class="need" id="need-${q.n}"></div>`;
+  } else if(q.type==="fix"){
+    const w = v || {};
+    body = `<div class="opts four">` + q.o.map((t,j)=>`<button class="opt${d ? (j===q.a?" correct":j===w.o?" wrong":"") : j===w.o?" picked":""}" data-n="${q.n}" data-o="${j}" ${lock}><b>${L[j]}.</b> ${t}</button>`).join("") +
+      `</div><div class="in-row" style="margin-top:10px"><span class="prefix">Sửa lại:</span><input class="line-in" data-n="${q.n}" aria-label="Câu ${q.n}, sửa lại" value="${esc(w.t||"")}" ${lock} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Viết từ đúng…">${d?"":`<button class="btn-check" data-check="${q.n}">Kiểm tra</button>`}</div><div class="need" id="need-${q.n}"></div>`;
   } else {
     body = `<textarea data-n="${q.n}" aria-label="Câu ${q.n}" ${lock} placeholder="Viết đoạn văn của em ở đây…">${esc(v||"")}</textarea><div class="wc" id="wc-${q.n}">${words(v)} từ (yêu cầu ${q.words})</div>${d?"":`<button class="btn-check" data-check="${q.n}">Viết xong, xem bài mẫu</button>`}<div class="need" id="need-${q.n}"></div>`;
   }
@@ -43,9 +65,12 @@ function qHTML(q, layout){
     } else if(right(q)){
       cls = "q q-ok";
       fb = `<div class="fb ok"><b>✓ Đúng rồi! +${vn(q.pts)} điểm</b><div class="ex">💡 ${q.ex}</div></div>`;
+    } else if(st.done[q.n] && earn(q)){
+      cls = "q q-ok";
+      fb = `<div class="fb ok"><b>◐ Đúng một phần: +${vn(earn(q))}/${vn(q.pts)} điểm. Đáp án: <span class="key">${q.type==="fix"?`${L[q.a]} → ${q.ans}`:q.ans}</span></b><div class="ex">💡 ${q.ex}</div></div>`;
     } else {
       cls = "q q-bad";
-      const key = q.type==="mcq" ? `${L[q.a]}. ${q.o[q.a]}` : q.type==="tf" ? q.o[q.a] : q.ans;
+      const key = q.type==="fix" ? `${L[q.a]} → ${q.ans}` : q.type==="mcq" ? `${L[q.a]}. ${q.o[q.a]}` : q.type==="tf" ? q.o[q.a] : q.ans;
       fb = `<div class="fb bad"><b>✗ ${st.done[q.n]?"Chưa đúng":"Em chưa làm câu này"}. Đáp án: <span class="key">${key}</span></b><div class="ex">💡 ${q.ex}${q.type==="text"&&q.open?"<br><i>Nếu em viết khác mẫu mà nghĩ câu vẫn đúng, em hỏi cô nhé.</i>":""}</div></div>`;
     }
   }
@@ -69,7 +94,7 @@ function redraw(n){
 }
 function sync(){
   /* Điền đáp án vào chỗ trống trong bài đọc sau khi làm câu đó */
-  document.querySelectorAll(".gap").forEach(g=>{ const q = byN(g.dataset.gap), d = shown(q); g.classList.toggle("done", d); g.textContent = d ? q.o[q.a] : `(${q.n})`; });
+  document.querySelectorAll(".gap").forEach(g=>{ const q = byN(g.dataset.gap), d = shown(q); g.classList.toggle("done", d); g.textContent = d ? (q.o ? q.o[q.a] : q.ans) : `(${q.n})`; });
   /* Lời thoại chỉ mở khi đã làm hết các câu của bài nghe đó */
   document.querySelectorAll(".script-slot").forEach(el=>{
     const ns = el.dataset.qs.split(","), ok = ns.every(n=>shown(byN(n)));
@@ -83,8 +108,8 @@ function sync(){
   if(st.submitted) showScore(false);
 }
 function totals(){
-  const auto = QS.filter(q=>q.type!=="essay"), ok = auto.filter(q=>st.done[q.n] && right(q));
-  return {done: QS.filter(q=>st.done[q.n]).length, pts: ok.reduce((m,q)=>m+q.pts,0), max: auto.reduce((m,q)=>m+q.pts,0),
+  const auto = QS.filter(q=>q.type!=="essay"), ok = auto.filter(q=>st.done[q.n] && right(q)), got = auto.filter(q=>st.done[q.n]);
+  return {done: QS.filter(q=>st.done[q.n]).length, pts: got.reduce((m,q)=>m+earn(q),0), max: auto.reduce((m,q)=>m+q.pts,0),
     pend: QS.filter(q=>q.type==="essay").reduce((m,q)=>m+q.pts,0), wrong: auto.filter(q=>!ok.includes(q)).map(q=>q.n)};
 }
 function showScore(scroll){
@@ -92,7 +117,8 @@ function showScore(scroll){
   r.classList.remove("hidden");
   r.innerHTML = `<div class="score">Điểm: ${vn(t.pts)} / ${vn(t.max)}</div><table>` + EXAM.parts.map(p=>{
     const qs = p.sections.flatMap(s=>s.qs).filter(q=>q.type!=="essay"), ok = qs.filter(q=>st.done[q.n] && right(q));
-    return `<tr><td>${p.short}</td><td><b>${vn(ok.reduce((m,q)=>m+q.pts,0))} / ${vn(qs.reduce((m,q)=>m+q.pts,0))}</b> (đúng ${ok.length}/${qs.length} câu)</td></tr>`; }).join("") +
+    if(!qs.length) return "";
+    return `<tr><td>${p.short}</td><td><b>${vn(qs.filter(q=>st.done[q.n]).reduce((m,q)=>m+earn(q),0))} / ${vn(qs.reduce((m,q)=>m+q.pts,0))}</b> (đúng ${ok.length}/${qs.length} câu)</td></tr>`; }).join("") +
     `<tr><td>Đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr></table>` +
     (t.wrong.length?`<div style="margin-top:8px">Câu cần xem lại: ${t.wrong.map(n=>`<a href="#q-${n}">${n}</a>`).join(", ")}</div>`:`<div style="margin-top:8px">🎉 Em làm đúng hết phần chấm tự động!</div>`);
   if(scroll) r.scrollIntoView({behavior:"smooth",block:"center"});
@@ -102,6 +128,7 @@ function check(n){
   if(st.done[n]) return;
   if(!st.start){ askName(); return; }
   if(q.type==="text" && !norm(v)){ need.textContent = "Em viết câu trả lời trước rồi mới kiểm tra nhé."; return; }
+  if(q.type==="fix" && !(v && v.o!==undefined && norm(v.t))){ need.textContent = "Em chọn phần sai (A, B, C hoặc D) và viết từ đúng rồi mới kiểm tra nhé."; return; }
   if(q.type==="essay" && words(v) < q.min){ need.textContent = `Em viết ít nhất ${q.min} từ rồi mới xem bài mẫu nhé.`; return; }
   st.done[n] = 1; save(); redraw(n);
 }
@@ -120,7 +147,7 @@ function submit(){
 function send(){
   const t = totals();
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:"8", part:EXAM.sheetName, score:vn(t.pts),
+    body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:GRADE, part:EXAM.sheetName, score:vn(t.pts),
       total:`${vn(t.max)} (+ ${vn(t.pend)} điểm viết cô chấm)`, done:t.done, wrong:t.wrong.join(", "),
       writing:QS.filter(q=>q.type==="essay").map(q=>`Câu ${q.n}: ${st.ans[q.n]||"(bỏ trống)"}`).join("\n\n")})}).catch(()=>{});
 }
@@ -133,14 +160,16 @@ setInterval(tick, 1000);
 
 document.addEventListener("click", e=>{
   const o = e.target.closest(".opt"), c = e.target.closest("[data-check]");
-  if(o && !o.disabled){ if(!st.start){ askName(); return; } const n = +o.dataset.n; st.ans[n] = +o.dataset.o; st.done[n] = 1; save(); redraw(n); }
+  if(o && !o.disabled){ if(!st.start){ askName(); return; } const n = +o.dataset.n;
+    if(byN(n).type==="fix") st.ans[n] = {...st.ans[n], o:+o.dataset.o}; else { st.ans[n] = +o.dataset.o; st.done[n] = 1; }
+    save(); redraw(n); }
   if(c) check(+c.dataset.check);
 });
 document.addEventListener("input", e=>{
   const el = e.target.closest("[data-n]"); if(!el) return;
   const n = el.dataset.n;
-  if(!st.start){ el.value = st.ans[n]||""; askName(); return; }
-  st.ans[n] = el.value; save(); $("need-"+n).textContent = "";
+  if(!st.start){ el.value = ""; askName(); return; }
+  st.ans[n] = byN(n).type==="fix" ? {...st.ans[n], t:el.value} : el.value; save(); $("need-"+n).textContent = "";
   if($("wc-"+n)) $("wc-"+n).textContent = `${words(el.value)} từ (yêu cầu ${byN(n).words})`;
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.isComposing && e.target.matches("input.line-in")) check(+e.target.dataset.n); });
@@ -161,7 +190,7 @@ $("who").onclick = ()=>{ if(!st.submitted) askName(); };
 $("nameGo").onclick = ()=>{
   const name = $("nameIn").value.trim().replace(/\s+/g," ");
   if(name.length < 2){ $("nameErr").textContent = "Em nhập họ và tên nhé."; return; }
-  student = {name, grade:(student&&student.grade)||"8"};
+  student = {name, grade:(student&&student.grade)||GRADE};
   try { localStorage.setItem("student", JSON.stringify(student)); } catch(e) {}
   $("modal").classList.add("hidden"); showWho();
   if(!st.start){ st.start = Date.now(); save(); tick(); }
