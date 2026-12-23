@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi HK1 · Đề số 1 · Kho đề thi Khối 7 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../../../lop-8/kho-de-thi/exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 7</a> › <a href="../../">Kho đề thi</a> › Học kì 1</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><span class="timer" id="prog"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>Cách làm bài</b><ul><li>Em chọn hoặc viết xong câu nào, đáp án và giải thích của câu đó <b>hiện ra ngay</b>.</li><li>Mỗi câu chỉ trả lời <b>một lần</b>, nên em nghĩ kĩ rồi hãy bấm.</li><li>Làm hết bài, em bấm “Nộp bài” để gửi kết quả cho cô.</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<main>
+  <span class="tag">KHỐI 7 · KHO ĐỀ THI</span>
+  <h1>Học kì 1 <mark>Đề số 1</mark></h1>
+  <p class="lead">Unit 1–6 · 50 câu và 1 đoạn văn · 90 phút, gồm phần nghe. <a class="pill dl-word" href="de-1.docx" download style="display:inline-block;margin-top:8px">📄 Tải đề (Word)</a></p>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div id="result" class="result hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài</button><button class="pill" id="resetBtn">Làm lại từ đầu</button></div>
+</main>
+<script>
+const G = n => `<span class="gap" data-gap="${n}">(${n})</span>`;
+const EXAM = {
+  id: "lop7-hk1-de-1", grade: "7", sheetName: "Kho đề thi – Học kì 1 – Đề số 1", minutes: 90,
+  parts: [
+  { title: "A. LISTENING (2,5 điểm)", short: "Nghe", sections: [
+    { title: "I. Chọn A, B hoặc C (Câu 1–5)", inst: "Listen to Lily and Bảo. Choose the correct answer A, B or C. You will listen TWICE.", layout:"three", audio:{label:"Phần I – Lily và Bảo nói về cuối tuần", src:"part-1.mp3"}, script:"<p><b>Lily:</b> Hi, Bảo! You look tired. What did you do last weekend?</p><p><b>Bảo:</b> Hi, Lily. I helped at the charity market at the community centre.</p><p><b>Lily:</b> Really? Was it on Saturday?</p><p><b>Bảo:</b> No. We got everything ready on Saturday. The market was on Sunday.</p><p><b>Lily:</b> I see. The community centre is far from your house. Did your dad drive you there?</p><p><b>Bảo:</b> No, he was busy, and my bike was broken. So my sister and I went there by bus.</p><p><b>Lily:</b> What did you sell at the market?</p><p><b>Bảo:</b> My sister sold cakes, and my friends sold paper flowers. I sold old books.</p><p><b>Lily:</b> Great! Did you make a lot of money?</p><p><b>Bảo:</b> Yes! We wanted to make two million dong, but we made three million dong.</p><p><b>Lily:</b> Wow! That’s a lot. What did you do with the money?</p><p><b>Bảo:</b> Well, the children in the mountains have enough food and books, but it is very cold there in winter. So we bought warm clothes for them.</p><p><b>Lily:</b> That’s wonderful! I want to help next time.</p>", qs: [
+      {n:1, q:"When was the charity market?", o:["On Friday", "On Saturday", "On Sunday"], a:2, ex:"“We got everything ready on Saturday. <b>The market was on Sunday.</b>” Thứ Bảy chỉ là ngày chuẩn bị."},
+      {n:2, q:"How did Bảo get to the community centre?", o:["By bike", "By bus", "By car"], a:1, ex:"Bố bận, xe đạp hỏng, nên “my sister and I went there <b>by bus</b>”."},
+      {n:3, q:"What did Bảo sell at the market?", o:["Old books", "Cakes", "Paper flowers"], a:0, ex:"“<b>I sold old books.</b>” Chị/em gái bán bánh, các bạn bán hoa giấy."},
+      {n:4, q:"How much money did they make?", o:["Two million dong", "Three million dong", "Five million dong"], a:1, ex:"“We wanted to make two million dong, but <b>we made three million dong</b>.” Hai triệu chỉ là mong muốn."},
+      {n:5, q:"What did they buy with the money?", o:["Books", "Food", "Warm clothes"], a:2, ex:"Các bạn nhỏ đã đủ đồ ăn và sách, nhưng trời lạnh, “so we bought <b>warm clothes</b> for them”."},
+    ]},
+    { title: "II. Điền từ (Câu 6–10)", inst: "Listen to Ms Hoa. Write <b>ONE WORD</b> or <b>A NUMBER</b> in each gap. You will listen TWICE.", audio:{label:"Phần II – Cô Hoa dặn lớp về chuyến thăm trường", src:"part-2.mp3"}, script:"<p><b>Ms Hoa:</b> Good morning, class. Please listen carefully. I have some information about our visit to Riverside School. We are visiting the school this Thursday. Please don’t forget the day. It’s Thursday. We meet at the school gate at seven thirty. The bus leaves at eight o’clock, so please don’t be late. In the morning, we visit the library and the computer room. The computer room is new, and it has forty computers. At twelve o’clock, we have lunch in the school canteen. For lunch, there is chicken, rice and some soup. The soup is very good! In the afternoon, we go to the music club. The students there play the guitar for us. After that, you can try playing the guitar, too. Remember to bring a hat and a bottle of water. Thank you, class.</p>",
+      passage:`<p><b>OUR VISIT TO RIVERSIDE SCHOOL</b></p><p>• Day: ${G(6)}</p><p>• Meet at the school gate at: ${G(7)} a.m.</p><p>• Morning: visit the library and the ${G(8)} room</p><p>• Lunch: chicken, rice and some ${G(9)}</p><p>• Afternoon: go to the music club; students play the ${G(10)}</p><p>• Bring: a hat and a bottle of water</p>`, qs: [
+      {n:6, type:"text", ph:"Một từ hoặc một số", q:"Day of the visit", ans:"Thursday", acc:["thursday"], ex:"“We are visiting the school <b>this Thursday</b>.” Tên thứ luôn viết hoa: <b>T</b>hursday.", near:0.15},
+      {n:7, type:"text", ph:"Một từ hoặc một số", q:"Time to meet at the school gate (a.m.)", ans:"7.30", acc:[/^(at )?(7 ?30|7h30|0?7 ?h ?30|07 30|seven[ -]thirty|half past (seven|7))( ?am| a m)?$/], ex:"“We meet at the school gate at <b>seven thirty</b>.” Tám giờ là lúc xe chạy."},
+      {n:8, type:"text", ph:"Một từ hoặc một số", q:"Morning: the library and the ______ room", ans:"computer", acc:["computer"], ex:"“we visit the library and the <b>computer room</b>” (phòng máy tính).", near:0.15},
+      {n:9, type:"text", ph:"Một từ hoặc một số", q:"Lunch: chicken, rice and some ______", ans:"soup", acc:["soup"], ex:"“there is chicken, rice and some <b>soup</b>” (canh, súp).", near:0.15},
+      {n:10, type:"text", ph:"Một từ hoặc một số", q:"Students at the music club play the ______", ans:"guitar", acc:["guitar"], ex:"“The students there play the <b>guitar</b> for us.”", near:0.15},
+    ]},
+  ]},
+  { title: "B. GRAMMAR (5,0 điểm)", short: "Ngữ pháp", sections: [
+    { title: "I. Trắc nghiệm (Câu 11–25)", inst: "Choose the best answer A, B, C or D.", layout:"four", qs: [
+      {n:11, pts:0.1, q:"My sister ______ paper flowers in her free time. She does it almost every evening.", o:["makes", "make", "making", "made"], a:0, ex:"“almost every evening” → việc thường làm, dùng <b>hiện tại đơn</b>. My sister = she → make<b>s</b>."},
+      {n:12, pts:0.1, q:"My grandparents enjoy ______ in the garden in the early morning.", o:["work", "works", "working", "worked"], a:2, ex:"<b>enjoy + V-ing</b> → enjoy <b>working</b>."},
+      {n:13, pts:0.1, q:"______ you ______ trees with the Green Club last Sunday?", o:["Do – plant", "Did – planted", "Are – planting", "Did – plant"], a:3, ex:"“last Sunday” → quá khứ đơn. Câu hỏi: <b>Did + chủ ngữ + động từ nguyên mẫu</b>. Đã có Did thì không thêm -ed."},
+      {n:14, pts:0.1, q:"We ______ old clothes for street children two weeks ago.", o:["collect", "collects", "collected", "are collecting"], a:2, ex:"“two weeks ago” → quá khứ đơn: <b>collected</b>."},
+      {n:15, pts:0.1, q:"This folk song is not as ______ as that pop song.", o:["popular", "more popular", "most popular", "popularly"], a:0, ex:"<b>not as + tính từ gốc + as</b> → không thêm “more”."},
+      {n:16, pts:0.1, q:"Hà’s picture is very different ______ mine.", o:["as", "like", "with", "from"], a:3, ex:"<b>different from</b> = khác với."},
+      {n:17, pts:0.1, q:"There aren’t ______ eggs in the fridge, so we can’t make an omelette.", o:["some", "any", "a lot", "much"], a:1, ex:"Câu phủ định + danh từ số nhiều → <b>any eggs</b>. “a lot” thiếu “of”; “much” đi với danh từ không đếm được."},
+      {n:18, pts:0.1, q:"How ______ milk do you need for this cake?", o:["much", "many", "lots of", "some"], a:0, ex:"milk không đếm được → <b>How much</b>. How many đi với danh từ số nhiều."},
+      {n:19, pts:0.1, q:"Our school festival is ______ 20th November.", o:["in", "at", "on", "from"], a:2, ex:"Trước <b>ngày</b> cụ thể dùng <b>on</b>: on 20th November."},
+      {n:20, pts:0.1, q:"The students are waiting for their teacher ______ the school gate.", o:["in", "at", "with", "of"], a:1, ex:"<b>at the school gate</b> = ở cổng trường (một điểm cụ thể)."},
+      {n:21, pts:0.1, q:"That building looks ______ a big boat.", o:["as", "from", "like", "than"], a:2, ex:"<b>look like + danh từ</b> = trông giống như."},
+      {n:22, pts:0.1, q:"My brother ______ breakfast at home. He always has it at the school canteen.", o:["don’t have", "doesn’t have", "not have", "isn’t have"], a:1, ex:"My brother = he → <b>doesn’t + động từ nguyên mẫu</b>."},
+      {n:23, pts:0.1, q:"We need ______ sugar to make lemonade. Can you buy a bag, please?", o:["a", "any", "many", "some"], a:3, ex:"Câu khẳng định + sugar (không đếm được) → <b>some sugar</b>."},
+      {n:24, pts:0.1, q:"The music room is ______ the second floor, next to the art room.", o:["on", "in", "at", "to"], a:0, ex:"<b>on the second floor</b> = ở tầng hai. Nói về tầng nhà luôn dùng <b>on</b>."},
+      {n:25, pts:0.1, q:"Where ______ you last night? I called you three times.", o:["are", "did", "was", "were"], a:3, ex:"“last night” → quá khứ của to be; đi với <b>you</b> là <b>were</b>. Câu không có động từ khác nên không dùng did."},
+    ]},
+    { title: "II. Dạng đúng của động từ (Câu 26–35)", inst: "Write the correct form of the verbs in brackets. Đọc cả đoạn văn trước, rồi viết từng câu ở dưới.", passage:`<p>My cousin Tú <b>(0) is</b> (be) twelve years old. He enjoys ${G(26)} (cook). He often ${G(27)} (help) his mum in the kitchen after school. His brother is a good artist. He ${G(28)} (not like) cooking, but he loves ${G(29)} (draw) pictures of food.</p><p>Last month, Tú’s class ${G(30)} (visit) a home for old people. Tú and his friends ${G(31)} (make) a big bowl of fruit salad there. They ${G(32)} (not buy) any cakes because Tú’s mum ${G(33)} (give) them some. Everyone ${G(34)} (be) very happy that day. Now his classmates always ask him, “How often ${G(35)} (you / cook), Tú?”</p>`, qs: [
+      {n:26, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(cook)", ans:"cooking", acc:["cooking"], ex:"<b>enjoy + V-ing</b> → cooking."},
+      {n:27, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(help)", ans:"helps", acc:["helps"], ex:"“often” → hiện tại đơn. He → help<b>s</b>."},
+      {n:28, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(not like)", ans:"doesn’t like", acc:["doesn't like"], ex:"Hiện tại đơn, phủ định với he: <b>doesn’t + like</b>."},
+      {n:29, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(draw)", ans:"drawing", acc:["drawing","to draw"], ex:"<b>love + V-ing</b> → drawing. Viết “to draw” cũng được."},
+      {n:30, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(visit)", ans:"visited", acc:["visited"], ex:"“Last month” → quá khứ đơn: visit<b>ed</b>."},
+      {n:31, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(make)", ans:"made", acc:["made"], ex:"Vẫn kể chuyện tháng trước → quá khứ đơn. make → <b>made</b>."},
+      {n:32, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(not buy)", ans:"didn’t buy", acc:["didn't buy"], ex:"Quá khứ đơn, phủ định: <b>didn’t + buy</b> (động từ giữ nguyên)."},
+      {n:33, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(give)", ans:"gave", acc:["gave"], ex:"Quá khứ đơn: give → <b>gave</b>."},
+      {n:34, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(be)", ans:"was", acc:["was"], ex:"“that day” → quá khứ. Everyone đi với động từ số ít → <b>was</b>."},
+      {n:35, type:"text", pts:0.1, ph:"Dạng đúng của động từ", q:"(you / cook)", ans:"do you cook", acc:["do you cook"], ex:"Hỏi thói quen với “How often” → hiện tại đơn: <b>do + you + cook</b>."},
+    ]},
+    { title: "III. Tìm và sửa lỗi (Câu 36–40)", inst: "Find the mistake in each sentence and correct it. Chọn đúng phần sai: 0,1 điểm. Sửa đúng: 0,1 điểm.", qs: [
+      {n:36, type:"fix", pts:0.2, q:"My father <u>don’t</u> (A) eat <u>much</u> (B) meat <u>because</u> (C) he wants <u>to stay</u> (D) healthy.", o:["don’t", "much", "because", "to stay"], a:0, ans:"doesn’t", acc:[/^(he |my father )?does not( eat)?$/], ex:"My father = he → <b>doesn’t</b>."},
+      {n:37, type:"fix", pts:0.2, q:"We <u>cleaned</u> (A) the beach and <u>pick</u> (B) up <u>a lot of</u> (C) rubbish <u>last</u> (D) summer.", o:["cleaned", "pick", "a lot of", "last"], a:1, ans:"picked", acc:["picked","picked up"], ex:"“last summer” → cả hai động từ nối bằng “and” đều ở quá khứ đơn: cleaned … and <b>picked</b> up."},
+      {n:38, type:"fix", pts:0.2, q:"<u>My</u> (A) bike <u>isn’t</u> (B) as <u>more expensive</u> (C) <u>as</u> (D) yours.", o:["My", "isn’t", "more expensive", "as"], a:2, ans:"expensive", acc:["expensive"], ex:"<b>as + tính từ gốc + as</b> → bỏ “more”."},
+      {n:39, type:"fix", pts:0.2, q:"There <u>are</u> (A) <u>a lot of</u> (B) water <u>in</u> (C) the bottle <u>on</u> (D) the table.", o:["are", "a lot of", "in", "on"], a:0, ans:"is", acc:["is","there is"], ex:"water không đếm được → <b>There is</b>."},
+      {n:40, type:"fix", pts:0.2, q:"<u>On</u> (A) Saturdays, my art class <u>starts</u> (B) <u>at</u> (C) 8 o’clock <u>on</u> (D) the morning.", o:["On", "starts", "at", "on"], a:3, ans:"in", acc:["in","in the morning"], ex:"<b>in the morning</b> = vào buổi sáng. “On” chỉ đi với ngày, thứ."},
+    ]},
+    { title: "IV. Viết lại câu (Câu 41–45)", inst: "Complete the second sentence so that it means the same as the first one. Em chỉ cần viết tiếp phần còn thiếu.", qs: [
+      {n:41, open:1, type:"text", pts:0.2, q:"The museum is more crowded than the library.", prefix:"The library is not as", ans:"The library is not as crowded as the museum.", acc:[/^(the library is not as )?crowded as the museum( is)?$/], ex:"A hơn B → B không bằng A: <b>not as + tính từ + as</b>."},
+      {n:42, open:1, type:"text", pts:0.2, q:"My school bag and Linh’s school bag are not the same.", prefix:"My school bag is different", ans:"My school bag is different from Linh’s (school bag).", acc:[/^(my school bag is different )?from linh's( school bag| bag| one)?$/], ex:"not the same = <b>different from</b>. Nhớ viết Linh<b>’s</b> vì so sánh hai cái cặp."},
+      {n:43, open:1, type:"text", pts:0.2, q:"My brother is interested in taking photos.", prefix:"My brother likes", ans:"My brother likes taking photos.", acc:[/^(my brother likes )?(taking|to take) (photos|photographs|pictures)$/], ex:"be interested in = thích → <b>like + V-ing</b>. Viết “to take photos” cũng được."},
+      {n:44, open:1, type:"text", pts:0.2, q:"There are a lot of trees in our schoolyard.", prefix:"Our schoolyard has", ans:"Our schoolyard has a lot of trees.", acc:[/^(our schoolyard has )?(a lot of|lots of|many) trees( in it)?$/], ex:"There are … in our schoolyard = Our schoolyard <b>has</b> … Có thể viết a lot of / lots of / many trees."},
+      {n:45, open:1, type:"text", pts:0.2, q:"What is the price of this bowl of noodles?", prefix:"How much", ans:"How much is this bowl of noodles?", acc:[/^(how much )?(is (this|the) bowl of noodles|does (this|the) bowl of noodles cost)$/], ex:"Hỏi giá: <b>How much is …?</b> hoặc <b>How much does … cost?</b>"},
+    ]},
+    { title: "V. Sắp xếp câu (Câu 46–50)", inst: "Put the words in the correct order to make sentences.", qs: [
+      {n:46, open:1, type:"text", pts:0.1, q:"my parents / exercise / every morning / do / in the park / .", ans:"My parents do exercise in the park every morning.", acc:[/^my parents do exercise (in the park every morning|every morning in the park)$/, /^every morning my parents do exercise in the park$/], ex:"Trật tự: chủ ngữ + động từ + tân ngữ + <b>nơi chốn + thời gian</b>. Cụm quen: <b>do exercise</b>."},
+      {n:47, open:1, type:"text", pts:0.1, q:"gave / last week / we / some books / to poor children / .", ans:"We gave some books to poor children last week.", acc:[/^we gave some books to poor children last week$/, /^last week we gave some books to poor children$/], ex:"<b>give something to somebody</b> = tặng cái gì cho ai. Thời gian đứng cuối hoặc đầu câu."},
+      {n:48, open:1, type:"text", pts:0.1, q:"Hoàng / to school / goes / by bike / usually / .", ans:"Hoàng usually goes to school by bike.", acc:[/^(usually ho\S*ng|ho\S*ng usually) goes (to school by bike|by bike to school)$/], ex:"Trạng từ <b>usually</b> đứng trước động từ thường: usually goes."},
+      {n:49, open:1, type:"text", pts:0.1, q:"your English lesson / does / start / when / ?", ans:"When does your English lesson start?", acc:["when does your english lesson start"], ex:"Câu hỏi: <b>từ để hỏi + does + chủ ngữ + động từ nguyên mẫu</b>."},
+      {n:50, open:1, type:"text", pts:0.1, q:"a picnic / my class / by the lake / had / last Sunday / .", ans:"My class had a picnic by the lake last Sunday.", acc:[/^my class had a picnic (by the lake last sunday|last sunday by the lake)$/, /^last sunday my class had a picnic by the lake$/], ex:"<b>have a picnic</b> = đi dã ngoại. Trật tự: … + nơi chốn + thời gian."},
+    ]},
+  ]},
+  { title: "C. WRITING (2,5 điểm)", short: "Viết", sections: [
+    { title: "Viết đoạn văn (Câu 51)", inst: "Chọn MỘT trong hai đề, viết thành một đoạn liền, không gạch đầu dòng. Câu này cô chấm tay. Viết xong, em bấm nút để xem bài mẫu và bảng tiêu chí.", qs: [
+      {n:51, type:"essay", pts:2.5, words:"60–80 từ", min:40, q:"Choose <b>ONE</b> topic. Write a paragraph (60–80 words) about it. Use the questions to help you.<div class='topics'><div><b>TOPIC 1: A time you helped other people</b><ul><li>When did you help? Where was it?</li><li>Who did you help? Who was with you?</li><li>What did you do first? What did you do after that?</li><li>How did the people feel?</li><li>How did you feel? Why?</li></ul><b>Mở đầu câu:</b> <i>Last month, … / First, … / After that, … / I felt … because …</i><br><b>Từ có thể dùng:</b> <i>old people, poor children, collect rubbish, cook, give, clean, tired, happy</i></div><div><b>TOPIC 2: A club at your school</b><ul><li>What is the name of the club?</li><li>When and where does the club meet?</li><li>Who is in the club? How many members are there?</li><li>What do the members usually do?</li><li>What do you like doing there? Why?</li></ul><b>Mở đầu câu:</b> <i>My favourite club is … / We meet … / We usually … / I like … because …</i><br><b>Từ có thể dùng:</b> <i>member, teacher, every week, learn, practise, play, sing, draw, useful, fun</i></div></div>", ex:"<b>Bài mẫu Topic 1</b> (quá khứ đơn): Last month, I helped old people at a nursing home in my town. I went there with my classmates and our teacher. First, we cleaned the rooms and the garden. After that, we made some fruit salad and sang songs for them. The old people were very happy, and they told us a lot of interesting stories. I felt tired but happy because I did something useful. I want to go there again.<br><br><b>Bài mẫu Topic 2</b> (hiện tại đơn): My favourite club at school is the Art Club. We meet in the art room at four o’clock on Fridays. There are twenty members, and our teacher is Ms Lan. We usually draw pictures and make paper flowers. Sometimes we paint old bottles. They look like new vases! I like drawing animals best because it helps me relax. The Art Club is not as big as the Football Club, but it is great fun.<table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Nội dung: trả lời đủ 5 câu hỏi gợi ý, mỗi câu 0,2 điểm</td><td>1,0</td></tr><tr><td>Bố cục: một đoạn liền mạch, có câu mở đầu và từ nối (first, after that, because…)</td><td>0,5</td></tr><tr><td>Ngữ pháp: đúng thì chính của đề, ít lỗi</td><td>0,5</td></tr><tr><td>Từ vựng hợp chủ đề, đúng chính tả</td><td>0,5</td></tr></table>"},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../../../../lop-8/kho-de-thi/de.js"></script>
+</body>
+</html>
