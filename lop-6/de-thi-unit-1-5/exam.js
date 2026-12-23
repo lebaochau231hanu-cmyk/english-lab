@@ -19,7 +19,7 @@ const KEY = "exam-" + EXAM.id;
 
 /* Đánh số từng câu, gắn khóa duy nhất */
 const QS = [];
-EXAM.parts.forEach((p,pi)=>p.sections.forEach(s=>s.qs.forEach(q=>{ q.key = pi+"-"+q.n; q.type = q.type || "mcq"; q.pts = q.pts || (q.type==="mcq"?MCQ_PTS:0); q.partIdx = pi; QS.push(q); })));
+EXAM.parts.forEach((p,pi)=>p.sections.forEach(s=>s.qs.forEach(q=>{ q.key = pi+"-"+q.n; q.secLayout = s.layout; q.type = q.type || "mcq"; q.pts = q.pts || (q.type==="mcq"?MCQ_PTS:0); q.partIdx = pi; QS.push(q); })));
 const TOTAL = EXAM.total || 10;
 
 let st = {ans:{}, submitted:false, start:null, sent:false, exits:0, log:[]};
@@ -52,21 +52,23 @@ function grade(q){
 
 /* ---------- Vẽ đề ---------- */
 function qHTML(q, layout){
-  const g = st.submitted ? grade(q) : null;
+  /* EXAM.instant: làm xong câu nào hiện đáp án câu đó (Kho bài tập) */
+  const shown = st.submitted || (EXAM.instant && st.chk && st.chk[q.key]);
+  const g = shown ? grade(q) : null;
   const v = st.ans[q.key];
-  const lock = st.submitted ? "disabled" : "";
+  const lock = shown ? "disabled" : "";
   let body = "", cls = "q c"+(q.n%4), fb = "";
   const pts = q.type!=="mcq" ? ` <span class="pts">(${vn(q.pts)} điểm)</span>` : "";
   const head = `<div class="q-head">Câu ${q.n}.${pts} ${q.q?fmt(q.q).replace(/\n/g,"<br>"):""}</div>` + (q.img?`<img class="q-img" src="${esc(q.img)}" alt="${esc(q.alt||"")}">`:"");
   if(q.type==="mcq"){
     body = `<div class="opts ${q.layout||layout||""}">` + q.o.map((t,j)=>{
       let c = "opt";
-      if(st.submitted){ if(j===q.a) c+=" correct"; else if(j===v) c+=" wrong"; }
+      if(shown){ if(j===q.a) c+=" correct"; else if(j===v) c+=" wrong"; }
       else if(j===v) c+=" picked";
       return `<button class="${c}" data-k="${q.key}" data-o="${j}" ${lock}><b>${L[j]}.</b> ${fmt(t)}</button>`;
     }).join("") + `</div>`;
   } else if(q.type==="text" || q.type==="criteria"){
-    body = `<div class="in-row">${q.prefix?`<span class="prefix">→ ${esc(q.prefix)}</span>`:"<span class='prefix'>→</span>"}<input class="line-in" data-k="${q.key}" value="${esc(v||"")}" ${lock} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Viết câu trả lời…"></div>`;
+    body = `<div class="in-row">${q.prefix?`<span class="prefix">→ ${esc(q.prefix)}</span>`:"<span class='prefix'>→</span>"}<input class="line-in" data-k="${q.key}" value="${esc(v||"")}" ${lock} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Viết câu trả lời…">${EXAM.instant&&!shown?`<button class="pill chk" data-chk="${q.key}">Kiểm tra</button>`:""}</div>`;
   } else {
     body = (q.hint?`<div class="hint">${q.hint}</div>`:"") +
       `<textarea data-k="${q.key}" ${lock} placeholder="Viết bài của em ở đây…">${esc(v||"")}</textarea><div class="wc" id="wc-${q.key}">${words(v)} từ${q.words?` (yêu cầu ${q.words})`:""}</div>`;
@@ -165,11 +167,24 @@ function tick(){
 setInterval(tick, 1000);
 
 /* ---------- Sự kiện ---------- */
+function instantCheck(k){
+  if(!st.ans[k] && st.ans[k]!==0) return;
+  st.chk = st.chk || {}; st.chk[k] = true; save();
+  const q = QS.find(x=>x.key===k), el = $("q-"+k);
+  if(el){ el.outerHTML = qHTML(q, q.secLayout); }
+}
+document.addEventListener("keydown", e=>{
+  if(EXAM.instant && e.key==="Enter" && e.target.classList && e.target.classList.contains("line-in") && !st.submitted){ e.preventDefault(); instantCheck(e.target.dataset.k); }
+});
 document.addEventListener("click", e=>{
+  const c = e.target.closest("[data-chk]");
+  if(c && !st.submitted){ if(!st.start){ askName(); return; } instantCheck(c.dataset.chk); return; }
   const o = e.target.closest(".opt");
   if(o && !o.disabled && !st.submitted){
     if(!st.start){ askName(); return; }
-    st.ans[o.dataset.k] = +o.dataset.o; save();
+    st.ans[o.dataset.k] = +o.dataset.o;
+    if(EXAM.instant){ instantCheck(o.dataset.k); return; }
+    save();
     o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("picked", b===o));
   }
 });

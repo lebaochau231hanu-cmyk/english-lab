@@ -109,3 +109,4 @@ a.pill.dl-word{text-decoration:none;color:#1d4ed8;border-color:#bcd3f5;white-spa
 a.pill.dl-word:hover{background:#eef4ff}
 .dl-modal{margin-top:12px;text-align:center;color:var(--muted);font-size:14px}
 .dl-modal a{color:#1d4ed8;font-weight:700}
+.in-row .chk{margin-left:8px;flex:none;padding:8px 14px}
