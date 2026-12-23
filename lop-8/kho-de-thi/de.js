@@ -3,6 +3,8 @@
    Loại câu: mcq (A–D), tf (True/False), text (điền/viết lại câu, chấm theo acc; có near thì sai 1 chữ cái vẫn được near điểm),
    fix (bấm vào từ gạch chân bị sai rồi viết từ đúng, mỗi bước nửa số điểm), essay (cô chấm tay, hiện bài mẫu).
    Phần có inline:true thì các câu text được viết thẳng vào chỗ trống ${G(n)} trong passage, giải thích hiện ngay dưới đoạn văn.
+   Toàn màn hình (giống đề Khối 6): bấm "Bắt đầu làm bài" là vào toàn màn hình. Mỗi lần thoát, chuyển tab/ứng dụng hoặc
+   tải lại trang khi chưa nộp đều được đếm và gửi về Sheet. Nút tải đề Word ẩn trong lúc làm bài. Hộp cảnh báo do file này tự chèn.
    Khi bấm "Nộp bài", kết quả và bài viết được gửi về Google Sheet của cô. */
 (function(){
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
@@ -15,7 +17,7 @@ const GRADE = EXAM.grade || "8";
 const QS = EXAM.parts.flatMap(p=>p.sections.flatMap(s=>s.qs));
 const byN = n => QS.find(q=>q.n===+n);
 QS.forEach(q=>{ q.type = q.type || "mcq"; q.pts = q.pts || 0.25; if(q.type==="tf") q.o = ["True (Đúng)","False (Sai)"]; });
-const fresh = () => ({ans:{}, done:{}, start:null, submitted:false});
+const fresh = () => ({ans:{}, done:{}, start:null, submitted:false, exits:0, log:[]});
 let st = fresh();
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
@@ -137,6 +139,7 @@ function showScore(scroll){
     if(!qs.length) return "";
     return `<tr><td>${p.short}</td><td><b>${vn(qs.filter(q=>st.done[q.n]).reduce((m,q)=>m+earn(q),0))} / ${vn(qs.reduce((m,q)=>m+q.pts,0))}</b> (đúng ${ok.length}/${qs.length} câu)</td></tr>`; }).join("") +
     `<tr><td>Đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr></table>` +
+    `<div style="margin-top:8px">Số lần thoát khỏi bài: <b class="${st.exits?"exits":""}">${st.exits||0}</b>${st.exits?" (đã gửi về cho cô Châu)":""}</div>` +
     (t.wrong.length?`<div style="margin-top:8px">Câu cần xem lại: ${t.wrong.map(n=>`<a href="#q-${n}">${n}</a>`).join(", ")}</div>`:`<div style="margin-top:8px">🎉 Em làm đúng hết phần chấm tự động!</div>`);
   if(scroll) r.scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -159,14 +162,14 @@ function submit(){
     w.textContent = `Em còn ${left.length} câu chưa làm hoặc chưa bấm kiểm tra: ${left.join(", ")}. Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;
     w.scrollIntoView({behavior:"smooth",block:"center"}); return;
   }
-  w.classList.add("hidden"); st.submitted = true; save(); render(); send(); showScore(true);
+  w.classList.add("hidden"); st.submitted = true; save(); render(); send(); showScore(true); syncDl();
 }
 function send(){
   const t = totals();
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:GRADE, part:EXAM.sheetName, score:vn(t.pts),
       total:`${vn(t.max)} (+ ${vn(t.pend)} điểm viết cô chấm)`, done:t.done, wrong:t.wrong.join(", "),
-      writing:QS.filter(q=>q.type==="essay").map(q=>`Câu ${q.n}: ${st.ans[q.n]||"(bỏ trống)"}`).join("\n\n")})}).catch(()=>{});
+      writing:QS.filter(q=>q.type==="essay").map(q=>`Câu ${q.n}: ${st.ans[q.n]||"(bỏ trống)"}`).join("\n\n"), exits:st.exits||0, exitLog:(st.log||[]).join("; ")})}).catch(()=>{});
 }
 function tick(){
   if(!st.start || st.submitted){ $("timer").textContent = st.submitted ? "Đã nộp" : `⏱ ${EXAM.minutes}:00`; return; }
@@ -205,11 +208,11 @@ $("topSubmit").onclick = submit;
 let armed = 0;
 $("resetBtn").onclick = ()=>{
   if(Date.now()-armed > 4000){ armed = Date.now(); $("resetBtn").textContent = "Bấm lần nữa để xóa bài làm"; setTimeout(()=>$("resetBtn").textContent="Làm lại từ đầu", 4000); return; }
-  st = fresh(); warned = false; save(); $("result").classList.add("hidden"); $("warn").classList.add("hidden"); render(); tick(); window.scrollTo(0,0); askName();
+  st = fresh(); warned = false; save(); $("result").classList.add("hidden"); $("warn").classList.add("hidden"); render(); tick(); syncDl(); window.scrollTo(0,0); askName();
 };
 const showWho = ()=> $("who").textContent = student ? `👤 ${student.name}` : "👤 Nhập tên";
 function askName(){
-  $("nameIn").value = student ? student.name : ""; $("nameErr").textContent = "";
+  $("nameIn").value = student ? student.name : ""; $("nameErr").textContent = st.exits ? `Em đã thoát khỏi bài ${st.exits} lần. Cô Châu sẽ biết đấy!` : "";
   $("nameGo").textContent = st.start ? "Tiếp tục làm bài →" : "Bắt đầu làm bài →";
   $("modal").classList.remove("hidden"); $("nameIn").focus();
 }
@@ -221,8 +224,42 @@ $("nameGo").onclick = ()=>{
   try { localStorage.setItem("student", JSON.stringify(student)); } catch(e) {}
   $("modal").classList.add("hidden"); showWho();
   if(!st.start){ st.start = Date.now(); save(); tick(); }
+  syncDl(); enterFs();
 };
 $("nameIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("nameGo").click(); });
-showWho(); render(); tick();
-if(!st.start) askName();
+/* ---------- Toàn màn hình và đếm số lần thoát ---------- */
+document.querySelector("#modal .rules ul").insertAdjacentHTML("beforeend", `<li>Trang sẽ chuyển sang <b>toàn màn hình</b>. Trong lúc làm bài, em <b>không được thoát</b> ra, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần thoát đều được ghi lại và gửi về cho <b>cô Châu</b>.</li>`);
+document.body.insertAdjacentHTML("beforeend", `<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2><div id="exitMsg" style="margin-bottom:6px"></div><div style="color:var(--muted);margin-bottom:16px">Số lần thoát sẽ được gửi về cho cô Châu cùng bài làm của em.</div><button class="big" style="width:100%" id="backFs">Quay lại làm bài →</button></div></div>`);
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+function enterFs(){
+  if(!active() || fsEl()) return;
+  const el = document.documentElement;
+  try { const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if(p && p.catch) p.catch(()=>{}); } catch(e) {}
+}
+function active(){ return st.start && !st.submitted; }
+let lastExit = 0;
+function recordExit(why){
+  if(!active() || Date.now()-lastExit < 1500) return;   /* thoát toàn màn hình + chuyển tab cùng lúc chỉ tính 1 lần */
+  lastExit = Date.now();
+  const t = new Date();
+  st.exits = (st.exits||0) + 1;
+  st.log = (st.log||[]).concat(`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} ${why}`);
+  save();
+  $("exitMsg").innerHTML = `Đây là lần thoát thứ <b class="exits">${st.exits}</b>.`;
+  $("exitBox").classList.remove("hidden");
+}
+$("backFs").onclick = ()=>{ $("exitBox").classList.add("hidden"); enterFs(); };
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev, ()=>{ if(!fsEl()) recordExit("thoát toàn màn hình"); }));
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) recordExit("chuyển tab/ứng dụng"); });
+if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Máy này không hỗ trợ toàn màn hình. Trang vẫn ghi lại mỗi lần em chuyển sang ứng dụng khác.</div>`);
+/* Nút tải đề Word: có thêm trong hộp nhập tên, ẩn trong lúc đang làm bài */
+const dl = document.querySelector("a.dl-word");
+if(dl) $("nameGo").insertAdjacentHTML("afterend", `<div class="dl-modal">Muốn in đề ra giấy? <a class="dl-word" href="${dl.getAttribute("href")}" download>📄 Tải đề (Word)</a></div>`);
+function syncDl(){ document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden", !!active())); document.querySelectorAll(".dl-modal").forEach(a=>a.classList.toggle("hidden", !!active())); }
+
+showWho(); render(); tick(); syncDl();
+/* Tải lại hoặc mở lại trang khi đang làm bài cũng tính là thoát; hộp nhập tên hiện lại để vào toàn màn hình */
+if(active()){ recordExit("tải lại / mở lại trang"); $("exitBox").classList.add("hidden"); }
+if(!st.submitted) askName();
 })();
