@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 · Lesson 1 · Bài tập về nhà · Khối 8 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../../kho-de-thi/exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 8</a> › <a href="../../">Unit 6</a> › Bài tập về nhà</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><span class="timer" id="prog"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>Cách làm bài</b><ul><li>Em chọn hoặc viết xong câu nào, đáp án và giải thích của câu đó <b>hiện ra ngay</b>.</li><li>Mỗi câu chỉ trả lời <b>một lần</b>, nên em nghĩ kĩ rồi hãy bấm.</li><li>Làm hết bài, em bấm “Nộp bài” để gửi kết quả cho cô.</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<main>
+  <span class="tag">KHỐI 8 · UNIT 6 · BÀI TẬP VỀ NHÀ</span>
+  <h1>Lesson 1 <mark>A day in my life</mark></h1>
+  <p class="lead">Củng cố cụm từ và mẫu câu đã học trên lớp · 40 câu, khoảng 35 phút. <a class="pill dl-word" href="Unit-6-Lesson-1-Bai-tap-ve-nha.docx" download style="display:inline-block;margin-top:8px">📄 Tải bài (Word)</a></p>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div id="result" class="result hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài</button><button class="pill" id="resetBtn">Làm lại từ đầu</button></div>
+</main>
+<script>
+const G = n => `<span class="gap" data-gap="${n}">(${n})</span>`;
+const EXAM = {
+  id: "lop8-u6-l1-btvn", sheetName: "Unit 6 – Lesson 1 – Bài tập về nhà", minutes: 60,
+  parts: [
+  { title: "A. CỤM TỪ VÀ NGỮ PHÁP (7,75 điểm)", short: "Ngữ pháp", sections: [
+    { title: "I. Trắc nghiệm (Câu 1–10)", inst: "Choose the best answer A, B, C or D.", qs: [
+      {n:1, pts:0.25, q:"Chọn từ có đuôi -s đọc khác ba từ còn lại.", o:["skip<u>s</u>","take<u>s</u>","hang<u>s</u>","help<u>s</u>"], a:2, ex:"<b>hangs</b> đọc /z/. Ba từ còn lại có -s đứng sau âm vô thanh /p/, /k/ nên đọc /s/."},
+      {n:2, pts:0.25, q:"My cousin is a night owl. He often ______ to read comics.", o:["gets up early","stays up late","sleeps in","takes a nap"], a:1, ex:"night owl = cú đêm, người hay thức khuya: <b>stay up late</b>."},
+      {n:3, pts:0.25, q:"We’re not in the habit of ______ out on weekdays. We usually cook at home.", o:["eat","to eat","eats","eating"], a:3, ex:"be in the habit of + <b>V-ing</b>."},
+      {n:4, pts:0.25, q:"______ your parents in the habit of getting up early?", o:["Do","Are","Does","Is"], a:1, ex:"Câu có be in the habit of thì hỏi bằng <b>to be</b>. “your parents” số nhiều nên dùng Are."},
+      {n:5, pts:0.25, q:"My mum ______ breakfast for us every morning.", o:["prepares","prepare","preparing","is prepare"], a:0, ex:"“every morning”: hiện tại đơn. “My mum” số ít nên thêm <b>-s</b>."},
+      {n:6, pts:0.25, q:"Hurry up! The film starts in five minutes and we’re ______.", o:["on the way","in bed","in a rush","on a break"], a:2, ex:"“Hurry up!” cho biết đang vội: <b>be in a rush</b>."},
+      {n:7, pts:0.25, q:"Phuc usually hangs out ______ his teammates after football practice.", o:["to","with","for","by"], a:1, ex:"hang out <b>with</b> sb = đi chơi, tụ tập với ai."},
+      {n:8, pts:0.25, q:"I ______ breakfast, because I can’t study when I’m hungry.", o:["never skip","skip never","am never skip","never skips"], a:0, ex:"Trạng từ tần suất đứng trước động từ thường: I <b>never skip</b>."},
+      {n:9, pts:0.25, q:"“What do you usually do in the evening?” – “______”", o:["At eight o’clock.","Yes, I do.","I help my mum, and then I read.","With my brother."], a:2, ex:"“What do you do…?” hỏi về việc làm nên trả lời bằng hoạt động."},
+      {n:10, pts:0.25, q:"On Sundays, my brother ______ until ten because he has no lessons.", o:["sleeps in","gets ready","helps out","is in a rush"], a:0, ex:"sleep in = ngủ nướng. “until ten” và “no lessons” là gợi ý."},
+    ]},
+    { title: "II. Điền cụm từ (Câu 11–18)", inst: "Complete the text with the phrases in the box. One phrase is extra. Đổi dạng động từ nếu cần.<br><b>take a nap · help out · in a rush · stay up late · sleep in · get ready · hang out · skip breakfast · take a break</b>", inline:true, passage: `<p><b>A SATURDAY AT MY HOUSE</b></p><p>On Saturdays, I don’t have any lessons, so I ${G(11)} until eight o’clock. My dad is different. He works on Saturday mornings, and he is always ${G(12)}. He often says, “No time to eat!”, but Mum doesn’t let him ${G(13)}. After breakfast, I ${G(14)} around the house. I sweep the yard and water the plants. At ten o’clock, I stop and ${G(15)} with a glass of cold lemonade.</p><p>After lunch, my little sister ${G(16)} for an hour. The house is so quiet! Then I ${G(17)} with my friends at the library. In the evening, my family watches films together, and we often ${G(18)}, because there’s no school on Sunday.</p>`, qs: [
+      {n:11, type:"text", pts:0.25, ans:"sleep in", acc:["sleep in"], ex:"“no lessons” và “until eight o’clock”: ngủ nướng."},
+      {n:12, type:"text", pts:0.25, ans:"in a rush", acc:["in a rush"], ex:"“No time to eat!”: bố đang vội."},
+      {n:13, type:"text", pts:0.25, ans:"skip breakfast", acc:["skip breakfast"], ex:"let sb + V nguyên mẫu: mẹ không cho bố bỏ bữa sáng."},
+      {n:14, type:"text", pts:0.25, ans:"help out", acc:["help out"], ex:"help out around the house = phụ việc nhà."},
+      {n:15, type:"text", pts:0.25, ans:"take a break", acc:["take a break"], ex:"Dừng tay, uống nước chanh: nghỉ giải lao."},
+      {n:16, type:"text", pts:0.25, ans:"takes a nap", acc:["takes a nap"], ex:"Em gái ngủ một giấc sau bữa trưa. Chủ ngữ số ít nên thêm -s: <b>takes</b>."},
+      {n:17, type:"text", pts:0.25, ans:"hang out", acc:["hang out"], ex:"hang out with friends = đi chơi với bạn."},
+      {n:18, type:"text", pts:0.25, ans:"stay up late", acc:["stay up late"], ex:"Chủ nhật không phải đi học nên thức khuya. “we” nên không thêm -s."},
+    ]},
+    { title: "III. Chia động từ (Câu 19–26)", inst: "Write the correct form of the verbs. Em đọc cả đoạn trước, rồi viết thẳng vào chỗ trống.", inline:true, passage: `<p><b>MY GRANDPA, THE EARLY BIRD</b></p><p>My grandpa ${G(19)} (get) up at half past four every day. He ${G(20)} (not / use) an alarm clock. First, he ${G(21)} (brush) his teeth, and then he ${G(22)} (go) for a walk by the lake. My grandparents ${G(23)} (have) breakfast together at six. They ${G(24)} (not / eat) much, just some rice soup. In the evening, Grandpa ${G(25)} (watch) the news, and he is in bed by nine. What about you? ${G(26)} (your grandparents / live) with you?</p>`, qs: [
+      {n:19, type:"text", pts:0.25, ans:"gets", acc:["gets"], ex:"“He” số ít: thêm -s."},
+      {n:20, type:"text", pts:0.25, ans:"doesn’t use", acc:["does not use"], ex:"Phủ định với he: <b>doesn’t + V nguyên mẫu</b>."},
+      {n:21, type:"text", pts:0.25, ans:"brushes", acc:["brushes"], ex:"brush tận cùng -sh: thêm <b>-es</b>."},
+      {n:22, type:"text", pts:0.25, ans:"goes", acc:["goes"], ex:"go tận cùng -o: thêm <b>-es</b>."},
+      {n:23, type:"text", pts:0.25, ans:"have", acc:["have"], ex:"“My grandparents” số nhiều: have."},
+      {n:24, type:"text", pts:0.25, ans:"don’t eat", acc:["do not eat"], ex:"Phủ định với they: <b>don’t + V</b>."},
+      {n:25, type:"text", pts:0.25, ans:"watches", acc:["watches"], ex:"watch tận cùng -ch: thêm <b>-es</b>."},
+      {n:26, type:"text", pts:0.25, ans:"Do your grandparents live", acc:["do your grandparents live"], ex:"Chủ ngữ số nhiều: <b>Do</b> + chủ ngữ + V nguyên mẫu."},
+    ]},
+    { title: "IV. Tìm và sửa lỗi (Câu 27–31)", inst: "Find ONE mistake in each sentence and correct it. Em bấm vào từ gạch chân bị sai, rồi viết từ đúng ở ô bên dưới.", qs: [
+      {n:27, type:"fix", pts:0.25, q:"My sister <u>stay</u> up late <u>because</u> she <u>has</u> a <u>lot of</u> homework.", o:["stay","because","has","lot of"], a:0, ans:"stays", acc:["stays"], ex:"“My sister” số ít: <b>stays</b>."},
+      {n:28, type:"fix", pts:0.25, q:"I’m in the habit of <u>drink</u> a <u>glass</u> of water <u>when</u> I <u>wake</u> up.", o:["drink","glass","when","wake"], a:0, ans:"drinking", acc:["drinking"], ex:"in the habit of + <b>V-ing</b>."},
+      {n:29, type:"fix", pts:0.25, q:"We <u>usually</u> hang out <u>our</u> friends <u>at</u> the park <u>after</u> school.", o:["usually","our","at","after"], a:1, ans:"with our", acc:["with our", "with"], ex:"hang out <b>with</b> sb."},
+      {n:30, type:"fix", pts:0.25, q:"<u>Does</u> your brothers <u>help</u> out <u>around</u> the <u>house</u>?", o:["Does","help","around","house"], a:0, ans:"Do", acc:["do"], ex:"“your brothers” số nhiều: <b>Do</b>."},
+      {n:31, type:"fix", pts:0.25, q:"<u>In</u> Sundays, Dad <u>sleeps</u> in <u>until</u> nine and then <u>makes</u> breakfast.", o:["In","sleeps","until","makes"], a:0, ans:"On", acc:["on"], ex:"Trước thứ trong tuần dùng <b>on</b>."},
+    ]},
+  ]},
+  { title: "B. VIẾT LẠI CÂU (1,25 điểm)", short: "Viết lại câu", sections: [
+    { title: "Viết lại câu, giữ nguyên nghĩa (Câu 32–36)", inst: "Em chỉ cần viết tiếp phần còn thiếu. Câu 35, 36: thêm từ trong ngoặc vào đúng chỗ.", qs: [
+      {n:32, type:"text", open:1, pts:0.25, q:"My uncle always drinks coffee after lunch.", prefix:"My uncle is", ans:"in the habit of drinking coffee after lunch", acc:[/^(my uncle is )?in the habit of drinking coffee after lunch$/], ex:"be in the habit of + <b>V-ing</b>."},
+      {n:33, type:"text", open:1, pts:0.25, q:"I don’t usually eat late at night.", prefix:"I’m not", ans:"in the habit of eating late at night", acc:[/^(i'm not |i am not )?in the habit of eating late at night$/], ex:"Phủ định: <b>I’m not in the habit of + V-ing</b>."},
+      {n:34, type:"text", open:1, pts:0.25, q:"Are you in the habit of taking a nap?", prefix:"Do", ans:"you usually take a nap?", acc:[/^(do )?you (usually|often) take a nap$/], ex:"Do you <b>usually</b> + V nguyên mẫu?"},
+      {n:35, type:"text", open:1, pts:0.25, q:"My brother helps out around the house. <b>(never)</b>", prefix:"My brother", ans:"never helps out around the house", acc:[/^(my brother )?never helps out around the house$/], ex:"never đứng <b>trước động từ thường</b>, động từ vẫn có -s."},
+      {n:36, type:"text", open:1, pts:0.25, q:"I am in a rush on Monday mornings. <b>(usually)</b>", prefix:"I am", ans:"usually in a rush on Monday mornings", acc:[/^(i am |i'm )?usually in a rush on monday mornings$/], ex:"usually đứng <b>sau to be</b>."},
+    ]},
+  ]},
+  { title: "C. ĐỌC HIỂU (1,0 điểm)", short: "Đọc hiểu", sections: [
+    { title: "Đúng hay sai (Câu 37–40)", inst: "Read the text. Choose True or False.", passage: `<p><b>DINNER WITHOUT COOKING</b></p><p>In Singapore, eating out is a common practice. Many people have a busy lifestyle and are in a rush on weekdays, so they don’t always have time to cook. They often go to a hawker centre. This is a big, open place with a lot of small food stalls. The stalls serve hot meals from morning until night, and the food is usually cheap.</p><p>At weekends, things are slower. Families often have a leisurely breakfast at a hawker centre. They sit, eat and talk for a long time.</p><p><i>a common practice: việc nhiều người thường làm · lifestyle: lối sống · hawker centre: khu ăn uống bình dân · serve: phục vụ · leisurely: thong thả</i></p>`, qs: [
+      {n:37, type:"tf", pts:0.25, q:"It is unusual to eat out in Singapore.", a:1, ex:"Đoạn 1: eating out is <b>a common practice</b>, tức là việc phổ biến."},
+      {n:38, type:"tf", pts:0.25, q:"You can only buy food at hawker centres in the evening.", a:1, ex:"Đoạn 1: các quầy phục vụ <b>from morning until night</b>."},
+      {n:39, type:"tf", pts:0.25, q:"Many people in Singapore don’t have much time on weekdays.", a:0, ex:"Đoạn 1: họ có lối sống bận rộn và <b>in a rush on weekdays</b>."},
+      {n:40, type:"tf", pts:0.25, q:"At weekends, families often eat breakfast slowly at a hawker centre.", a:0, ex:"Đoạn 2: <b>a leisurely breakfast</b>, họ ngồi ăn và nói chuyện lâu."},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../../../kho-de-thi/de.js"></script>
+</body>
+</html>

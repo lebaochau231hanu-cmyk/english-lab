@@ -138,7 +138,7 @@ function showScore(scroll){
     const qs = p.sections.flatMap(s=>s.qs).filter(q=>q.type!=="essay"), ok = qs.filter(q=>st.done[q.n] && right(q));
     if(!qs.length) return "";
     return `<tr><td>${p.short}</td><td><b>${vn(qs.filter(q=>st.done[q.n]).reduce((m,q)=>m+earn(q),0))} / ${vn(qs.reduce((m,q)=>m+q.pts,0))}</b> (đúng ${ok.length}/${qs.length} câu)</td></tr>`; }).join("") +
-    `<tr><td>Đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr></table>` +
+    (t.pend?`<tr><td>Đoạn văn</td><td><b>cô chấm sau</b> (tối đa ${vn(t.pend)} điểm)</td></tr>`:"") + `</table>` +
     `<div style="margin-top:8px">Số lần thoát khỏi bài: <b class="${st.exits?"exits":""}">${st.exits||0}</b>${st.exits?" (đã gửi về cho cô Châu)":""}</div>` +
     (t.wrong.length?`<div style="margin-top:8px">Câu cần xem lại: ${t.wrong.map(n=>`<a href="#q-${n}">${n}</a>`).join(", ")}</div>`:`<div style="margin-top:8px">🎉 Em làm đúng hết phần chấm tự động!</div>`);
   if(scroll) r.scrollIntoView({behavior:"smooth",block:"center"});
@@ -168,7 +168,7 @@ function send(){
   const t = totals();
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({name:student?student.name:"(chưa nhập tên)", grade:GRADE, part:EXAM.sheetName, score:vn(t.pts),
-      total:`${vn(t.max)} (+ ${vn(t.pend)} điểm viết cô chấm)`, done:t.done, wrong:t.wrong.join(", "),
+      total:vn(t.max) + (t.pend?` (+ ${vn(t.pend)} điểm viết cô chấm)`:""), done:t.done, wrong:t.wrong.join(", "),
       writing:QS.filter(q=>q.type==="essay").map(q=>`Câu ${q.n}: ${st.ans[q.n]||"(bỏ trống)"}`).join("\n\n"), exits:st.exits||0, exitLog:(st.log||[]).join("; ")})}).catch(()=>{});
 }
 function tick(){
