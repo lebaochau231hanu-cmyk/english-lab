@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học kì 1 · Đề số 1 · Kho đề thi Khối 8 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../exam.css">
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../../">Khối 8</a> › <a href="../../">Kho đề thi</a> › Học kì 1</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><span class="timer" id="prog"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>Cách làm bài</b><ul><li>Em chọn hoặc viết xong câu nào, đáp án và giải thích của câu đó <b>hiện ra ngay</b>.</li><li>Mỗi câu chỉ trả lời <b>một lần</b>, nên em nghĩ kĩ rồi hãy bấm.</li><li>Làm hết bài, em bấm “Nộp bài” để gửi kết quả cho cô.</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<main>
+  <span class="tag">KHỐI 8 · KHO ĐỀ THI</span>
+  <h1>Học kì 1 <mark>Đề số 1</mark></h1>
+  <p class="lead">Ngữ pháp, từ vựng và đọc hiểu · 61 câu · 90 phút, không có phần nghe. <a class="pill dl-word" href="de-1.docx" download style="display:inline-block;margin-top:8px">📄 Tải đề (Word)</a></p>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div id="result" class="result hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài</button><button class="pill" id="resetBtn">Làm lại từ đầu</button></div>
+</main>
+<script>
+const G = n => `<span class="gap" data-gap="${n}">(${n})</span>`;
+const EXAM = {
+  id: "lop8-hk1-de-1", sheetName: "Kho đề thi – Học kì 1 – Đề số 1", minutes: 90,
+  parts: [
+  { title: "A. NGỮ PHÁP – TỪ VỰNG (7,0 điểm)", short: "Ngữ pháp", sections: [
+    { title: "I. Phát âm đuôi -s và -ed (Câu 1–2)", inst: "Chọn từ có phần gạch chân đọc khác các từ còn lại.", layout:"four", qs: [
+      {n:1, pts:0.15, q:"", o:["lantern<u>s</u>","drum<u>s</u>","plate<u>s</u>","festival<u>s</u>"], a:2, ex:"<b>plates</b>: -s đứng sau âm vô thanh /t/ nên đọc /s/. Ba từ còn lại đọc /z/."},
+      {n:2, pts:0.15, q:"", o:["decorat<u>ed</u>","pray<u>ed</u>","visit<u>ed</u>","invit<u>ed</u>"], a:1, ex:"<b>prayed</b>: -ed đọc /d/. Ba từ còn lại tận cùng bằng âm /t/ nên -ed đọc /ɪd/."},
+    ]},
+    { title: "II. Trắc nghiệm (Câu 3–20)", inst: "Choose the best answer A, B, C or D.", qs: [
+      {n:3, pts:0.15, q:"We ______ our teachers on the third day of Tet, and they ______ happy to see us.", o:["usually visit – are always","visit usually – are always","usually visits – are always","usually visit – always"], a:0, ex:"Trạng từ tần suất đứng <b>trước động từ thường</b> (usually visit) và <b>sau to be</b> (are always). “We” đi với visit, không có -s."},
+      {n:4, pts:0.15, q:"______ people in your village ______ the lion dance at Mid-Autumn?", o:["Does – perform","Do – performs","Do – perform","Are – perform"], a:2, ex:"“People” là danh từ số nhiều nên dùng <b>Do</b>. Sau Do, động từ ở dạng nguyên mẫu: perform."},
+      {n:5, pts:0.15, q:"“Does your grandmother make banh chung every year?” – “Yes, she ______.”", o:["makes","does","is","do"], a:1, ex:"Câu hỏi bắt đầu bằng Does thì trả lời ngắn: Yes, she <b>does</b>."},
+      {n:6, pts:0.15, q:"In my family, it is a custom ______ the children ______ the elders first.", o:["for – to greet","for – greeting","of – greet","with – to greet"], a:0, ex:"Cấu trúc: It is a custom <b>for sb to + V</b>."},
+      {n:7, pts:0.15, q:"Before my sister’s wedding ceremony, Grandma gave her ______ advice.", o:["an","many","a","some"], a:3, ex:"“Advice” là danh từ <b>không đếm được</b>: không dùng a, an, many. Dùng <b>some</b> advice."},
+      {n:8, pts:0.15, q:"At our village festival, the music ______ always lively and the drums ______ very loud.", o:["are – are","is – are","is – is","are – is"], a:1, ex:"“Music” không đếm được nên động từ chia số ít: <b>is</b>. “Drums” số nhiều nên dùng <b>are</b>."},
+      {n:9, pts:0.15, q:"Mum and my aunts need two sharp ______ and six big ______ for the longevity party.", o:["knifes – dishes","knives – dishs","knives – dishes","knifes – dishs"], a:2, ex:"knife đổi -fe thành <b>-ves</b>: knives. dish tận cùng -sh nên thêm <b>-es</b>: dishes."},
+      {n:10, pts:0.15, q:"The dragon dance lasts about ______ hour, and every dancer wears ______ uniform.", o:["an – a","a – an","an – an","a – a"], a:0, ex:"Nhìn <b>âm</b>, không nhìn chữ. hour đọc bắt đầu bằng nguyên âm nên dùng <b>an</b>. uniform đọc bắt đầu bằng /j/ nên dùng <b>a</b>."},
+      {n:11, pts:0.15, q:"On festival days, Nam plays ______ drum in the morning and plays ______ football with his friends in the afternoon.", o:["Ø – the","the – the","the – Ø","Ø – Ø"], a:2, ex:"Nhạc cụ có <b>the</b>: play the drum. Môn thể thao không có mạo từ: play football."},
+      {n:12, pts:0.15, q:"Ngoc’s cousin lives in ______ UK, but she comes back to ______ Viet Nam for Tet in ______ February.", o:["Ø – Ø – the","the – Ø – Ø","the – the – Ø","Ø – the – Ø"], a:1, ex:"Tên nước có chữ Kingdom, States… có <b>the</b>: the UK. Viet Nam và tên tháng không có mạo từ."},
+      {n:13, pts:0.15, q:"______ you ______ the fireworks last New Year’s Eve?", o:["Do – see","Did – saw","Were – see","Did – see"], a:3, ex:"“last New Year’s Eve” là quá khứ. Câu hỏi: <b>Did</b> + chủ ngữ + động từ nguyên mẫu (see)."},
+      {n:14, pts:0.15, q:"Families on my street ______ star lanterns at home. Now most of them buy plastic ones.", o:["use to make","used to make","used to making","are used to make"], a:1, ex:"Việc trước đây thường làm, nay không còn: <b>used to + V</b> (nguyên mẫu)."},
+      {n:15, pts:0.15, q:"You ______ arrive late, ______ the wedding ceremony starts at nine o’clock.", o:["shouldn’t – because","should – because","shouldn’t – but","should – so"], a:0, ex:"Khuyên không nên: <b>shouldn’t</b> + V. Vế sau nêu lý do nên dùng <b>because</b>."},
+      {n:16, pts:0.15, q:"______ you take off your hat before you go into the temple.", o:["Remember","It’s a good idea","Make sure","Don’t forget to"], a:2, ex:"<b>Make sure (that) you + V</b>. Remember và Don’t forget đi với to + V, không có “you”."},
+      {n:17, pts:0.15, q:"Those lanterns are made of paper. It’s raining, so you ______ them outside.", o:["had not better leave","had better not leave","had better not to leave","had better don’t leave"], a:1, ex:"Khuyên không làm gì: <b>had better not + V</b> (nguyên mẫu, không có to)."},
+      {n:18, pts:0.15, q:"“______ ask your grandpa for some old family photos?” – “______ I’ll call him tonight.”", o:["Why you don’t – That’s a good idea.","Why don’t you – You’re welcome.","Why don’t you – That’s a good idea.","Why you don’t – You’re welcome."], a:2, ex:"Gợi ý: <b>Why don’t you + V?</b> Đáp lại lời khuyên: <b>That’s a good idea.</b> “You’re welcome” dùng để đáp lại lời cảm ơn."},
+      {n:19, pts:0.15, q:"Making a lantern by hand is ______ than buying one, but it is more fun.", o:["more difficult","difficulter","most difficult","more difficulter"], a:0, ex:"Tính từ dài: <b>more + tính từ + than</b>."},
+      {n:20, pts:0.15, q:"This year, the lanterns at our school fair are ______ and the food is ______ than last year.", o:["biger – better","bigger – gooder","more big – better","bigger – better"], a:3, ex:"big gấp đôi phụ âm cuối: <b>bigger</b>. good là bất quy tắc: <b>better</b>."},
+    ]},
+    { title: "III. Chia động từ (Câu 21–30)", inst: "Write the correct form of the verbs in brackets. Có cả hiện tại đơn và quá khứ đơn. Em đọc cả đoạn trước, rồi viết thẳng vào chỗ trống.", inline:true, passage: `<p><b>THE RICE-COOKING CONTEST IN MY VILLAGE</b></p><p>My name is Khoi. Every spring, my village ${G(21)} (hold) a rice-cooking contest in front of the communal house. In each team, one boy always ${G(22)} (carry) water from the river, and two girls ${G(23)} (make) the fire. The contestants ${G(24)} (not / use) matches, so this is the hardest part.</p><p>Last spring, I ${G(25)} (be) in a team for the first time. We ${G(26)} (plan) everything carefully, and my grandfather ${G(27)} (teach) us an old way to make a fire. On the day of the contest, my hands ${G(28)} (be) cold and I felt nervous. We ${G(29)} (not / win), but our rice tasted delicious and everyone clapped for us. What about you? ${G(30)} (your school / have) a contest every year?</p><p><i>matches: que diêm · nervous: hồi hộp · clap: vỗ tay</i></p>`, qs: [
+      {n:21, type:"text", pts:0.15, ans:"holds", acc:["holds"], ex:"“Every spring”: hiện tại đơn. “my village” số ít nên thêm -s."},
+      {n:22, type:"text", pts:0.15, ans:"carries", acc:["carries"], ex:"“always”: hiện tại đơn. “one boy” số ít; carry tận cùng phụ âm + y nên đổi thành <b>-ies</b>."},
+      {n:23, type:"text", pts:0.15, ans:"make", acc:["make"], ex:"“two girls” số nhiều nên động từ giữ nguyên."},
+      {n:24, type:"text", pts:0.15, ans:"don’t use", acc:["do not use"], ex:"Phủ định hiện tại đơn, chủ ngữ số nhiều: <b>don’t + V</b>."},
+      {n:25, type:"text", pts:0.15, ans:"was", acc:["was"], ex:"“Last spring”: quá khứ đơn. I đi với <b>was</b>."},
+      {n:26, type:"text", pts:0.15, ans:"planned", acc:["planned"], ex:"Quá khứ đơn: plan gấp đôi phụ âm cuối rồi thêm -ed."},
+      {n:27, type:"text", pts:0.15, ans:"taught", acc:["taught"], ex:"teach là động từ bất quy tắc: teach → <b>taught</b>."},
+      {n:28, type:"text", pts:0.15, ans:"were", acc:["were"], ex:"Kể chuyện mùa xuân năm ngoái. “my hands” số nhiều nên dùng <b>were</b>."},
+      {n:29, type:"text", pts:0.15, ans:"didn’t win", acc:["did not win"], ex:"Phủ định quá khứ đơn: <b>didn’t + V nguyên mẫu</b>."},
+      {n:30, type:"text", pts:0.15, ans:"Does your school have", acc:["does your school have"], ex:"“every year”: hiện tại đơn. “your school” số ít: <b>Does</b> + chủ ngữ + <b>V nguyên mẫu</b> (have, không phải has)."},
+    ]},
+    { title: "IV. Mạo từ (Câu 31–40)", inst: "Viết <b>a</b>, <b>an</b> hoặc <b>the</b> vào chỗ trống. Chỗ nào không cần mạo từ (Ø), em gõ số <b>0</b>.", inline:true, passage: `<p><b>THE NGHINH ONG FESTIVAL</b></p><p>My uncle is ${G(31)} fisherman in Can Gio, near Ho Chi Minh City. Every year, my family goes there by ${G(32)} bus to join ${G(33)} Nghinh Ong Festival. It takes place in the middle of ${G(34)} eighth lunar month. The people there worship whales because they believe that whales help fishermen at sea.</p><p>We always have ${G(35)} lunch at my uncle’s house first. Then we go to see ${G(36)} long ceremony at the temple. After ${G(37)} ceremony, the fishermen take their boats out to sea and pray for good weather. For me, this is ${G(38)} most exciting part of the day.</p><p>${G(39)} music is an important part of every Vietnamese festival, so people sing folk songs until late. At night, we sit on the beach and look at ${G(40)} moon.</p><p><i>fisherman: ngư dân · whale: cá voi · worship: thờ cúng</i></p>`, qs: [
+      {n:31, type:"text", pts:0.15, ans:"a", acc:["a"], ex:"Nghề nghiệp, danh từ đếm được số ít: <b>a</b> fisherman."},
+      {n:32, type:"text", pts:0.15, ans:"Ø", acc:["0", "ø", "o", "-", "–"], ex:"by + phương tiện: không có mạo từ."},
+      {n:33, type:"text", pts:0.15, ans:"the", acc:["the"], ex:"Tên lễ hội có chữ Festival: có <b>the</b>."},
+      {n:34, type:"text", pts:0.15, ans:"the", acc:["the"], ex:"Trước số thứ tự (eighth) dùng <b>the</b>."},
+      {n:35, type:"text", pts:0.15, ans:"Ø", acc:["0", "ø", "o", "-", "–"], ex:"Bữa ăn (have lunch): không có mạo từ."},
+      {n:36, type:"text", pts:0.15, ans:"a", acc:["a"], ex:"Nhắc đến lần đầu, đếm được số ít, long bắt đầu bằng âm phụ âm: <b>a</b> long ceremony."},
+      {n:37, type:"text", pts:0.15, ans:"the", acc:["the"], ex:"Buổi lễ đã được nhắc ở câu trước nên dùng <b>the</b>."},
+      {n:38, type:"text", pts:0.15, ans:"the", acc:["the"], ex:"So sánh nhất: <b>the</b> most exciting."},
+      {n:39, type:"text", pts:0.15, ans:"Ø", acc:["0", "ø", "o", "-", "–"], ex:"Danh từ không đếm được, nói về âm nhạc nói chung: không có mạo từ."},
+      {n:40, type:"text", pts:0.15, ans:"the", acc:["the"], ex:"Vật duy nhất: <b>the</b> moon."},
+    ]},
+    { title: "V. Tìm và sửa lỗi (Câu 41–45)", inst: "Find ONE mistake in each sentence and correct it. Em bấm vào từ gạch chân bị sai, rồi viết từ đúng ở ô bên dưới. Tìm đúng: 0,1 điểm. Sửa đúng: 0,1 điểm.", qs: [
+      {n:41, type:"fix", pts:0.2, q:"We <u>watched</u> the boats on <u>Perfume River</u> <u>last</u> night and <u>took</u> a lot of photos.", o:["watched","Perfume River","last","took"], a:1, ans:"the Perfume River", acc:["the perfume river"], ex:"Tên sông luôn có <b>the</b>: the Perfume River."},
+      {n:42, type:"fix", pts:0.2, q:"Many <u>childs</u> on my street <u>wear</u> <u>costumes</u> and carry lanterns <u>at</u> Mid-Autumn.", o:["childs","wear","costumes","at"], a:0, ans:"children", acc:["children"], ex:"child có số nhiều bất quy tắc: <b>children</b>."},
+      {n:43, type:"fix", pts:0.2, q:"<u>Three</u> <u>familys</u> in my village <u>hold</u> longevity parties <u>every</u> January.", o:["Three","familys","hold","every"], a:1, ans:"families", acc:["families"], ex:"family tận cùng phụ âm + y: đổi y thành <b>-ies</b>."},
+      {n:44, type:"fix", pts:0.2, q:"At a pagoda, you <u>should</u> <u>to speak</u> quietly <u>because</u> people <u>are praying</u>.", o:["should","to speak","because","are praying"], a:1, ans:"speak", acc:["speak"], ex:"Sau should là động từ nguyên mẫu không có to: should <b>speak</b>."},
+      {n:45, type:"fix", pts:0.2, q:"Last Tet, we didn’t <u>went</u> to <u>the</u> flower market <u>because</u> my grandfather <u>was</u> ill.", o:["went","the","because","was"], a:0, ans:"go", acc:["go"], ex:"Sau didn’t, động từ ở dạng nguyên mẫu: didn’t <b>go</b>."},
+    ]},
+  ]},
+  { title: "B. ĐỌC HIỂU (1,5 điểm)", short: "Đọc hiểu", sections: [
+    { title: "I. Đúng hay sai (Câu 46–50)", inst: "Read the text. Choose True or False.", passage: `<p><b>WHAT DO YOU DO WITH A BABY TOOTH?</b></p><p>All children lose their baby teeth, but families around the world have different customs for this small event.</p><p>In Viet Nam, many children throw a lower tooth onto the roof and put an upper tooth under the bed. They often ask a mouse to give them a strong new tooth. Children in Japan throw a lower tooth onto the roof, too.</p><p>In the USA, children put the tooth under their pillow before they go to sleep. They believe that the Tooth Fairy comes at night, takes the tooth and leaves some money. Many children in Spain put the tooth under the pillow, too, but their visitor is not a fairy. It is a little mouse called Pérez, and he usually leaves a small present. In Argentina, some children don’t use a pillow. They put the tooth in a glass of water.</p><p>These customs are different, but they all help children to feel happy, not afraid, when they lose a tooth.</p><p><i>lower: ở hàm dưới · upper: ở hàm trên · pillow: gối · fairy: nàng tiên · afraid: sợ</i></p>`, qs: [
+      {n:46, type:"tf", pts:0.15, q:"Vietnamese children put a lower tooth under the bed.", a:1, ex:"Đoạn 2: răng hàm dưới (lower) ném lên mái nhà; răng hàm <b>trên</b> (upper) mới đặt dưới gầm giường."},
+      {n:47, type:"tf", pts:0.15, q:"Children in Viet Nam and Japan do the same thing with a lower tooth.", a:0, ex:"Đoạn 2: trẻ em Nhật <b>cũng</b> (too) ném răng hàm dưới lên mái nhà."},
+      {n:48, type:"tf", pts:0.15, q:"In Spain, a fairy visits children at night.", a:1, ex:"Đoạn 3: “their visitor is <b>not a fairy</b>. It is a little mouse called Pérez”."},
+      {n:49, type:"tf", pts:0.15, q:"Some children in Argentina put their tooth in water.", a:0, ex:"Đoạn 3: “They put the tooth in a glass of water.”"},
+      {n:50, type:"tf", pts:0.15, q:"The writer says that these customs make children afraid.", a:1, ex:"Đoạn 4: các phong tục này giúp trẻ thấy vui, <b>không sợ</b> (not afraid)."},
+    ]},
+    { title: "II. Đọc email (Câu 51–55)", inst: "Read the email and choose the best answer A, B, C or D.", passage: `<p><b>AN EMAIL FROM JAPAN</b></p><p>Hi Vy,</p><p>I’m so happy that you’re going to spend New Year with my family in Tokyo! We celebrate it on the first of January, not by the lunar calendar. On New Year’s Eve, we always eat long noodles because they are a wish for a long life. Then we walk to a temple near our house and listen to the big bell. It rings 108 times!</p><p>Here is some advice for you. First, make sure you take off your shoes at the front door. Last year, our guest Tom forgot and walked into the living room in his boots. Grandma just smiled, but his face went red! You should also bring a warm coat because it is very cold at the temple at midnight. Don’t buy expensive presents for my parents. They love Vietnamese sweets, so why don’t you bring a small box of <b>them</b>?</p><p>On New Year’s morning, it is a tradition for adults to give children some money in small envelopes. You’ll get one, too!</p><p>See you soon,</p><p>Hana</p><p><i>noodles: mì · bell: chuông · guest: khách · boots: giày ống · envelope: phong bì</i></p>`, qs: [
+      {n:51, pts:0.15, q:"Why does Hana write this email?", o:["to ask Vy about Tet in Viet Nam","to give Vy advice before her visit","to say sorry to Vy about Tom","to thank Vy for her presents"], a:1, ex:"Hana viết “Here is some advice for you”: cho Vy lời khuyên trước chuyến đi đến Tokyo."},
+      {n:52, pts:0.15, q:"What does Hana’s family always do on New Year’s Eve?", o:["They eat noodles and go to a temple.","They give children money.","They buy presents for their guests.","They cook Vietnamese food."], a:0, ex:"Đoạn 1: “we always eat long noodles… Then we walk to a temple”. Tiền trong phong bì là vào <b>sáng</b> năm mới."},
+      {n:53, pts:0.15, q:"Why did Tom’s face go red?", o:["He was very cold at the temple.","Grandma was angry with him.","He didn’t take off his boots.","He forgot to bring a present."], a:2, ex:"Đoạn 2: Tom quên cởi giày, đi cả giày ống vào phòng khách nên xấu hổ. Bà chỉ cười, không giận."},
+      {n:54, pts:0.15, q:"What does the word <b>them</b> in the email mean?", o:["small boxes","expensive presents","Hana’s parents","Vietnamese sweets"], a:3, ex:"“They love <b>Vietnamese sweets</b>, so why don’t you bring a small box of them?”: một hộp kẹo bánh Việt Nam."},
+      {n:55, pts:0.15, q:"What should Vy do?", o:["wear her shoes in the living room","bring warm clothes for the temple visit","give money to Hana’s grandma","buy a big present for Hana"], a:1, ex:"Đoạn 2: “You should also bring a warm coat because it is very cold at the temple”."},
+    ]},
+  ]},
+  { title: "C. VIẾT LẠI CÂU (1,5 điểm)", short: "Viết lại câu", sections: [
+    { title: "Viết lại câu, giữ nguyên nghĩa (Câu 56–61)", inst: "Complete the second sentence so that it means the same as the first one. Em chỉ cần viết tiếp phần còn thiếu. Câu 61 đặt câu hỏi cho phần in đậm.", qs: [
+      {n:56, type:"text", open:1, pts:0.25, q:"People in my village traditionally fly kites after the harvest. <i>(harvest: vụ thu hoạch)</i>", prefix:"It is a tradition", ans:"for people in my village to fly kites after the harvest", acc:[/^(it is a tradition )?(for (the )?people in my village to fly kites after the harvest|in my village (for (the )?people )?to fly kites after the harvest)$/], ex:"It is a tradition <b>for sb to + V</b>. Bỏ “traditionally” vì đã có “a tradition”."},
+      {n:57, type:"text", open:1, pts:0.25, q:"In the past, my grandmother made all our Tet clothes. Now she doesn’t.", prefix:"My grandmother", ans:"used to make all our Tet clothes", acc:[/^(my grandmother )?used to make all our tet clothes( in the past)?$/], ex:"Thói quen trước đây, nay không còn: <b>used to + V</b>."},
+      {n:58, type:"text", open:1, pts:0.25, q:"You should learn some Vietnamese New Year wishes.", prefix:"It’s a good idea", ans:"to learn some Vietnamese New Year wishes", acc:[/^(it's a good idea )?(for you )?to learn some vietnamese new year wishes$/], ex:"It’s a good idea <b>to + V</b>."},
+      {n:59, type:"text", open:1, pts:0.25, q:"You shouldn’t sweep the floor on the first day of Tet.", prefix:"Don’t", ans:"sweep the floor on the first day of Tet", acc:[/^(do not )?sweep the floor on the first day of tet$/], ex:"Don’t + <b>V nguyên mẫu</b>."},
+      {n:60, type:"text", open:1, pts:0.25, q:"Don’t forget to thank the host after the party. <i>(host: chủ nhà)</i>", prefix:"Remember", ans:"to thank the host after the party", acc:[/^(remember )?to thank the host after the party$/], ex:"Don’t forget to + V = <b>Remember to + V</b>."},
+      {n:61, type:"text", open:1, pts:0.25, q:"The wedding ceremony started <b>at nine o’clock</b>. (Đặt câu hỏi cho phần in đậm.)", prefix:"When", ans:"did the wedding ceremony start?", acc:[/^(when )?did the wedding ceremony start$/], ex:"Câu hỏi quá khứ đơn: When + <b>did</b> + chủ ngữ + <b>V nguyên mẫu</b>."},
+    ]},
+  ]},
+  ]
+};
+</script>
+<script src="../../de.js"></script>
+</body>
+</html>
