@@ -26,18 +26,18 @@
 <script>
 const G = n => `<span class="gap" data-gap="${n}">(${n})</span>`;
 const EXAM = {
-  id: "lop8-u6-l1-btvn-2", sheetName: "Unit 6 – Lesson 1 – Bài tập về nhà", minutes: 40,
+  id: "lop8-u6-l1-btvn-3", sheetName: "Unit 6 – Lesson 1 – Bài tập về nhà", minutes: 40,
   parts: [
   { title: "Bài tập về nhà (10 điểm)", short: "20 câu", sections: [
-    { title: "I. Điền cụm từ (Câu 1–8)", inst: "Complete the text with the phrases in the box. Đổi dạng động từ nếu cần.<br><b>stay up late · sleep in · hang out · take a nap · in a rush · skip breakfast · help out around the house · grab breakfast on the way</b>", inline:true, passage: `<p><b>A SATURDAY AT MY HOUSE</b></p><p>On Saturdays, I don’t have any lessons, so I ${G(1)} until eight o’clock. My dad is different. He works on Saturday mornings, and he is always ${G(2)}. Mum says it’s bad for him to ${G(3)}, so he ${G(4)} to work. After breakfast, I ${G(5)}. I sweep the yard and water the plants.</p><p>After lunch, my little sister ${G(6)} for an hour. The house is so quiet! Then I ${G(7)} with my friends at the library. In the evening, my family watches films together, and we often ${G(8)}, because there’s no school on Sunday.</p>`, qs: [
-      {n:1, type:"text", pts:0.5, ans:"sleep in", acc:["sleep in"], ex:"“no lessons” và “until eight o’clock”: ngủ nướng."},
-      {n:2, type:"text", pts:0.5, ans:"in a rush", acc:["in a rush"], ex:"Bố phải đi làm sáng thứ Bảy nên lúc nào cũng vội."},
-      {n:3, type:"text", pts:0.5, ans:"skip breakfast", acc:["skip breakfast"], ex:"Không tốt cho bố nếu bỏ bữa sáng."},
-      {n:4, type:"text", pts:0.5, ans:"grabs breakfast on the way", acc:["grabs breakfast on the way"], ex:"Mua vội đồ ăn sáng trên đường đi làm. “he” nên thêm -s: <b>grabs</b>."},
+    { title: "I. Điền cụm từ (Câu 1–8)", inst: "Complete the text with the phrases in the box. Đổi dạng động từ nếu cần.<br><b>stay up late · sleep in · hang out · take a nap · in a rush · skip breakfast · help out around the house · grab something to eat</b>", inline:true, passage: `<p><b>I LOVE SATURDAYS</b></p><p>I love Saturdays! There’s no school, so I ${G(1)} until eight. My dad isn’t so lucky. He works on Saturdays, and he’s always ${G(2)}. He usually ${G(3)} on the way to work. Mum gets cross when he ${G(4)}!</p><p>In the morning, I ${G(5)}. I sweep the yard and water the plants. After lunch, my little sister ${G(6)}, and the house is finally quiet. Then I go to the park and ${G(7)} with my friends. In the evening, we all watch a film. I can ${G(8)}, because there’s no school on Sunday.</p>`, qs: [
+      {n:1, type:"text", pts:0.5, ans:"sleep in", acc:["sleep in"], ex:"“no school” và “until eight”: ngủ nướng."},
+      {n:2, type:"text", pts:0.5, ans:"in a rush", acc:["in a rush"], ex:"Bố phải đi làm nên lúc nào cũng vội."},
+      {n:3, type:"text", pts:0.5, ans:"grabs something to eat", acc:["grabs something to eat"], ex:"Mua vội cái gì ăn trên đường đi làm. “He” nên thêm -s: <b>grabs</b>."},
+      {n:4, type:"text", pts:0.5, ans:"skips breakfast", acc:["skips breakfast"], ex:"Mẹ không vui khi bố bỏ bữa sáng. “he” nên thêm -s: <b>skips</b>."},
       {n:5, type:"text", pts:0.5, ans:"help out around the house", acc:["help out around the house"], ex:"Quét sân, tưới cây là phụ việc nhà."},
-      {n:6, type:"text", pts:0.5, ans:"takes a nap", acc:["takes a nap"], ex:"Em gái ngủ một giấc sau bữa trưa. Chủ ngữ số ít nên thêm -s: <b>takes</b>."},
+      {n:6, type:"text", pts:0.5, ans:"takes a nap", acc:["takes a nap"], ex:"Em gái ngủ một giấc nên nhà yên tĩnh. Chủ ngữ số ít: <b>takes</b>."},
       {n:7, type:"text", pts:0.5, ans:"hang out", acc:["hang out"], ex:"hang out with friends = đi chơi với bạn."},
-      {n:8, type:"text", pts:0.5, ans:"stay up late", acc:["stay up late"], ex:"Chủ nhật không phải đi học nên thức khuya. “we” nên không thêm -s."},
+      {n:8, type:"text", pts:0.5, ans:"stay up late", acc:["stay up late"], ex:"Chủ nhật không phải đi học nên được thức khuya. Sau can: động từ nguyên mẫu."},
     ]},
     { title: "II. Chia động từ (Câu 9–16)", inst: "Write the correct form of the verbs. Em đọc cả đoạn trước, rồi viết thẳng vào chỗ trống.", inline:true, passage: `<p><b>MY GRANDPA, THE EARLY BIRD</b></p><p>My grandpa ${G(9)} (get) up at half past four every day. He ${G(10)} (not / use) an alarm clock. First, he ${G(11)} (brush) his teeth, and then he ${G(12)} (go) for a walk by the lake. My grandparents ${G(13)} (have) breakfast together at six. They ${G(14)} (not / eat) much, just some rice soup. In the evening, Grandpa ${G(15)} (watch) the news, and he is in bed by nine. What about you? ${G(16)} (your grandparents / live) with you?</p>`, qs: [
       {n:9, type:"text", pts:0.5, ans:"gets", acc:["gets"], ex:"“He” số ít: thêm -s."},
@@ -51,7 +51,7 @@ const EXAM = {
     ]},
     { title: "III. Tìm và sửa lỗi (Câu 17–20)", inst: "Find ONE mistake in each sentence and correct it. Em bấm vào từ gạch chân bị sai, rồi viết từ đúng ở ô bên dưới.", qs: [
       {n:17, type:"fix", pts:0.5, q:"My sister <u>stay</u> up late <u>because</u> she <u>has</u> a <u>lot of</u> homework.", o:["stay","because","has","lot of"], a:0, ans:"stays", acc:["stays"], ex:"“My sister” số ít: <b>stays</b>."},
-      {n:18, type:"fix", pts:0.5, q:"I’m in the habit of <u>drink</u> a <u>glass</u> of water <u>when</u> I <u>wake</u> up.", o:["drink","glass","when","wake"], a:0, ans:"drinking", acc:["drinking"], ex:"in the habit of + <b>V-ing</b>."},
+      {n:18, type:"fix", pts:0.5, q:"My mum <u>wake</u> me <u>up</u> at six <u>on</u> school <u>days</u>.", o:["wake","up","on","days"], a:0, ans:"wakes", acc:["wakes"], ex:"“My mum” số ít: <b>wakes</b>. wake sb up = gọi ai dậy."},
       {n:19, type:"fix", pts:0.5, q:"We <u>usually</u> hang out <u>our</u> friends <u>at</u> the park <u>after</u> school.", o:["usually","our","at","after"], a:1, ans:"with our", acc:["with our", "with"], ex:"hang out <b>with</b> sb."},
       {n:20, type:"fix", pts:0.5, q:"<u>Does</u> your brothers <u>help</u> out <u>around</u> the <u>house</u>?", o:["Does","help","around","house"], a:0, ans:"Do", acc:["do"], ex:"“your brothers” số nhiều: <b>Do</b>."},
     ]},
