@@ -60,7 +60,7 @@ function qHTML(q){const a=S[q.u].a[q.k];let cls="q",fb="";
   if(q.t==="x"){if(S[q.u].done)fb=`<div class="fb wait"><b>✍️ Bài viết cô sẽ chấm sau.</b><div class="ex"><b>Bài mẫu:</b> ${esc(q.ex)}</div></div>`}
   else if(q.per){const d=[...Array(q.n).keys()].filter(i=>shown(q,i));if(d.length)fb=`<div class="fb"><b>Đúng ${d.filter(i=>ok(q,i,a)).length}/${d.length} chỗ đã kiểm tra</b><ul class="ex">${d.map(i=>`<li value="${i+1}">(${i+1}) ${ok(q,i,a)?"✓":"✗"} <b>${esc(q.a[i][0])}</b>: ${q.ex[i]}</li>`).join("")}</ul></div>`}
   else if(shown(q,0)){const r=[...Array(q.n).keys()].every(i=>ok(q,i,a)),em=![...Array(q.n).keys()].some(i=>filled(q,i,a));cls+=r?" q-ok":" q-bad";
-    fb=`<div class="fb ${r?"ok":"bad"}"><b>${r?"✓ Đúng rồi!":`✗ ${em?"Em chưa làm câu này":"Chưa đúng"}. Đáp án: ${esc(ansText(q))}`}</b><div class="ex">💡 ${q.ex}</div></div>`}
+    fb=`<div class="fb ${r?"ok":"bad"}"><b>${r?"✓ Đúng rồi!":`✗ ${em?"Em chưa làm câu này":"Chưa đúng"}. Đáp án: ${esc(ansText(q))}`}</b><div class="ex">💡 ${q.ex}</div>${q.say?`<button class="say" data-say="${q.k}">🔊 Nghe đọc 4 từ</button>`:""}</div>`}
   return `<div class="${cls}" id="q-${q.k}">${body(q)}${fb}</div>`}
 function passage(x){let s=x.passage;x.qs.forEach((q,i)=>{const v=(S[cur].a[q.k]||{})[0];s=s.replace(`{${i}}`,`<small>(${i+1})</small> ${shown(q,0)?`<span class="fix">${esc(q.o[q.a])}</span>`:"______"}`)});return s}
 function render(){const u=unit(),s=st();document.documentElement.style.setProperty("--c",u.c);document.documentElement.style.setProperty("--tint",u.tint);
@@ -91,11 +91,16 @@ function set(k,i,v){const a=st().a;(a[k]=a[k]||{})[i]=v;save()}
 function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need");
   const idx=[...Array(q.n).keys()],miss=idx.filter(i=>!filled(q,i,a));
   if(q.per?miss.length===q.n||idx.every(i=>shown(q,i)||!filled(q,i,a)):miss.length){need.textContent=q.t==="e"?(a&&a[0]!=null?"Em gõ từ đúng vào ô nhé.":"Em bấm vào từ sai trong câu trước nhé."):"Em điền vào chỗ trống trước nhé.";return}
-  const c=st().c[k]=st().c[k]||{};idx.forEach(i=>{if(!q.per||filled(q,i,a))c[i]=true});save();redraw(q)}
+  const c=st().c[k]=st().c[k]||{};idx.forEach(i=>{if(!q.per||filled(q,i,a))c[i]=true});save();redraw(q);if(q.say)say(k)}
+/* Câu phát âm: hiện đáp án xong tự đọc 4 từ (mỗi từ cách 1 giây, đọc 2 lượt) */
+const player=new Audio();
+function say(k){const q=Q[k];document.querySelectorAll(".say.on").forEach(b=>b.classList.remove("on"));player.pause();player.src=q.say;player.currentTime=0;player.play().catch(()=>{});const b=document.querySelector(`[data-say="${k}"]`);if(b)b.classList.add("on")}
+player.addEventListener("ended",()=>document.querySelectorAll(".say.on").forEach(b=>b.classList.remove("on")));
 document.addEventListener("click",e=>{const t=e.target,b=s=>t.closest(s);let x;
   if(x=b("[data-tab]")){go(+x.dataset.tab);return}
   if(b("[data-jump]")){e.preventDefault();$("bai-tap").scrollIntoView({behavior:"smooth"});return}
   if(x=b("[data-open]")){if(!ready())return;st().o[x.dataset.open]=1;save();render();$("bai-"+x.dataset.open).scrollIntoView({block:"start"});return}
+  if(x=b("[data-say]")){say(x.dataset.say);return}
   if(x=b("[data-go]")){if(ready())check(x.dataset.go);return}
   if(x=b("[data-p]")){if(!ready())return;const q=Q[x.dataset.p];set(q.k,x.dataset.i,x.dataset.v);if([...Array(q.n).keys()].every(i=>filled(q,i,st().a[q.k])))check(q.k);else redraw(q);return}
   if(x=b("[data-m]")){if(!ready())return;set(x.dataset.m,0,+x.dataset.v);check(x.dataset.m);return}
