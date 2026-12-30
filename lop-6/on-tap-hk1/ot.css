@@ -62,3 +62,13 @@ details.th summary{font-size:17px}
 .audio audio{width:100%;margin-top:8px}
 @media (max-width:640px){.opts.lis{grid-template-columns:repeat(4,1fr)}}
 .say{margin-top:8px;border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}.say.on{background:var(--c);color:#fff}
+.game{background:#fff;border:3px solid var(--c);border-radius:20px;padding:16px 20px;margin:12px 0 16px}
+.game .gt{font-size:20px;font-weight:900;color:var(--c);margin-bottom:6px}
+.game.gdone{border-width:2px;border-style:dashed;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.game.run{text-align:center}.gbar{display:flex;justify-content:space-between;font-weight:700;color:var(--muted)}
+.gbarline{height:8px;background:var(--tint);border-radius:9px;margin:6px 0 14px;overflow:hidden}.gbarline i{display:block;height:100%;background:var(--c)}
+.gword{font-size:clamp(30px,6vw,44px);font-weight:900;color:var(--c)}.gq{color:var(--muted);margin-bottom:12px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gopts .opt{font-size:18px;padding:14px}
+.gfb{margin-top:12px;font-weight:800;font-size:18px}.gfb.ok{color:#145c34}.gfb.no{color:#8a1f28}
+@media (max-width:640px){.gopts{grid-template-columns:1fr}}
+.thb td:first-child:empty{width:0}
