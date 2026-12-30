@@ -1,4 +1,4 @@
-/* Ôn tập HK1 Khối 6: 3 phần (tab), mỗi bài có lý thuyết trước, bấm "Làm bài" mới mở bài; làm xong câu nào hiện đáp án câu đó.
+/* Ôn tập HK1 Khối 6: 3 phần (tab), mỗi bài có lý thuyết rồi đến bài tập ngay bên dưới; làm xong câu nào hiện đáp án câu đó.
    - Từng unit lưu bài riêng trên máy, nộp riêng (điểm gửi về Google Sheet).
    - Đang làm: toàn màn hình, đếm số lần thoát, ẩn nút tải Word. */
 (function(){
@@ -66,10 +66,10 @@ function passage(x){let s=x.passage;x.qs.forEach((q,i)=>{const v=(S[cur].a[q.k]|
 function render(){const u=unit(),s=st();document.documentElement.style.setProperty("--c",u.c);document.documentElement.style.setProperty("--tint",u.tint);
   $("tabs").innerHTML=DC.map(t=>{const sc=score(t.n);return `<button class="tab" role="tab" id="tab-${t.n}" aria-controls="main" data-tab="${t.n}" aria-selected="${t.n===cur}" style="--c:${t.c}">${t.icon} ${t.name}${S[t.n].done?`<small>✓ ${sc.r}/${sc.n}</small>`:sc.d?`<small>${sc.d}/${sc.n}</small>`:""}</button>`}).join("");
   $("main").innerHTML=`<div class="dc"><div class="uhead"><span class="ic">${u.icon}</span><div style="flex:1;min-width:220px"><h1>${u.name}</h1><div class="sub">${esc(u.sub)}</div></div></div>
-  <div class="flash">📇 Mỗi bài có <b>ô lý thuyết</b> ngắn ở trên. Đọc xong bấm <b>✏️ Làm bài</b>. Làm xong câu nào sẽ thấy ngay đáp án và giải thích câu đó. Làm hết thì bấm <b>Nộp bài</b> ở cuối trang.</div>
+  <div class="flash">📇 Mỗi bài có <b>ô lý thuyết</b> ngắn ở trên, đọc kĩ rồi làm bài ngay bên dưới. Làm xong câu nào sẽ thấy ngay đáp án và giải thích câu đó. Làm hết thì bấm <b>Nộp bài</b> ở cuối trang.</div>
   <div id="result" class="result ${s.done?"":"hidden"}"></div>
-  ${u.ex.map(x=>{const open=s.done||s.o[x.n];return `<div class="ext" id="bai-${x.n}">Bài ${x.n}. ${esc(x.title)}${x.hint?`<small>${esc(x.hint)}</small>`:""}</div>
-   <details class="th" ${open?"":"open"}><summary>💡 Lý thuyết dễ nhớ</summary><div class="thb">${x.th}</div></details>
+  ${u.ex.map(x=>{const open=true;return `<div class="ext" id="bai-${x.n}">Bài ${x.n}. ${esc(x.title)}${x.hint?`<small>${esc(x.hint)}</small>`:""}</div>
+   <details class="th" open><summary>💡 Lý thuyết dễ nhớ</summary><div class="thb">${x.th}</div></details>
    ${open?`
    ${x.audio?`<div class="audio">🎧 <b>Bài nghe</b> (nghe 2 lần)<br><audio controls preload="none" src="${x.audio}"></audio></div>`:""}
    ${x.pics?`<div class="pics">${x.pics.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b>${p[2]}</div>`).join("")}</div>`:""}
