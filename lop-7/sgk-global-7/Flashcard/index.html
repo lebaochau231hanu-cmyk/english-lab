@@ -92,7 +92,7 @@ addEventListener('hashchange',()=>{const n=hash();if(n&&n!==cur){cur=n;draw();sc
 let G=null;const BK='g7-sgk-fc-best';let BEST={};try{BEST=JSON.parse(localStorage.getItem(BK))||{}}catch(e){}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function gbarHTML(u){const bk=k=>BEST[k]!=null?` <small>(cao nhất ${BEST[k]})</small>`:'';
- return `<div class="gbar"><b>🎮 Game từ vựng:</b><button data-g="all">Cả Unit ${cur}</button>${bk(cur+'-all')}${u.g.map((g,i)=>`<button data-g="${i}">${esc(g.t)}</button>${bk(cur+'-'+i)}`).join('')}</div>`}
+ return `<div class="gbar"><b>🎮 Game từ vựng:</b><button data-g="all">▶ Chơi Unit ${cur} (${u.g.reduce((a,g)=>a+g.w.length,0)} từ)</button>${bk(cur+'-all')}</div>`}
 function gStart(k){const u=FC[cur-1],ws=k==='all'?u.g.flatMap(g=>g.w):u.g[+k].w,pool=[...new Set(u.g.flatMap(g=>g.w).map(w=>w[3]))];
  G={k,name:k==='all'?'Cả Unit '+cur:u.g[+k].t,q:shuf(ws).map(w=>({w,o:shuf([w[3],...shuf(pool.filter(m=>m!==w[3])).slice(0,3)])})),i:0,pts:0,wrong:[],pick:null};draw();scrollTo(0,0)}
 function gameHTML(){const N=G.q.length;if(G.i>=N){const k=cur+'-'+G.k,best=Math.max(BEST[k]||0,G.pts);if(best!==BEST[k]){BEST[k]=best;try{localStorage.setItem(BK,JSON.stringify(BEST))}catch(e){}}
