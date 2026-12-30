@@ -68,7 +68,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 function gNew(){const x=unit().ex.find(e=>e.n===G.n),w=x.voc[G.ord[G.i]],others=shuf([...new Set(x.voc.map(v=>v[1]).filter(v=>v!==w[1]))]).slice(0,3);G.opts=shuf([w[1],...others]);G.ans=w[1];G.word=w[0];G.pick=null}
 function gameHTML(x,run){const done=S[cur].g[x.n];
   if(!run) return done?`<div class="game gdone">🎮 Game từ vựng: em đúng <b>${done}</b> từ. <button class="pill" data-gstart="${x.n}">Chơi lại</button></div>`
-    :`<div class="game"><div class="gt">🎮 Trò chơi từ vựng</div><div>Học xong bảng từ ở trên rồi bấm <b>Chơi</b>. Trong lúc chơi, bảng từ sẽ được ẩn đi. Mỗi câu có 1 từ tiếng Anh, em chọn nghĩa tiếng Việt đúng trong 4 đáp án (${x.voc.length} từ). Chơi xong, bài tập sẽ hiện ra ở dưới.</div><button class="big" data-gstart="${x.n}" style="background:var(--c);margin-top:12px">🎮 Chơi</button></div>`;
+    :`<div class="game"><div class="gt">🎮 Trò chơi từ vựng</div><div>Học xong bảng từ ở trên rồi bấm <b>Chơi</b>. Trong lúc chơi, bảng từ sẽ được ẩn đi. Mỗi câu có 1 từ tiếng Anh, em chọn nghĩa tiếng Việt đúng trong 4 đáp án (${x.voc.length} từ). Chơi xong thì làm bài tập ngay bên dưới.</div><button class="big" data-gstart="${x.n}" style="background:var(--c);margin-top:12px">🎮 Chơi</button></div>`;
   const N=G.ord.length;return `<div class="game run"><div class="gbar"><span>Câu ${G.i+1}/${N}</span><span>Đúng: <b>${G.r}</b></span></div><div class="gbarline"><i style="width:${G.i/N*100}%"></i></div>
    <div class="gword">${esc(G.word)}</div><div class="gq">nghĩa là gì?</div>
    <div class="gopts">${G.opts.map((o,j)=>`<button class="opt${G.pick!=null?(o===G.ans?" correct":j===G.pick?" wrong":""):""}" data-gopt="${j}" ${G.pick!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
@@ -82,7 +82,7 @@ function render(){const u=unit(),s=st();document.documentElement.style.setProper
   $("main").innerHTML=`<div class="dc"><div class="uhead"><span class="ic">${u.icon}</span><div style="flex:1;min-width:220px"><h1>${u.name}</h1><div class="sub">${esc(u.sub)}</div></div></div>
   <div class="flash">📇 Mỗi bài có <b>ô lý thuyết</b> ngắn ở trên, đọc kĩ rồi làm bài ngay bên dưới. Làm xong câu nào sẽ thấy ngay đáp án và giải thích câu đó. Làm hết thì bấm <b>Nộp bài</b> ở cuối trang.</div>
   <div id="result" class="result ${s.done?"":"hidden"}"></div>
-  ${u.ex.map(x=>{const gm=x.voc&&!s.done,run=gm&&G&&G.u===cur&&G.n===x.n,open=!run&&(!gm||s.g[x.n]);return `<div class="ext" id="bai-${x.n}">Bài ${x.n}. ${esc(x.title)}${x.hint?`<small>${esc(x.hint)}</small>`:""}</div>
+  ${u.ex.map(x=>{const gm=x.voc&&!s.done,run=gm&&G&&G.u===cur&&G.n===x.n,open=true;return `<div class="ext" id="bai-${x.n}">Bài ${x.n}. ${esc(x.title)}${x.hint?`<small>${esc(x.hint)}</small>`:""}</div>
    ${run?"":`<details class="th" open><summary>💡 Lý thuyết dễ nhớ</summary><div class="thb">${x.th}</div></details>`}
    ${gm?gameHTML(x,run):""}
    ${open?`
