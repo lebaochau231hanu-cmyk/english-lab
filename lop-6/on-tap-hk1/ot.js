@@ -103,7 +103,7 @@ function score(n){let r=0,N=0,d=0,w=[];Object.values(Q).forEach(q=>{if(q.u!==n||
 function showScore(){const c=score(cur),b=$("result");b.innerHTML=`<div class="score">Em đúng ${c.r} / ${c.n}</div><div>${c.w.length?`Các câu cần xem lại: ${c.w.join(", ")} (số bài . số câu).`:"Đúng hết rồi, giỏi quá!"} Đáp án và giải thích ở ngay dưới từng câu.</div><div>Số lần thoát khỏi bài: <b class="${st().exits?"exits":""}">${st().exits}</b></div>`;b.classList.remove("hidden")}
 
 /* ---------- Làm bài ---------- */
-function ready(){if(st().done)return false;if(st().start)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
+function ready(){if(st().done)return false;if(st().start&&!paused)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
 function set(k,i,v){const a=st().a;(a[k]=a[k]||{})[i]=v;save()}
 function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need")||{};
   const idx=[...Array(q.n).keys()],miss=idx.filter(i=>!filled(q,i,a));
@@ -154,20 +154,40 @@ function send(done){const s=st();if(s.sent)return;const c=score(cur);s.sent=true
 /* ---------- Tên, toàn màn hình, đếm lần thoát ---------- */
 const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen);
 function enter(){try{const r=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(r&&r.catch)r.catch(()=>{})}catch(e){}}
-const active=()=>st().start&&!st().done;
-function sync(){$("who").textContent=student?"👤 "+student.name:"👤 Nhập tên";document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden",!!active()))}
+let paused=false;try{paused=localStorage.getItem(KEY+"-pause")==="1"}catch(e){}
+const setPause=v=>{paused=v;try{localStorage.setItem(KEY+"-pause",v?"1":"0")}catch(e){}};
+const active=()=>st().start&&!st().done&&!paused;
+function sync(){$("who").textContent=student?"👤 "+student.name:"👤 Nhập tên";document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden",!!active()));$("stop").classList.toggle("hidden",!active())}
 function ask(){$("nameIn").value=student?student.name:"";$("nameErr").textContent=st().exits?`Em đã thoát khỏi bài ${st().exits} lần.`:"";$("nameGo").textContent=st().start?"Tiếp tục làm bài →":"Bắt đầu làm bài →";$("later").classList.toggle("hidden",!!active());$("modal").classList.remove("hidden");$("nameIn").focus()}
 $("who").onclick=ask;$("later").onclick=()=>$("modal").classList.add("hidden");
 $("nameGo").onclick=()=>{const n=$("nameIn").value.trim().replace(/\s+/g," ");if(n.length<2){$("nameErr").textContent="Em nhập họ và tên nhé.";return}
   student={name:n,grade:(student&&student.grade)||"6"};try{localStorage.setItem("student",JSON.stringify(student))}catch(e){}
-  $("modal").classList.add("hidden");if(!st().start&&!st().done)st().start=Date.now();save();sync();if(!st().done&&canFs)enter()};
+  $("modal").classList.add("hidden");setPause(false);if(!st().start&&!st().done)st().start=Date.now();save();sync();if(!st().done&&canFs)enter()};
 $("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameGo").click()});
 let lx=0;
 function out(why){if(!active())return;const n=Date.now();if(n-lx<1500)return;lx=n;const s=st(),t=new Date();s.lastExit=n;s.exits++;s.log.push(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+" "+why);save();
   $("exitMsg").innerHTML=`Đây là lần thoát thứ <b class="exits">${s.exits}</b>.`;$("exitBox").classList.remove("hidden")}
+function stopNow(fromExit){const s=st(),t=new Date(),hm=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+  if(fromExit&&s.exits>0){s.exits--;s.log.pop()}s.log.push(hm+" dừng làm bài");save();setPause(true);$("exitBox").classList.add("hidden");
+  if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}sync()}
+$("stop").onclick=()=>stopNow(false);$("stopX").onclick=()=>stopNow(true);
 $("backFs").onclick=()=>{$("exitBox").classList.add("hidden");if(canFs)enter()};
 ["fullscreenchange","webkitfullscreenchange"].forEach(v=>document.addEventListener(v,()=>{if(!fsEl())out("thoát toàn màn hình")}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)out("chuyển tab/ứng dụng")});
+/* ---------- Tải Word có mật khẩu (file mã hoá AES-GCM, khoá từ mật khẩu) ---------- */
+const DOC="On-tap-HK1-Tieng-Anh-6.docx";
+$("dlBtn").onclick=()=>{$("pwIn").value="";$("pwErr").textContent="";$("pwBox").classList.remove("hidden");$("pwIn").focus()};
+$("pwNo").onclick=()=>$("pwBox").classList.add("hidden");
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwGo").click()});
+$("pwGo").onclick=async()=>{const pw=$("pwIn").value;if(!pw){$("pwErr").textContent="Em nhập mật khẩu nhé.";return}
+  $("pwGo").disabled=true;$("pwErr").textContent="Đang mở file…";
+  try{const buf=new Uint8Array(await (await fetch(DOC+".enc")).arrayBuffer()),C=crypto.subtle;
+    const base=await C.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    const key=await C.deriveKey({name:"PBKDF2",salt:buf.slice(0,16),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    let out;try{out=await C.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},key,buf.slice(28))}catch(e){$("pwErr").textContent="Sai mật khẩu rồi, em hỏi lại cô Châu nhé.";return}
+    const u=URL.createObjectURL(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})),l=document.createElement("a");
+    l.href=u;l.download=DOC;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$("pwBox").classList.add("hidden")}
+  catch(e){$("pwErr").textContent="Không tải được file, em thử lại nhé."}finally{$("pwGo").disabled=false}};
 render();
 if(active()){if(!(st().lastExit&&Date.now()-st().lastExit<10000)){out("tải lại / mở lại trang");$("exitBox").classList.add("hidden")}ask()}
 })();
