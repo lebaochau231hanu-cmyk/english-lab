@@ -36,13 +36,15 @@ const shown=(q,i)=>S[q.u].done||!!(S[q.u].c[q.k]||{})[i];
 
 /* ---------- Vẽ ---------- */
 function gapHTML(q,i){const v=(S[q.u].a[q.k]||{})[i]||"",sh=shown(q,i),r=sh&&ok(q,i,S[q.u].a[q.k]);
+  if(q.o&&q.per) return `<span class="mgap${sh?(r?" ok":" no"):""}">${v?esc(v):"&nbsp;"}</span>${sh&&!r?`<span class="fix">${esc(q.a[i][0])}</span>`:""}`;
   const small=q.a[i].every(x=>x.length<6);
   return `<input class="gap${small?" s":""}${sh?(r?" ok":" no"):""}" data-k="${q.k}" data-i="${i}" value="${esc(v)}" ${sh?"disabled":""} aria-label="Ô trống ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${sh&&!r?`<span class="fix">${esc(q.a[i][0])}</span>`:""}`}
 function body(q){const a=S[q.u].a[q.k]||{},all=shown(q,0),dis=all?"disabled":"";
   const no=`<b class="no">${(+q.k.split("-")[1])+1}.</b> `;
   const btn=`<span class="need" role="status"></span>`;
   if(q.t==="g"){let i=0;const put=s=>(q.per?s:und(s)).replace(/___/g,()=>(q.per?`<small>(${i+1})</small>`:"")+gapHTML(q,i++));
-    if(q.per){const left=[...Array(q.n).keys()].some(j=>!shown(q,j));return `<div class="pass">${q.q.map(p=>`<p>${put(p)}</p>`).join("")}</div>${left?`<div class="in-row">${btn}</div>`:""}`}
+    if(q.per){const left=[...Array(q.n).keys()].some(j=>!shown(q,j));if(q.o){const sa=S[q.u].a[q.k]||{};return `<div class="pass">${q.q.map(p=>`<p>${put(p)}</p>`).join("")}</div><div class="mcrows">${q.o.map((os,i)=>{const sh=shown(q,i);return `<div class="mcrow"><b class="mcn">(${i+1})</b><div class="opts four">${os.map((o,j)=>`<button class="opt${sh?(o===q.a[i][0]?" correct":o===sa[i]?" wrong":""):""}" data-mc="${q.k}" data-i="${i}" data-v="${esc(o)}" ${sh?"disabled":""}><b>${L[j]}.</b> ${esc(o)}</button>`).join("")}</div></div>`}).join("")}</div>`}
+      return `<div class="pass">${q.q.map(p=>`<p>${put(p)}</p>`).join("")}</div>${left?`<div class="in-row">${btn}</div>`:""}`}
     return `<div class="q-head">${no}${put(q.q)}</div>${all?"":`<div class="in-row">${btn}</div>`}`}
   if(q.t==="p"){let i=0;return `<div class="q-head">${no}${esc(q.q).replace(/\(([^)]*\/[^)]*)\)/g,(m,g)=>{const j=i++;return g.split(" / ").map(o=>`<button class="ch${all?(o===q.a[j]?" ok":o===a[j]?" no":""):o===a[j]?" pick":""}" data-p="${q.k}" data-i="${j}" data-v="${o}" ${dis}>${o}</button>`).join(" ")})}</div>`}
   if(q.t==="m"){return `${q.q?`<div class="q-head">${no}${esc(q.q).replace(/___/g,"______")}</div>`:`<div class="q-head">${no}</div>`}<div class="opts ${q.listen?"lis":q.o.every(o=>o.length<18)&&q.o.length>2?"four":q.o.some(o=>o.length>30)?"one":""}">${q.o.map((o,j)=>`<button class="opt${all?(j===q.a?" correct":j===a[0]?" wrong":""):""}" data-m="${q.k}" data-v="${j}" ${dis}>${q.o.length>2&&!q.listen?`<b>${L[j]}.</b> `:""}${und(o)}</button>`).join("")}</div>`}
@@ -119,6 +121,7 @@ document.addEventListener("click",e=>{const t=e.target,b=s=>t.closest(s);let x;
   if(x=b("[data-gopt]")){gPick(+x.dataset.gopt);return}
   if(x=b("[data-go]")){if(ready())check(x.dataset.go);return}
   if(x=b("[data-p]")){if(!ready())return;const q=Q[x.dataset.p];set(q.k,x.dataset.i,x.dataset.v);if([...Array(q.n).keys()].every(i=>filled(q,i,st().a[q.k])))check(q.k);else redraw(q);return}
+  if(x=b("[data-mc]")){if(!ready())return;const q=Q[x.dataset.mc],i=x.dataset.i;set(q.k,i,x.dataset.v);const c=st().c[q.k]=st().c[q.k]||{};c[i]=true;save();redraw(q);return}
   if(x=b("[data-m]")){if(!ready())return;set(x.dataset.m,0,+x.dataset.v);check(x.dataset.m);return}
   if(x=b("[data-e]")){if(!ready())return;set(x.dataset.e,0,x.dataset.v);redraw(Q[x.dataset.e]);const f=$("q-"+x.dataset.e).querySelector("input");f.focus({preventScroll:true});return}
   if(x=b("[data-c]")){if(!ready())return;const k=x.dataset.c,j=+x.dataset.j,us=st().a[k+"~"]=st().a[k+"~"]||[];if(us.includes(j))return;us.push(j);set(k,0,(((st().a[k]||{})[0]||"")+" "+Q[k].chips[j]).trim());redraw(Q[k]);return}

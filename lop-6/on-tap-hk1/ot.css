@@ -72,3 +72,7 @@ details.th summary{font-size:17px}
 .gfb{margin-top:12px;font-weight:800;font-size:18px}.gfb.ok{color:#145c34}.gfb.no{color:#8a1f28}
 @media (max-width:640px){.gopts{grid-template-columns:1fr}}
 .thb td:first-child:empty{width:0}
+
+.mgap{display:inline-block;min-width:90px;border-bottom:2px solid #9aa3b2;padding:0 8px;margin:0 3px;font-weight:700;text-align:center}
+.mgap.ok{color:#1f8a4c;border-color:#1f8a4c}.mgap.no{color:#c0392b;border-color:#c0392b;text-decoration:line-through}
+.mcrows{margin-top:14px;display:flex;flex-direction:column;gap:8px}.mcrow{display:flex;align-items:center;gap:10px}.mcrow .opts{flex:1;margin:0}.mcn{min-width:34px;color:var(--c)}
