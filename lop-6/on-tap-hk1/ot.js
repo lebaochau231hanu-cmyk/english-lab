@@ -103,7 +103,7 @@ function score(n){let r=0,N=0,d=0,w=[];Object.values(Q).forEach(q=>{if(q.u!==n||
 function showScore(){const c=score(cur),b=$("result");b.innerHTML=`<div class="score">Em đúng ${c.r} / ${c.n}</div><div>${c.w.length?`Các câu cần xem lại: ${c.w.join(", ")} (số bài . số câu).`:"Đúng hết rồi, giỏi quá!"} Đáp án và giải thích ở ngay dưới từng câu.</div><div>Số lần thoát khỏi bài: <b class="${st().exits?"exits":""}">${st().exits}</b></div>`;b.classList.remove("hidden")}
 
 /* ---------- Làm bài ---------- */
-function ready(){if(st().done)return false;if(st().start&&!paused)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
+function ready(){if(st().done)return false;if(st().start)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
 function set(k,i,v){const a=st().a;(a[k]=a[k]||{})[i]=v;save()}
 function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need")||{};
   const idx=[...Array(q.n).keys()],miss=idx.filter(i=>!filled(q,i,a));
@@ -145,7 +145,7 @@ document.addEventListener("keydown",e=>{const f=e.target;if(e.key!=="Enter"||f.t
   const all=[...$("q-"+q.k).querySelectorAll("input:not(:disabled)")],nx=all.find(y=>!y.value);if(nx&&nx!==f){nx.focus();return}check(q.k)});
 function go(n){if(n===cur)return;G=null;cur=S.cur=n;warned=false;save();history.replaceState(null,"","#phan-"+n);render();scrollTo(0,0);$("tab-"+n).scrollIntoView({block:"nearest",inline:"center"});$("tab-"+n).focus({preventScroll:true})}
 function submit(){if(!ready())return;const c=score(cur),left=c.n-c.d;
-  if(left&&!warned){warned=true;const w=$("warn");w.classList.remove("hidden");w.textContent=`Em còn ${left} chỗ chưa làm hoặc chưa bấm "Kiểm tra". Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;return}
+  if(left&&!warned){warned=true;const w=$("warn");w.classList.remove("hidden");w.textContent=`Em còn ${left} chỗ chưa làm. Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;return}
   const done=score(cur).d;st().done=true;save();render();send(done);$("result").scrollIntoView({behavior:"smooth",block:"center"})}
 function send(done){const s=st();if(s.sent)return;const c=score(cur);s.sent=true;save();
   const es=Object.values(Q).filter(q=>q.u===cur&&q.t==="x").map(q=>(s.a[q.k]||{})[0]||"(bỏ trống)").join("\n");
@@ -154,22 +154,26 @@ function send(done){const s=st();if(s.sent)return;const c=score(cur);s.sent=true
 /* ---------- Tên, toàn màn hình, đếm lần thoát ---------- */
 const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen);
 function enter(){try{const r=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(r&&r.catch)r.catch(()=>{})}catch(e){}}
-let paused=false;try{paused=localStorage.getItem(KEY+"-pause")==="1"}catch(e){}
-const setPause=v=>{paused=v;try{localStorage.setItem(KEY+"-pause",v?"1":"0")}catch(e){}};
-const active=()=>st().start&&!st().done&&!paused;
+const active=()=>st().start&&!st().done;
 function sync(){$("who").textContent=student?"👤 "+student.name:"👤 Nhập tên";document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden",!!active()));$("stop").classList.toggle("hidden",!active())}
 function ask(){$("nameIn").value=student?student.name:"";$("nameErr").textContent=st().exits?`Em đã thoát khỏi bài ${st().exits} lần.`:"";$("nameGo").textContent=st().start?"Tiếp tục làm bài →":"Bắt đầu làm bài →";$("later").classList.toggle("hidden",!!active());$("modal").classList.remove("hidden");$("nameIn").focus()}
 $("who").onclick=ask;$("later").onclick=()=>$("modal").classList.add("hidden");
 $("nameGo").onclick=()=>{const n=$("nameIn").value.trim().replace(/\s+/g," ");if(n.length<2){$("nameErr").textContent="Em nhập họ và tên nhé.";return}
   student={name:n,grade:(student&&student.grade)||"6"};try{localStorage.setItem("student",JSON.stringify(student))}catch(e){}
-  $("modal").classList.add("hidden");setPause(false);if(!st().start&&!st().done)st().start=Date.now();save();sync();if(!st().done&&canFs)enter()};
+  $("modal").classList.add("hidden");if(!st().start&&!st().done)st().start=Date.now();save();sync();if(!st().done&&canFs)enter()};
 $("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameGo").click()});
 let lx=0;
 function out(why){if(!active())return;const n=Date.now();if(n-lx<1500)return;lx=n;const s=st(),t=new Date();s.lastExit=n;s.exits++;s.log.push(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+" "+why);save();
   $("exitMsg").innerHTML=`Đây là lần thoát thứ <b class="exits">${s.exits}</b>.`;$("exitBox").classList.remove("hidden")}
-function stopNow(fromExit){const s=st(),t=new Date(),hm=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
-  if(fromExit&&s.exits>0){s.exits--;s.log.pop()}s.log.push(hm+" dừng làm bài");save();setPause(true);$("exitBox").classList.add("hidden");
-  if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}sync()}
+/* Kết thúc bài làm: nộp luôn phần đang làm (câu chưa làm tính sai), thoát toàn màn hình, hết theo dõi thoát */
+let stopArm=null;
+function stopNow(fromExit){const s=st();if(!s.start||s.done)return;
+  if(!fromExit&&!stopArm){const b=$("stop");b.textContent="Bấm lần nữa để kết thúc";stopArm=setTimeout(()=>{stopArm=null;b.textContent="⏹ Kết thúc bài làm"},3000);return}
+  clearTimeout(stopArm);stopArm=null;$("stop").textContent="⏹ Kết thúc bài làm";
+  const t=new Date();if(fromExit&&s.exits>0){s.exits--;s.log.pop()}s.log.push(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+" bấm Kết thúc bài làm");
+  $("exitBox").classList.add("hidden");s.done=true;save();
+  if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  render();send(score(cur).d);sync();const r=$("result");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})}
 $("stop").onclick=()=>stopNow(false);$("stopX").onclick=()=>stopNow(true);
 $("backFs").onclick=()=>{$("exitBox").classList.add("hidden");if(canFs)enter()};
 ["fullscreenchange","webkitfullscreenchange"].forEach(v=>document.addEventListener(v,()=>{if(!fsEl())out("thoát toàn màn hình")}));
