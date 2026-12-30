@@ -40,7 +40,7 @@ function gapHTML(q,i){const v=(S[q.u].a[q.k]||{})[i]||"",sh=shown(q,i),r=sh&&ok(
   return `<input class="gap${small?" s":""}${sh?(r?" ok":" no"):""}" data-k="${q.k}" data-i="${i}" value="${esc(v)}" ${sh?"disabled":""} aria-label="Ô trống ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${sh&&!r?`<span class="fix">${esc(q.a[i][0])}</span>`:""}`}
 function body(q){const a=S[q.u].a[q.k]||{},all=shown(q,0),dis=all?"disabled":"";
   const no=`<b class="no">${(+q.k.split("-")[1])+1}.</b> `;
-  const btn=`<button class="go" data-go="${q.k}">Kiểm tra</button><span class="need" role="status"></span>`;
+  const btn=`<span class="need" role="status"></span>`;
   if(q.t==="g"){let i=0;const put=s=>(q.per?s:und(s)).replace(/___/g,()=>(q.per?`<small>(${i+1})</small>`:"")+gapHTML(q,i++));
     if(q.per){const left=[...Array(q.n).keys()].some(j=>!shown(q,j));return `<div class="pass">${q.q.map(p=>`<p>${put(p)}</p>`).join("")}</div>${left?`<div class="in-row">${btn}</div>`:""}`}
     return `<div class="q-head">${no}${put(q.q)}</div>${all?"":`<div class="in-row">${btn}</div>`}`}
@@ -88,7 +88,7 @@ function showScore(){const c=score(cur),b=$("result");b.innerHTML=`<div class="s
 /* ---------- Làm bài ---------- */
 function ready(){if(st().done)return false;if(st().start)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
 function set(k,i,v){const a=st().a;(a[k]=a[k]||{})[i]=v;save()}
-function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need");
+function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need")||{};
   const idx=[...Array(q.n).keys()],miss=idx.filter(i=>!filled(q,i,a));
   if(q.per?miss.length===q.n||idx.every(i=>shown(q,i)||!filled(q,i,a)):miss.length){need.textContent=q.t==="e"?(a&&a[0]!=null?"Em gõ từ đúng vào ô nhé.":"Em bấm vào từ sai trong câu trước nhé."):"Em điền vào chỗ trống trước nhé.";return}
   const c=st().c[k]=st().c[k]||{};idx.forEach(i=>{if(!q.per||filled(q,i,a))c[i]=true});save();redraw(q);if(q.say)say(k)}
@@ -110,7 +110,14 @@ document.addEventListener("click",e=>{const t=e.target,b=s=>t.closest(s);let x;
   if(x=b("[data-box]")){if(!ready())return;const f=[...$("q-"+x.dataset.box).querySelectorAll("input:not(:disabled)")];const i=(last&&f.includes(last)&&!last.value)?last:f.find(y=>!y.value);if(i){i.value=x.dataset.v;set(x.dataset.box,i.dataset.i,i.value)}return}
   if(b("#submitBtn")){submit();return}
   if(b("#resetBtn")){if(Date.now()-armed>4000){armed=Date.now();b("#resetBtn").textContent="Bấm lần nữa để xoá bài làm";return}S[cur]=fresh();armed=0;warned=false;save();render();scrollTo(0,0)}});
-let last=null;
+let last=null,downQ=null;
+/* Không còn nút Kiểm tra: gõ xong, rời sang câu khác là tự chấm câu đó */
+let pend=null;
+document.addEventListener("pointerdown",e=>{downQ=e.target.closest&&e.target.closest(".q");if(pend&&downQ!==$("q-"+pend)){const k=pend;pend=null;auto(k)}},true);
+function auto(k){const q=Q[k];if(!q||!st().start||st().done)return;const a=st().a[k],idx=[...Array(q.n).keys()];
+  if(q.per?idx.some(i=>!shown(q,i)&&filled(q,i,a)):(!shown(q,0)&&idx.every(i=>filled(q,i,a))))check(k)}
+document.addEventListener("focusout",e=>{const f=e.target;if(!f.dataset||!f.dataset.k||f.tagName!=="INPUT")return;const qel=f.closest(".q"),k=f.dataset.k;
+  setTimeout(()=>{if(qel&&(qel.contains(document.activeElement)||(downQ&&downQ===qel&&document.activeElement===document.body))){pend=k;return}pend=null;auto(k)},120)});
 document.addEventListener("focusin",e=>{if(e.target.matches("input.gap"))last=e.target});
 document.addEventListener("input",e=>{const f=e.target;if(!f.dataset||!f.dataset.k)return;if(!ready()){f.value=(st().a[f.dataset.k]||{})[f.dataset.i]||"";f.blur();return}
   set(f.dataset.k,f.dataset.i,f.value);if(f.dataset.i==="0"&&!f.value&&st().a[f.dataset.k+"~"]){delete st().a[f.dataset.k+"~"];save();$("q-"+f.dataset.k).querySelectorAll(".chip").forEach(c=>c.classList.remove("used"))}
