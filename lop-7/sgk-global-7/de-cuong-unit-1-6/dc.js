@@ -40,7 +40,7 @@ function gapHTML(q,i){const v=(S[q.u].a[q.k]||{})[i]||"",sh=shown(q,i),r=sh&&ok(
   return `<input class="gap${small?" s":""}${sh?(r?" ok":" no"):""}" data-k="${q.k}" data-i="${i}" value="${esc(v)}" ${sh?"disabled":""} aria-label="Ô trống ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${sh&&!r?`<span class="fix">${esc(q.a[i][0])}</span>`:""}`}
 function body(q){const a=S[q.u].a[q.k]||{},all=shown(q,0),dis=all?"disabled":"";
   const no=`<b class="no">${(+q.k.split("-")[1])+1}.</b> `;
-  const btn=`<button class="go" data-go="${q.k}">Kiểm tra</button><span class="need" role="status"></span>`;
+  const btn=`<span class="need" role="status"></span>`;
   if(q.t==="g"){let i=0;const put=s=>(q.per?s:und(s)).replace(/___/g,()=>(q.per?`<small>(${i+1})</small>`:"")+gapHTML(q,i++));
     if(q.per){const left=[...Array(q.n).keys()].some(j=>!shown(q,j));return `<div class="pass">${q.q.map(p=>`<p>${put(p)}</p>`).join("")}</div>${left?`<div class="in-row">${btn}</div>`:""}`}
     return `<div class="q-head">${no}${put(q.q)}</div>${all?"":`<div class="in-row">${btn}</div>`}`}
@@ -88,7 +88,7 @@ function showScore(){const c=score(cur),b=$("result");b.innerHTML=`<div class="s
 /* ---------- Làm bài ---------- */
 function ready(){if(st().done)return false;if(st().start)return true;if(student&&fsEl()){st().start=Date.now();save();sync();return true}ask();return false}
 function set(k,i,v){const a=st().a;(a[k]=a[k]||{})[i]=v;save()}
-function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need");
+function check(k){const q=Q[k],a=st().a[k],need=$("q-"+k).querySelector(".need")||{};
   const idx=[...Array(q.n).keys()],miss=idx.filter(i=>!filled(q,i,a));
   if(q.per?miss.length===q.n||idx.every(i=>shown(q,i)||!filled(q,i,a)):miss.length){need.textContent=q.t==="e"?(a&&a[0]!=null?"Em gõ từ đúng vào ô nhé.":"Em bấm vào từ sai trong câu trước nhé."):"Em điền vào chỗ trống trước nhé.";return}
   const c=st().c[k]=st().c[k]||{};idx.forEach(i=>{if(!q.per||filled(q,i,a))c[i]=true});save();redraw(q)}
@@ -104,16 +104,23 @@ document.addEventListener("click",e=>{const t=e.target,b=s=>t.closest(s);let x;
   if(x=b("[data-box]")){if(!ready())return;const f=[...$("q-"+x.dataset.box).querySelectorAll("input:not(:disabled)")];const i=(last&&f.includes(last)&&!last.value)?last:f.find(y=>!y.value);if(i){i.value=x.dataset.v;set(x.dataset.box,i.dataset.i,i.value)}return}
   if(b("#submitBtn")){submit();return}
   if(b("#resetBtn")){if(Date.now()-armed>4000){armed=Date.now();b("#resetBtn").textContent="Bấm lần nữa để xoá bài làm";return}S[cur]=fresh();armed=0;warned=false;save();render();scrollTo(0,0)}});
-let last=null;
+let last=null,downQ=null;
+/* Không còn nút Kiểm tra: gõ xong, rời sang câu khác là tự chấm câu đó */
+let pend=null;
+document.addEventListener("pointerdown",e=>{downQ=e.target.closest&&e.target.closest(".q");if(pend&&downQ!==$("q-"+pend)){const k=pend;pend=null;auto(k)}},true);
+function auto(k){const q=Q[k];if(!q||!st().start||st().done)return;const a=st().a[k],idx=[...Array(q.n).keys()];
+  if(q.per?idx.some(i=>!shown(q,i)&&filled(q,i,a)):(!shown(q,0)&&idx.every(i=>filled(q,i,a))))check(k)}
+document.addEventListener("focusout",e=>{const f=e.target;if(!f.dataset||!f.dataset.k||f.tagName!=="INPUT")return;const qel=f.closest(".q"),k=f.dataset.k;
+  setTimeout(()=>{if(qel&&(qel.contains(document.activeElement)||(downQ&&downQ===qel&&document.activeElement===document.body))){pend=k;return}pend=null;auto(k)},120)});
 document.addEventListener("focusin",e=>{if(e.target.matches("input.gap"))last=e.target});
 document.addEventListener("input",e=>{const f=e.target;if(!f.dataset||!f.dataset.k)return;if(!ready()){f.value=(st().a[f.dataset.k]||{})[f.dataset.i]||"";f.blur();return}
   set(f.dataset.k,f.dataset.i,f.value);if(f.dataset.i==="0"&&!f.value&&st().a[f.dataset.k+"~"]){delete st().a[f.dataset.k+"~"];save();$("q-"+f.dataset.k).querySelectorAll(".chip").forEach(c=>c.classList.remove("used"))}
   if(f.tagName==="TEXTAREA")f.nextElementSibling.textContent=`${wc(f.value)} từ (yêu cầu 60–80 từ)`});
 document.addEventListener("keydown",e=>{const f=e.target;if(e.key!=="Enter"||f.tagName!=="INPUT"||!f.dataset.k)return;e.preventDefault();if(!ready())return;const q=Q[f.dataset.k];
   const all=[...$("q-"+q.k).querySelectorAll("input:not(:disabled)")],nx=all.find(y=>!y.value);if(nx&&nx!==f){nx.focus();return}check(q.k)});
-function go(n){if(n===cur)return;cur=S.cur=n;warned=false;save();history.replaceState(null,"","#unit-"+n);render();scrollTo(0,0);$("tab-"+n).scrollIntoView({block:"nearest",inline:"center"});$("tab-"+n).focus({preventScroll:true})}
+function go(n){if(n===cur)return;cur=S.cur=n;warned=false;save();history.replaceState(null,"","#unit-"+n);render();sync();scrollTo(0,0);$("tab-"+n).scrollIntoView({block:"nearest",inline:"center"});$("tab-"+n).focus({preventScroll:true})}
 function submit(){if(!ready())return;const c=score(cur),left=c.n-c.d;
-  if(left&&!warned){warned=true;const w=$("warn");w.classList.remove("hidden");w.textContent=`Em còn ${left} chỗ chưa làm hoặc chưa bấm "Kiểm tra". Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;return}
+  if(left&&!warned){warned=true;const w=$("warn");w.classList.remove("hidden");w.textContent=`Em còn ${left} chỗ chưa làm. Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;return}
   const done=score(cur).d;st().done=true;save();render();send(done);$("result").scrollIntoView({behavior:"smooth",block:"center"})}
 function send(done){const s=st();if(s.sent)return;const c=score(cur);s.sent=true;save();
   const es=Object.values(Q).filter(q=>q.u===cur&&q.t==="x").map(q=>(s.a[q.k]||{})[0]||"(bỏ trống)").join("\n");
@@ -123,7 +130,7 @@ function send(done){const s=st();if(s.sent)return;const c=score(cur);s.sent=true
 const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen);
 function enter(){try{const r=(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 const active=()=>st().start&&!st().done;
-function sync(){$("who").textContent=student?"👤 "+student.name:"👤 Nhập tên";document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden",!!active()))}
+function sync(){$("who").textContent=student?"👤 "+student.name:"👤 Nhập tên";document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden",!!active()));$("stop").classList.toggle("hidden",!active())}
 function ask(){$("nameIn").value=student?student.name:"";$("nameErr").textContent=st().exits?`Em đã thoát khỏi bài ${st().exits} lần.`:"";$("nameGo").textContent=st().start?"Tiếp tục làm bài →":"Bắt đầu làm bài →";$("later").classList.toggle("hidden",!!active());$("modal").classList.remove("hidden");$("nameIn").focus()}
 $("who").onclick=ask;$("later").onclick=()=>$("modal").classList.add("hidden");
 $("nameGo").onclick=()=>{const n=$("nameIn").value.trim().replace(/\s+/g," ");if(n.length<2){$("nameErr").textContent="Em nhập họ và tên nhé.";return}
@@ -133,6 +140,30 @@ $("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameGo").click(
 let lx=0;
 function out(why){if(!active())return;const n=Date.now();if(n-lx<1500)return;lx=n;const s=st(),t=new Date();s.lastExit=n;s.exits++;s.log.push(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+" "+why);save();
   $("exitMsg").innerHTML=`Đây là lần thoát thứ <b class="exits">${s.exits}</b>.`;$("exitBox").classList.remove("hidden")}
+/* Kết thúc bài làm: nộp luôn phần đang làm (câu chưa làm tính sai), thoát toàn màn hình, hết theo dõi thoát */
+let stopArm=null;
+function stopNow(fromExit){const s=st();if(!s.start||s.done)return;
+  if(!fromExit&&!stopArm){const b=$("stop");b.textContent="Bấm lần nữa để kết thúc";stopArm=setTimeout(()=>{stopArm=null;b.textContent="⏹ Kết thúc bài làm"},3000);return}
+  clearTimeout(stopArm);stopArm=null;$("stop").textContent="⏹ Kết thúc bài làm";
+  const t=new Date();if(fromExit&&s.exits>0){s.exits--;s.log.pop()}s.log.push(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+" bấm Kết thúc bài làm");
+  $("exitBox").classList.add("hidden");s.done=true;save();
+  if(fsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  render();send(score(cur).d);sync();const r=$("result");if(r)r.scrollIntoView({behavior:"smooth",block:"center"})}
+$("stop").onclick=()=>stopNow(false);$("stopX").onclick=()=>stopNow(true);
+/* ---------- Tải Word có mật khẩu (file mã hoá AES-GCM, khoá từ mật khẩu) ---------- */
+const DOC="De-cuong-Tieng-Anh-7-Unit-1-6.docx";
+$("dlBtn").onclick=()=>{$("pwIn").value="";$("pwErr").textContent="";$("pwBox").classList.remove("hidden");$("pwIn").focus()};
+$("pwNo").onclick=()=>$("pwBox").classList.add("hidden");
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwGo").click()});
+$("pwGo").onclick=async()=>{const pw=$("pwIn").value;if(!pw){$("pwErr").textContent="Em nhập mật khẩu nhé.";return}
+  $("pwGo").disabled=true;$("pwErr").textContent="Đang mở file…";
+  try{const buf=new Uint8Array(await (await fetch(DOC+".enc")).arrayBuffer()),C=crypto.subtle;
+    const base=await C.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    const key=await C.deriveKey({name:"PBKDF2",salt:buf.slice(0,16),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    let out;try{out=await C.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},key,buf.slice(28))}catch(e){$("pwErr").textContent="Sai mật khẩu rồi, em hỏi lại cô Châu nhé.";return}
+    const u=URL.createObjectURL(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})),l=document.createElement("a");
+    l.href=u;l.download=DOC;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$("pwBox").classList.add("hidden")}
+  catch(e){$("pwErr").textContent="Không tải được file, em thử lại nhé."}finally{$("pwGo").disabled=false}};
 $("backFs").onclick=()=>{$("exitBox").classList.add("hidden");if(canFs)enter()};
 ["fullscreenchange","webkitfullscreenchange"].forEach(v=>document.addEventListener(v,()=>{if(!fsEl())out("thoát toàn màn hình")}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)out("chuyển tab/ứng dụng")});

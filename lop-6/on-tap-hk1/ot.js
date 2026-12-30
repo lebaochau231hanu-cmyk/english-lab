@@ -143,7 +143,7 @@ document.addEventListener("input",e=>{const f=e.target;if(!f.dataset||!f.dataset
   if(f.tagName==="TEXTAREA")f.nextElementSibling.textContent=`${wc(f.value)} từ (yêu cầu 60–80 từ)`});
 document.addEventListener("keydown",e=>{const f=e.target;if(e.key!=="Enter"||f.tagName!=="INPUT"||!f.dataset.k)return;e.preventDefault();if(!ready())return;const q=Q[f.dataset.k];
   const all=[...$("q-"+q.k).querySelectorAll("input:not(:disabled)")],nx=all.find(y=>!y.value);if(nx&&nx!==f){nx.focus();return}check(q.k)});
-function go(n){if(n===cur)return;G=null;cur=S.cur=n;warned=false;save();history.replaceState(null,"","#phan-"+n);render();scrollTo(0,0);$("tab-"+n).scrollIntoView({block:"nearest",inline:"center"});$("tab-"+n).focus({preventScroll:true})}
+function go(n){if(n===cur)return;G=null;cur=S.cur=n;warned=false;save();history.replaceState(null,"","#phan-"+n);render();sync();scrollTo(0,0);$("tab-"+n).scrollIntoView({block:"nearest",inline:"center"});$("tab-"+n).focus({preventScroll:true})}
 function submit(){if(!ready())return;const c=score(cur),left=c.n-c.d;
   if(left&&!warned){warned=true;const w=$("warn");w.classList.remove("hidden");w.textContent=`Em còn ${left} chỗ chưa làm. Làm tiếp nhé, hoặc bấm "Nộp bài" lần nữa để nộp luôn.`;return}
   const done=score(cur).d;st().done=true;save();render();send(done);$("result").scrollIntoView({behavior:"smooth",block:"center"})}
