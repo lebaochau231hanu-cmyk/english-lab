@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử HK1 số 2 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../de-thi-unit-1-5/exam.css">
+<style>.opts.three{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:repeat(2,1fr)}@media (max-width:620px){.opts.three{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 6</a> › <a href="../">Đề thi thử HK1</a> › Đề số 2</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
+<main>
+  <span class="tag">Đề thi thử học kì 1 · Unit 1–6 · 60 phút</span>
+  <h1>Đề thi thử HK1 – Đề số 2</h1>
+  <p class="lead">48 câu, 10 điểm: Nghe – Ngữ âm, từ vựng, ngữ pháp – Đọc – Viết. Phần nghe: bấm nút ▶ ở mỗi bài, mỗi bài phát 2 lượt. Làm xong bấm <b>Nộp bài</b> để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+"id": "lop6-thi-thu-hk1-de-2",
+"sheetName": "Đề thi thử HK1 lớp 6 – Đề số 2",
+"minutes": 60,
+"total": 10,
+"mcqPts": 0.2,
+"lockDoc": true,
+"docx": "De-thi-thu-HK1-so-2.docx",
+"labels": [
+"Phần trắc nghiệm (36 câu)",
+"Phần tự luận (câu 37–48)"
+],
+"parts": [
+{
+"title": "A. LISTENING (2,0 điểm)",
+"sections": [
+{
+"title": "I. Listen to Tuấn and his mum talking about the Tet market. Choose the correct answer A, B or C. (Câu 1–5)",
+"inst": "You will hear the conversation twice.",
+"qs": [
+{
+"n": 1,
+"q": "What do they need for the living room?",
+"o": [
+"Peach flowers and a kumquat tree",
+"A kumquat tree and fireworks",
+"Apricot flowers and a kumquat tree"
+],
+"a": 0,
+"ex": "Mẹ nói: “We need some <b>peach flowers and a kumquat tree</b> for the living room” = hoa đào và cây quất cho phòng khách → A. Pháo hoa mẹ không cho mua; hoa mai (apricot flowers) không được nhắc tới."
+},
+{
+"n": 2,
+"q": "How much sticky rice do they need?",
+"o": [
+"Two kilos",
+"Five kilos",
+"Nine kilos"
+],
+"a": 1,
+"ex": "Tuấn hỏi “Do we need any sticky rice?” – mẹ trả lời “Yes, <b>five kilos</b>” = 5 cân gạo nếp → B."
+},
+{
+"n": 3,
+"q": "When is Grandma making banh chung with them?",
+"o": [
+"On Tuesday",
+"On Thursday",
+"On Saturday"
+],
+"a": 1,
+"ex": "“Grandma is making banh chung with us <b>on Thursday</b>” = bà gói bánh chưng cùng cả nhà vào <i>thứ Năm</i> → B. Thứ Bảy là ngày đi chợ."
+},
+{
+"n": 4,
+"q": "How many banh chung are for Uncle Hai?",
+"o": [
+"Six",
+"Twelve",
+"Two"
+],
+"a": 0,
+"ex": "“Twelve. Six for us and <b>six for Uncle Hai</b>” = 12 chiếc, 6 chiếc cho nhà mình và <i>6 chiếc cho bác Hải</i> → A. 12 là tổng số bánh."
+},
+{
+"n": 5,
+"q": "What can Tuấn choose at the market?",
+"o": [
+"Fireworks",
+"New clothes",
+"Red envelopes"
+],
+"a": 2,
+"ex": "“You can choose some new <b>red envelopes</b> for lucky money” = con được chọn <i>bao lì xì đỏ</i> → C. Pháo hoa thì mẹ nói “No, you can’t” vì nguy hiểm."
+}
+],
+"layout": "three",
+"audio": {
+"label": "Listen to Tuấn and his mum talking about the Tet market.",
+"src": "de-2-bai-1.mp3"
+}
+},
+{
+"title": "II. Listen to Ngọc talking about her neighbourhood. Choose True or False. (Câu 6–10)",
+"inst": "You will hear the talk twice.",
+"qs": [
+{
+"n": 6,
+"q": "Ngọc’s street is near Hàm Rồng Mountain.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"ex": "“I live … in a small street <b>near Ham Rong Mountain</b>” = sống ở một con phố nhỏ <i>gần núi Hàm Rồng</i> → True."
+},
+{
+"n": 7,
+"q": "There is a hospital near Ngọc’s house.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"ex": "“There’s a supermarket, a post office and <b>a hospital near my house</b>” = gần nhà có siêu thị, bưu điện và <i>bệnh viện</i> → True."
+},
+{
+"n": 8,
+"q": "Ngọc goes to school by bike.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"ex": "“My school is only five minutes from my house, so I <b>walk</b> there every day” = Ngọc <i>đi bộ</i> đến trường, không đi xe đạp → False."
+},
+{
+"n": 9,
+"q": "The street is quiet in the morning.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"ex": "“The street is wide, but it’s quite <b>noisy</b> in the morning” = buổi sáng phố khá <i>ồn</i>, không yên tĩnh (quiet) → False."
+},
+{
+"n": 10,
+"q": "Ngọc’s neighbourhood is more crowded than her grandparents’ village.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"ex": "“It’s <b>more crowded than</b> my grandparents’ village” = khu phố <i>đông đúc hơn</i> làng của ông bà → True."
+}
+],
+"layout": "two",
+"audio": {
+"label": "Listen to Ngọc talking about her neighbourhood.",
+"src": "de-2-bai-2.mp3"
+}
+}
+]
+},
+{
+"title": "B. PHONETICS, VOCABULARY AND GRAMMAR (3,2 điểm)",
+"sections": [
+{
+"title": "III. Choose the word whose underlined part is pronounced differently from the others. (Câu 11–12)",
+"inst": "",
+"qs": [
+{
+"n": 11,
+"q": "",
+"o": [
+"[sh]op",
+"[s]ugar",
+"[s]un",
+"wa[sh]"
+],
+"a": 2,
+"ex": "sh trong shop, wash đọc là /ʃ/; chữ s trong <b>s</b>ugar cũng đọc là /ʃ/ (/ˈʃʊɡə/). Riêng <b>s</b>un đọc là /s/ → C."
+},
+{
+"n": 12,
+"q": "",
+"o": [
+"str[ee]t",
+"p[i]ck",
+"b[ea]ch",
+"ch[ea]p"
+],
+"a": 1,
+"ex": "ee, ea trong street, beach, cheap đọc là /iː/ (âm “i” dài). Chữ i trong p<b>i</b>ck đọc là /ɪ/ (âm “i” ngắn) → B."
+}
+],
+"layout": "four"
+},
+{
+"title": "IV. Choose the word that has a different stress pattern from the others. (Câu 13–14)",
+"inst": "",
+"qs": [
+{
+"n": 13,
+"q": "",
+"o": [
+"temple",
+"railway",
+"hotel",
+"market"
+],
+"a": 2,
+"ex": "temple, railway, market nhấn âm 1. <b>hotel</b> /həʊˈtel/ nhấn âm 2 → C."
+},
+{
+"n": 14,
+"q": "",
+"o": [
+"lucky",
+"today",
+"happy",
+"sticky"
+],
+"a": 1,
+"ex": "lucky, happy, sticky nhấn âm 1. <b>today</b> /təˈdeɪ/ nhấn âm 2 → B."
+}
+],
+"layout": "four"
+},
+{
+"title": "V. Choose the correct answer A, B, C or D. (Câu 15–24)",
+"inst": "",
+"qs": [
+{
+"n": 15,
+"q": "Our street is ______ than your street, so big lorries can’t go along it.",
+"o": [
+"narrow",
+"narrower",
+"more narrow",
+"narrowest"
+],
+"a": 1,
+"ex": "Có “than” → so sánh hơn. narrow (hẹp) → <b>narrower</b> (hẹp hơn), giống clever → cleverer. Câu sau “xe tải lớn không đi được” khớp nghĩa “hẹp hơn”."
+},
+{
+"n": 16,
+"q": "At Tet, we ______ break things. People think it brings bad luck.",
+"o": [
+"should",
+"shouldn’t",
+"must",
+"can"
+],
+"a": 1,
+"ex": "Câu sau “mang lại xui xẻo” → lời khuyên <i>không nên</i> → <b>shouldn’t</b> break things = không nên làm vỡ đồ. should/must/can đều có nghĩa nên/phải/được làm → trái nghĩa."
+},
+{
+"n": 17,
+"q": "“How ______ sugar do you need for the cake?” – “About 200 grams.”",
+"o": [
+"much",
+"many",
+"often",
+"long"
+],
+"a": 0,
+"ex": "sugar (đường) là danh từ <i>không đếm được</i> → hỏi số lượng bằng <b>How much</b>. How many đi với danh từ đếm được số nhiều; How often hỏi mức độ thường xuyên; How long hỏi độ dài thời gian."
+},
+{
+"n": 18,
+"q": "Mrs Lan ______ to the market every morning, but today she is staying at home.",
+"o": [
+"go",
+"goes",
+"is going",
+"going"
+],
+"a": 1,
+"ex": "“every morning” (mỗi sáng) → thói quen → hiện tại đơn; Mrs Lan = she → <b>goes</b>. Vế sau “today she is staying” là việc riêng hôm nay, không ảnh hưởng vế đầu. Loại “is going” (dễ bị bẫy vì vế sau dùng tiếp diễn)."
+},
+{
+"n": 19,
+"q": "The post office is ______ the bank and the bakery.",
+"o": [
+"between",
+"next",
+"behind",
+"among"
+],
+"a": 0,
+"ex": "Có “the bank <b>and</b> the bakery” (hai địa điểm) → <b>between A and B</b> = ở giữa A và B. “next” phải là “next to”; behind không đi với “and”; among dùng cho nhiều hơn hai vật."
+},
+{
+"n": 20,
+"q": "Ha Long Bay is famous ______ its beautiful islands and caves.",
+"o": [
+"in",
+"for",
+"of",
+"with"
+],
+"a": 1,
+"ex": "Cụm cố định <b>be famous for</b> = nổi tiếng vì/về … → Vịnh Hạ Long nổi tiếng với các hòn đảo và hang động đẹp."
+},
+{
+"n": 21,
+"q": "Can you lend me ______ umbrella? It’s raining.",
+"o": [
+"a",
+"an",
+"some",
+"any"
+],
+"a": 1,
+"ex": "umbrella là danh từ đếm được số ít, bắt đầu bằng <i>nguyên âm</i> /ʌ/ → dùng <b>an</b>. “a” dùng trước phụ âm; some/any đi với danh từ số nhiều hoặc không đếm được."
+},
+{
+"n": 22,
+"q": "“What does your brother look like?” – “______”",
+"o": [
+"He’s kind.",
+"He’s tall and thin.",
+"He likes football.",
+"He’s fine, thanks."
+],
+"a": 1,
+"ex": "“What does … <b>look like</b>?” hỏi về <i>ngoại hình</i> → <b>He’s tall and thin</b> (cao và gầy). “He’s kind” trả lời về tính cách (What is he like?); C nói sở thích; D trả lời “How is he?”."
+},
+{
+"n": 23,
+"q": "There are a lot of shops and a bus stop in my neighbourhood. It’s very ______.",
+"o": [
+"convenient",
+"polluted",
+"boring",
+"historic"
+],
+"a": 0,
+"ex": "Nhiều cửa hàng và có trạm xe buýt → <b>convenient</b> (thuận tiện). polluted (ô nhiễm), boring (buồn tẻ), historic (cổ kính) không khớp với ý của câu."
+},
+{
+"n": 24,
+"q": "Nam: “Let’s go to the cinema tonight.” – Hoa: “______”",
+"o": [
+"Yes, I am.",
+"That’s a good idea.",
+"No, thanks. I’m full.",
+"You’re welcome."
+],
+"a": 1,
+"ex": "“Let’s …” là <i>lời rủ</i>. Đồng ý: <b>That’s a good idea</b> (ý hay đấy). “Yes, I am” trả lời câu hỏi Are you…?; “I’m full” (mình no rồi) dùng khi được mời ăn; “You’re welcome” đáp lại lời cảm ơn."
+}
+],
+"layout": "four"
+},
+{
+"title": "VI. Choose the underlined part (A, B, C or D) that needs correction. (Câu 25–26)",
+"inst": "",
+"qs": [
+{
+"n": 25,
+"q": "My cousin [have] (A) [a] (B) round face [and] (C) [short] (D) hair.",
+"o": [
+"have",
+"a",
+"and",
+"short"
+],
+"a": 0,
+"ex": "My cousin là một người = he/she → động từ have đổi thành <b>has</b> → A sai."
+},
+{
+"n": 26,
+"q": "We [must] (A) [to stay] (B) [on] (C) the path [in] (D) the forest.",
+"o": [
+"must",
+"to stay",
+"on",
+"in"
+],
+"a": 1,
+"ex": "Sau must là <b>động từ nguyên mẫu không “to”</b>: must <b>stay</b>, không phải “must to stay” → B sai."
+}
+],
+"layout": "four"
+}
+]
+},
+{
+"title": "C. READING (2,0 điểm)",
+"sections": [
+{
+"title": "VII. Read the passage and choose the correct word for each blank. (Câu 27–31)",
+"inst": "",
+"qs": [
+{
+"n": 27,
+"q": "",
+"o": [
+"decorate",
+"break",
+"cook",
+"visit"
+],
+"a": 0,
+"ex": "“clean and ___ their houses” = dọn dẹp và … nhà cửa → <b>decorate</b> (trang trí). break (làm vỡ), cook (nấu), visit (thăm) không đi với “their houses” theo nghĩa chuẩn bị Tết."
+},
+{
+"n": 28,
+"q": "",
+"o": [
+"but",
+"and",
+"or",
+"so"
+],
+"a": 1,
+"ex": "“always buys peach flowers ___ a kumquat tree” = luôn mua cả hoa đào <i>và</i> cây quất → <b>and</b>. but (nhưng) chỉ sự đối lập, or (hoặc) chỉ chọn một, so (vì vậy) chỉ kết quả."
+},
+{
+"n": 29,
+"q": "",
+"o": [
+"stay",
+"stays",
+"staying",
+"are stay"
+],
+"a": 0,
+"ex": "Chủ ngữ “we”, nói về việc làm hằng năm → hiện tại đơn: we <b>stay</b>. stays dùng cho he/she/it; staying thiếu be; “are stay” sai cấu trúc."
+},
+{
+"n": 30,
+"q": "",
+"o": [
+"red",
+"black",
+"white",
+"old"
+],
+"a": 0,
+"ex": "Lì xì ngày Tết đựng trong <b>red envelopes</b> (phong bao màu đỏ, màu may mắn). Màu đen, trắng hay phong bao cũ không dùng để mừng tuổi."
+},
+{
+"n": 31,
+"q": "",
+"o": [
+"should",
+"shouldn’t",
+"must",
+"can"
+],
+"a": 1,
+"ex": "“say bad words” = nói lời không hay → ngày Tết <b>shouldn’t</b> (không nên). should/must/can mang nghĩa nên/phải/được → sai nghĩa."
+}
+],
+"layout": "four",
+"passage": "<p>Tet is the most important holiday in Viet Nam. Before Tet, people clean and <b>(27)</b> ______ their houses. My family always buys peach flowers <b>(28)</b> ______ a kumquat tree. On New Year’s Eve, we <b>(29)</b> ______ at home and watch fireworks on TV. On the first day of Tet, children wear new clothes and wish their grandparents a long life. They get lucky money in <b>(30)</b> ______ envelopes. We <b>(31)</b> ______ say bad words at Tet.</p>"
+},
+{
+"title": "VIII. Read the passage and choose the correct answer A, B, C or D. (Câu 32–36)",
+"inst": "",
+"qs": [
+{
+"n": 32,
+"q": "Đức’s new school is ______ his old school.",
+"o": [
+"smaller than",
+"bigger than",
+"as old as",
+"the same as"
+],
+"a": 1,
+"ex": "“My school is <b>bigger than</b> my old primary school” = trường mới <i>to hơn</i> trường tiểu học cũ → B."
+},
+{
+"n": 33,
+"q": "What do the students do every Friday?",
+"o": [
+"They play badminton.",
+"They grow vegetables.",
+"They read in the library.",
+"They have a science fair."
+],
+"a": 1,
+"ex": "“There is also a garden behind the classrooms, and we <b>grow vegetables</b> there every Friday” = thứ Sáu nào cũng <i>trồng rau</i> ở vườn → B."
+},
+{
+"n": 34,
+"q": "Which is TRUE about Khang?",
+"o": [
+"He’s taller than Đức.",
+"He doesn’t like sports.",
+"He shares his snacks.",
+"He’s a new student."
+],
+"a": 2,
+"ex": "“He often <b>shares his snacks</b> with our classmates” = Khang hay chia đồ ăn vặt cho các bạn → C. Loại A (Khang <i>shorter</i> – thấp hơn Đức), B (Khang <i>very sporty</i> – rất mê thể thao), D (người mới là Đức)."
+},
+{
+"n": 35,
+"q": "The word “generous” in the passage is closest in meaning to ______.",
+"o": [
+"kind and ready to give",
+"funny",
+"clever",
+"lazy"
+],
+"a": 0,
+"ex": "Câu ngay sau giải thích: “He often shares his snacks” (hay chia sẻ đồ ăn) → generous = hào phóng, <b>tốt bụng và sẵn lòng cho</b> → A. funny (vui tính), clever (thông minh), lazy (lười) không khớp."
+},
+{
+"n": 36,
+"q": "What are Đức and Khang doing this week?",
+"o": [
+"Making a volcano model",
+"Playing badminton",
+"Cleaning the garden",
+"Reading books"
+],
+"a": 0,
+"ex": "“This week … Khang and I <b>are making a model of a volcano</b>” = tuần này hai bạn <i>đang làm mô hình núi lửa</i> → A."
+}
+],
+"layout": "two",
+"passage": "<p>Hi! I’m Đức, and I’m a new student at Hoa Mai Secondary School. My school is bigger than my old primary school. It has three floors, a big library and a computer room. There is also a garden behind the classrooms, and we grow vegetables there every Friday.</p><p>I have a new best friend. His name is Khang. He’s shorter than me, but he’s very sporty. He plays badminton very well. Khang is also generous. He often shares his snacks with our classmates.</p><p>This week, our class is preparing for a science fair. Khang and I are making a model of a volcano.</p>"
+}
+]
+},
+{
+"title": "D. WRITING (2,8 điểm)",
+"sections": [
+{
+"title": "IX. Write the correct form of the verbs in brackets. (Câu 37–40)",
+"inst": "",
+"qs": [
+{
+"n": 37,
+"type": "text",
+"pts": 0.2,
+"q": "We usually ______ (have) lunch at the school canteen.",
+"ans": "have",
+"acc": [
+"have"
+],
+"ex": "“usually” (thường) → hiện tại đơn; chủ ngữ we → giữ nguyên: <b>have</b>."
+},
+{
+"n": 38,
+"type": "text",
+"pts": 0.2,
+"q": "“Where is Nam?” – “He ______ (play) badminton in the gym.”",
+"ans": "is playing",
+"acc": [
+"is playing",
+"'s playing"
+],
+"ex": "Hỏi “Nam đang ở đâu?” → trả lời việc Nam <i>đang làm lúc này</i> → hiện tại tiếp diễn: <b>is playing</b>."
+},
+{
+"n": 39,
+"type": "text",
+"pts": 0.2,
+"q": "My sister ______ (study) English every evening.",
+"ans": "studies",
+"acc": [
+"studies"
+],
+"ex": "“every evening” → hiện tại đơn; My sister = she. study tận cùng phụ âm + y → đổi y thành ies: <b>studies</b>."
+},
+{
+"n": 40,
+"type": "text",
+"pts": 0.2,
+"q": "The children ______ (not/watch) TV now. They’re doing their homework.",
+"ans": "aren't watching",
+"acc": [
+"aren't watching",
+"are not watching"
+],
+"ex": "“now” + câu sau “They’re doing their homework” → hiện tại tiếp diễn phủ định; The children = they → <b>aren’t watching</b>."
+}
+]
+},
+{
+"title": "X. Rewrite the sentences so that they mean the same as the first ones. (Câu 41–44)",
+"inst": "",
+"qs": [
+{
+"n": 41,
+"type": "text",
+"pts": 0.3,
+"q": "There are four rooms in my flat.",
+"ans": "My flat has four rooms",
+"acc": [
+"has four rooms",
+"My flat has four rooms"
+],
+"ex": "“There are + số + danh từ + in + nơi” = “Nơi + <b>has</b> + số + danh từ” → My flat <b>has four rooms</b>. (My flat = it → has.)",
+"prefix": "My flat …"
+},
+{
+"n": 42,
+"type": "text",
+"pts": 0.3,
+"q": "Lan is taller than Mai.",
+"ans": "Mai is shorter than Lan",
+"acc": [
+"shorter than Lan",
+"Mai is shorter than Lan"
+],
+"ex": "Đổi chủ ngữ → đổi tính từ sang nghĩa ngược lại: tall ↔ short. Lan cao hơn Mai = Mai <b>thấp hơn</b> Lan → Mai is <b>shorter than Lan</b>.",
+"prefix": "Mai is …"
+},
+{
+"n": 43,
+"type": "text",
+"pts": 0.3,
+"q": "Don’t walk on the grass.",
+"ans": "You mustn’t walk on the grass",
+"acc": [
+"walk on the grass",
+"You mustn’t walk on the grass"
+],
+"ex": "“Don’t …” là lệnh cấm → <b>mustn’t + động từ nguyên mẫu</b>: You mustn’t <b>walk on the grass</b>.",
+"prefix": "You mustn’t …"
+},
+{
+"n": 44,
+"type": "text",
+"pts": 0.3,
+"q": "How about visiting Ha Long Bay?",
+"ans": "Let’s visit Ha Long Bay",
+"acc": [
+"visit Ha Long Bay",
+"visit Hạ Long Bay",
+"Let’s visit Ha Long Bay",
+"Let’s visit Hạ Long Bay"
+],
+"ex": "“How about + V-ing?” = “<b>Let’s + động từ nguyên mẫu</b>” (rủ cùng làm gì) → Let’s <b>visit Ha Long Bay</b>.",
+"prefix": "Let’s …"
+}
+]
+},
+{
+"title": "XI. Rearrange the words to make complete sentences. (Câu 45–48)",
+"inst": "",
+"qs": [
+{
+"n": 45,
+"type": "text",
+"pts": 0.2,
+"q": "is / my / bedroom / next to / the / bathroom.",
+"ans": "My bedroom is next to the bathroom",
+"acc": [
+"My bedroom is next to the bathroom",
+"The bathroom is next to my bedroom"
+],
+"ex": "<b>Chủ ngữ + is + giới từ vị trí + danh từ</b> → My bedroom is next to the bathroom. (Đảo “The bathroom is next to my bedroom” cũng đúng.)"
+},
+{
+"n": 46,
+"type": "text",
+"pts": 0.2,
+"q": "never / late / school / for / is / Mai.",
+"ans": "Mai is never late for school",
+"acc": [
+"Mai is never late for school"
+],
+"ex": "Trạng từ tần suất đứng <b>sau động từ be</b>: Mai <b>is never</b> late for school. (be late for school = đi học muộn)"
+},
+{
+"n": 47,
+"type": "text",
+"pts": 0.2,
+"q": "the / is / longest / river / Viet Nam / in / the Mekong River.",
+"ans": "The Mekong River is the longest river in Viet Nam",
+"acc": [
+"The Mekong River is the longest river in Viet Nam"
+],
+"ex": "So sánh nhất: <b>the + tính từ-est + danh từ + in + nơi</b> → The Mekong River is the longest river in Viet Nam."
+},
+{
+"n": 48,
+"type": "text",
+"pts": 0.2,
+"q": "you / do / How / go / often / swimming?",
+"ans": "How often do you go swimming",
+"acc": [
+"How often do you go swimming"
+],
+"ex": "Câu hỏi tần suất: <b>How often + do/does + chủ ngữ + động từ?</b> → How often do you go swimming?"
+}
+]
+}
+]
+}
+]
+};
+</script>
+<script src="../../de-thi-unit-1-5/exam.js?v=20261230"></script>
+</body>
+</html>

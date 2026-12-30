@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử HK1 số 3 · Khối 6 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../de-thi-unit-1-5/exam.css">
+<style>.opts.three{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:repeat(2,1fr)}@media (max-width:620px){.opts.three{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../../">Khối 6</a> › <a href="../">Đề thi thử HK1</a> › Đề số 3</span>
+  <div class="spacer"></div><span class="timer" id="timer"></span><button class="pill" id="who"></button><button class="pill primary" id="topSubmit">📤 Nộp bài</button></header>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name">
+  <div class="rules"><b>⚠️ Lưu ý trước khi làm bài</b><ul><li>Bấm “Bắt đầu làm bài”, trang sẽ chuyển sang <b>chế độ toàn màn hình</b>.</li><li>Trong lúc làm bài, em <b>không được thoát</b> khỏi toàn màn hình, chuyển sang tab hay ứng dụng khác, hoặc tải lại trang.</li><li>Mỗi lần em thoát ra đều được ghi lại và gửi về cho <b>cô Châu</b>. Cô Châu sẽ biết đấy!</li></ul></div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài thi!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Không được thoát ra trong lúc làm bài nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button></div></div>
+<main>
+  <span class="tag">Đề thi thử học kì 1 · Unit 1–6 · 60 phút</span>
+  <h1>Đề thi thử HK1 – Đề số 3</h1>
+  <p class="lead">48 câu, 10 điểm: Nghe – Ngữ âm, từ vựng, ngữ pháp – Đọc – Viết. Phần nghe: bấm nút ▶ ở mỗi bài, mỗi bài phát 2 lượt. Làm xong bấm <b>Nộp bài</b> để xem điểm, đáp án và giải thích.</p>
+  <div id="result" class="result hidden"></div>
+  <div id="exam"></div>
+  <div id="warn" class="warnbox hidden"></div>
+  <div class="submitbar"><button class="big" id="submitBtn">📤 Nộp bài &amp; xem điểm</button><button class="pill" id="resetBtn">Làm lại</button></div>
+</main>
+<script>
+const EXAM = {
+"id": "lop6-thi-thu-hk1-de-3",
+"sheetName": "Đề thi thử HK1 lớp 6 – Đề số 3",
+"minutes": 60,
+"total": 10,
+"mcqPts": 0.2,
+"lockDoc": true,
+"docx": "De-thi-thu-HK1-so-3.docx",
+"labels": [
+"Phần trắc nghiệm (36 câu)",
+"Phần tự luận (câu 37–48)"
+],
+"parts": [
+{
+"title": "A. LISTENING (2,0 điểm)",
+"sections": [
+{
+"title": "I. Listen to Lily and An talking about a class trip. Choose the correct answer A, B or C. (Câu 1–5)",
+"inst": "You will hear the conversation twice.",
+"qs": [
+{
+"n": 1,
+"q": "Where is An’s class going?",
+"o": [
+"To a beach",
+"To a national park",
+"To a cave"
+],
+"a": 1,
+"ex": "An nói: “My class is going to <b>Ben En National Park</b>” = lớp đi <i>vườn quốc gia Bến En</i> → B."
+},
+{
+"n": 2,
+"q": "How are they getting there?",
+"o": [
+"By bus",
+"By bike",
+"By car"
+],
+"a": 0,
+"ex": "Lily hỏi “How are you getting there?” – An trả lời “<b>By bus</b>” = đi bằng <i>xe buýt</i> → A."
+},
+{
+"n": 3,
+"q": "What mustn’t they bring?",
+"o": [
+"Hats",
+"Water bottles",
+"Plastic bags"
+],
+"a": 2,
+"ex": "“We <b>mustn’t bring any plastic bags</b>” = không được mang <i>túi ni lông</i> → C. Mũ và chai nước là những thứ <i>phải</i> mang (must bring)."
+},
+{
+"n": 4,
+"q": "What are they doing there?",
+"o": [
+"Swimming in the lake",
+"Taking a boat trip",
+"Climbing a mountain"
+],
+"a": 1,
+"ex": "“We’re walking in the forest and <b>taking a boat trip on the lake</b>” = đi bộ trong rừng và <i>đi thuyền trên hồ</i> → B. Có nhắc tới “lake” nhưng không phải bơi."
+},
+{
+"n": 5,
+"q": "What time are they leaving?",
+"o": [
+"At 6:45",
+"At 7:15",
+"At 7:45"
+],
+"a": 0,
+"ex": "“At <b>a quarter to seven</b>” = 7 giờ kém 15 = 6:45 → A. (7:15 là “a quarter past seven”.)"
+}
+],
+"layout": "three",
+"audio": {
+"label": "Listen to Lily and An talking about a class trip.",
+"src": "de-3-bai-1.mp3"
+}
+},
+{
+"title": "II. Listen to Khoa talking about his house. Choose True or False. (Câu 6–10)",
+"inst": "You will hear the talk twice.",
+"qs": [
+{
+"n": 6,
+"q": "Khoa’s house is in the city.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"ex": "“a <b>country house</b> in Nga Son” = nhà ở <i>vùng quê</i> Nga Sơn, không phải thành phố → False."
+},
+{
+"n": 7,
+"q": "There are three bedrooms in the house.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"ex": "“There are <b>three bedrooms</b>, a living room and a kitchen” → True."
+},
+{
+"n": 8,
+"q": "Khoa’s bedroom is downstairs.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"ex": "“My bedroom is <b>upstairs</b>” = phòng Khoa ở <i>tầng trên</i>, không phải tầng dưới (downstairs) → False."
+},
+{
+"n": 9,
+"q": "There are fruit trees behind the house.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"ex": "“<b>Behind our house</b>, there are some <b>fruit trees</b>” = sau nhà có mấy cây ăn quả → True."
+},
+{
+"n": 10,
+"q": "Khoa is helping his dad now.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"ex": "“At the moment, my dad is painting the kitchen, and <b>my sister</b> is helping him” = người đang giúp bố là <i>em gái Khoa</i>, không phải Khoa → False."
+}
+],
+"layout": "two",
+"audio": {
+"label": "Listen to Khoa talking about his house.",
+"src": "de-3-bai-2.mp3"
+}
+}
+]
+},
+{
+"title": "B. PHONETICS, VOCABULARY AND GRAMMAR (3,2 điểm)",
+"sections": [
+{
+"title": "III. Choose the word whose underlined part is pronounced differently from the others. (Câu 11–12)",
+"inst": "",
+"qs": [
+{
+"n": 11,
+"q": "",
+"o": [
+"[c]ity",
+"[c]inema",
+"[c]ake",
+"[c]entre"
+],
+"a": 2,
+"ex": "Chữ c đứng trước i, e đọc là /s/: <b>c</b>ity, <b>c</b>inema, <b>c</b>entre. Trong <b>c</b>ake, c đứng trước a nên đọc là /k/ → C."
+},
+{
+"n": 12,
+"q": "",
+"o": [
+"br[o]ther",
+"l[o]ve",
+"cl[o]se",
+"s[o]n"
+],
+"a": 2,
+"ex": "Chữ o trong brother, love, son đọc là /ʌ/ (như “ă”). Trong cl<b>o</b>se, o đọc là /əʊ/ (như “âu”) → C."
+}
+],
+"layout": "four"
+},
+{
+"title": "IV. Choose the word that has a different stress pattern from the others. (Câu 13–14)",
+"inst": "",
+"qs": [
+{
+"n": 13,
+"q": "",
+"o": [
+"island",
+"desert",
+"forest",
+"explore"
+],
+"a": 3,
+"ex": "island /ˈaɪ.lənd/, desert /ˈdez.ət/, forest /ˈfɒr.ɪst/ nhấn âm 1. <b>explore</b> /ɪkˈsplɔː/ nhấn âm 2 (động từ 2 âm tiết thường nhấn âm sau) → D."
+},
+{
+"n": 14,
+"q": "",
+"o": [
+"funny",
+"careful",
+"patient",
+"polite"
+],
+"a": 3,
+"ex": "funny, careful, patient nhấn âm 1. <b>polite</b> /pəˈlaɪt/ nhấn âm 2 → D."
+}
+],
+"layout": "four"
+},
+{
+"title": "V. Choose the correct answer A, B, C or D. (Câu 15–24)",
+"inst": "",
+"qs": [
+{
+"n": 15,
+"q": "Mount Everest is the ______ mountain in the world.",
+"o": [
+"high",
+"higher",
+"highest",
+"most high"
+],
+"a": 2,
+"ex": "Có “the … in the world” → so sánh nhất. high là tính từ ngắn → <b>the highest</b>. Loại higher (so sánh hơn), “most high” (tính từ ngắn không dùng most)."
+},
+{
+"n": 16,
+"q": "My best friend is very ______. She always makes us laugh.",
+"o": [
+"funny",
+"shy",
+"lazy",
+"quiet"
+],
+"a": 0,
+"ex": "Câu sau “She always makes us laugh” (luôn làm bọn tớ cười) → <b>funny</b> (vui tính, hài hước). shy (nhút nhát), lazy (lười), quiet (ít nói) không làm người khác cười."
+},
+{
+"n": 17,
+"q": "You ______ bring a map when you go into the forest. You can get lost.",
+"o": [
+"mustn’t",
+"shouldn’t",
+"must",
+"don’t"
+],
+"a": 2,
+"ex": "Câu sau “You can get lost” (có thể bị lạc) → mang bản đồ là việc <i>bắt buộc, cần thiết</i> → <b>must</b>. mustn’t/shouldn’t/don’t mang nghĩa cấm hoặc không nên → trái nghĩa."
+},
+{
+"n": 18,
+"q": "“Is there a bookshelf in your bedroom?” – “______”",
+"o": [
+"Yes, there is.",
+"Yes, it is.",
+"No, it isn’t.",
+"Yes, they are."
+],
+"a": 0,
+"ex": "Câu hỏi “Is <b>there</b> …?” → trả lời bằng “there”: <b>Yes, there is.</b> / No, there isn’t. Các phương án dùng it/they không khớp với câu hỏi."
+},
+{
+"n": 19,
+"q": "Phong ______ chess with his grandpa on Sundays, but this Sunday he is visiting his aunt.",
+"o": [
+"plays",
+"is playing",
+"play",
+"playing"
+],
+"a": 0,
+"ex": "“on Sundays” (vào các ngày Chủ nhật) → thói quen → hiện tại đơn; Phong = he → <b>plays</b>. Vế sau “this Sunday he is visiting” là việc riêng Chủ nhật này nên mới dùng tiếp diễn – đây là bẫy."
+},
+{
+"n": 20,
+"q": "I can’t find my keys. Are they ______ the sofa?",
+"o": [
+"under",
+"between",
+"among",
+"of"
+],
+"a": 0,
+"ex": "<b>under the sofa</b> = ở dưới ghế sô-pha (một vật) → hợp nghĩa. between cần hai vật (between A and B), among cần nhiều vật, “of the sofa” sai nghĩa."
+},
+{
+"n": 21,
+"q": "Would you like ______ orange juice?",
+"o": [
+"a",
+"an",
+"some",
+"any"
+],
+"a": 2,
+"ex": "Trong <i>lời mời</i> “Would you like …?”, dùng <b>some</b> dù là câu hỏi. juice không đếm được nên không dùng a/an; any dùng trong câu hỏi thường và phủ định, không dùng khi mời."
+},
+{
+"n": 22,
+"q": "My village is ______ than the city. There isn’t much traffic.",
+"o": [
+"more peaceful",
+"peacefuler",
+"most peaceful",
+"peaceful"
+],
+"a": 0,
+"ex": "Có “than” → so sánh hơn. peaceful là tính từ dài (2 âm tiết, không tận cùng -y) → <b>more peaceful</b>. “peacefuler” không có; most peaceful là so sánh nhất."
+},
+{
+"n": 23,
+"q": "“What are you doing?” – “______”",
+"o": [
+"I’m a student.",
+"I’m reading a comic.",
+"I read comics.",
+"I’m fine, thanks."
+],
+"a": 1,
+"ex": "“What are you doing?” = <i>bạn đang làm gì?</i> → trả lời bằng hiện tại tiếp diễn: <b>I’m reading a comic</b>. “I’m a student” trả lời “What do you do?”; “I read comics” là thói quen; D trả lời “How are you?”."
+},
+{
+"n": 24,
+"q": "“Happy New Year! I wish you good health.” – “______”",
+"o": [
+"Thank you. The same to you!",
+"You’re welcome.",
+"Yes, I do.",
+"That’s a good idea."
+],
+"a": 0,
+"ex": "Đáp lại lời chúc: <b>Thank you. The same to you!</b> (Cảm ơn, mình cũng chúc bạn như vậy!). “You’re welcome” đáp lại lời cảm ơn; “Yes, I do” trả lời câu hỏi; “That’s a good idea” đáp lại lời rủ."
+}
+],
+"layout": "four"
+},
+{
+"title": "VI. Choose the underlined part (A, B, C or D) that needs correction. (Câu 25–26)",
+"inst": "",
+"qs": [
+{
+"n": 25,
+"q": "How [many] (A) [water] (B) [do] (C) you drink [every day] (D)?",
+"o": [
+"many",
+"water",
+"do",
+"every day"
+],
+"a": 0,
+"ex": "water (nước) là danh từ <i>không đếm được</i> → phải hỏi <b>How much</b> water, không dùng many → A sai."
+},
+{
+"n": 26,
+"q": "Mai [is] (A) [more tall] (B) [than] (C) her [sister] (D).",
+"o": [
+"is",
+"more tall",
+"than",
+"sister"
+],
+"a": 1,
+"ex": "tall là tính từ ngắn → so sánh hơn thêm -er: <b>taller</b>, không dùng “more tall” → B sai."
+}
+],
+"layout": "four"
+}
+]
+},
+{
+"title": "C. READING (2,0 điểm)",
+"sections": [
+{
+"title": "VII. Read the passage and choose the correct word for each blank. (Câu 27–31)",
+"inst": "",
+"qs": [
+{
+"n": 27,
+"q": "",
+"o": [
+"on",
+"in",
+"at",
+"to"
+],
+"a": 1,
+"ex": "Tên đất nước đi với giới từ <b>in</b>: in Viet Nam. “one of the most famous natural wonders <b>in</b> Viet Nam” = một trong những kì quan thiên nhiên nổi tiếng nhất ở Việt Nam."
+},
+{
+"n": 28,
+"q": "",
+"o": [
+"caves",
+"deserts",
+"rivers",
+"forests"
+],
+"a": 0,
+"ex": "“many beautiful ___ like Sung Sot Cave” = nhiều … đẹp như <i>hang Sửng Sốt</i> → <b>caves</b> (hang động). Sửng Sốt là hang nên chỉ “caves” đúng; deserts (sa mạc), rivers (sông), forests (rừng) sai."
+},
+{
+"n": 29,
+"q": "",
+"o": [
+"take",
+"makes",
+"taking",
+"do"
+],
+"a": 0,
+"ex": "Sau <i>can</i> là động từ nguyên mẫu; cụm cố định <b>take a boat trip</b> = đi thuyền tham quan. makes/taking sai dạng; “do a boat trip” không dùng."
+},
+{
+"n": 30,
+"q": "",
+"o": [
+"should",
+"shouldn’t",
+"mustn’t",
+"don’t"
+],
+"a": 0,
+"ex": "“bring a camera <b>because the views are amazing</b>” (vì cảnh đẹp tuyệt) → lời khuyên <i>nên</i> mang máy ảnh → <b>should</b>. shouldn’t/mustn’t/don’t mang nghĩa ngược lại."
+},
+{
+"n": 31,
+"q": "",
+"o": [
+"good",
+"bad",
+"nice",
+"better"
+],
+"a": 1,
+"ex": "“mustn’t leave rubbish in the water. It’s ___ for the fish” → rác <i>có hại</i> cho cá → <b>bad</b>. good/nice/better (tốt) trái nghĩa với lí do cấm."
+}
+],
+"layout": "four",
+"passage": "<p>Ha Long Bay is in Quang Ninh Province. It is one of the most famous natural wonders <b>(27)</b> ______ Viet Nam. There are about 2,000 islands and many beautiful <b>(28)</b> ______ like Sung Sot Cave. Tourists can <b>(29)</b> ______ a boat trip around the islands. When you visit Ha Long Bay, you <b>(30)</b> ______ bring a camera because the views are amazing. But you mustn’t leave rubbish in the water. It’s <b>(31)</b> ______ for the fish.</p>"
+},
+{
+"title": "VIII. Read the letter and choose the correct answer A, B, C or D. (Câu 32–36)",
+"inst": "",
+"qs": [
+{
+"n": 32,
+"q": "What is Linh’s dad doing now?",
+"o": [
+"Cleaning the house",
+"Buying a kumquat tree",
+"Cooking banh chung",
+"Making jam"
+],
+"a": 1,
+"ex": "“My mum is cleaning the house, and <b>my dad is buying a kumquat tree</b>” → bố đang <i>mua cây quất</i> → B. Dọn nhà là việc của mẹ."
+},
+{
+"n": 33,
+"q": "Linh’s grandparents’ house is ______.",
+"o": [
+"newer than Linh’s house",
+"smaller than Linh’s house",
+"bigger than Linh’s house",
+"in the city"
+],
+"a": 2,
+"ex": "“Their house is <b>older</b> than ours, but it’s <b>bigger</b>” = nhà ông bà cũ hơn nhưng <i>to hơn</i> nhà Linh → C. Loại A (older ≠ newer), B (bigger ≠ smaller), D (nhà ở <i>countryside</i> – nông thôn)."
+},
+{
+"n": 34,
+"q": "Why does Linh love her grandma’s jam?",
+"o": [
+"It’s cheaper.",
+"It’s sweeter.",
+"It’s from the shop.",
+"It’s red."
+],
+"a": 1,
+"ex": "“I love her jam because it’s <b>sweeter</b> than the jam from the shop” = mứt của bà <i>ngọt hơn</i> mứt mua ở cửa hàng → B."
+},
+{
+"n": 35,
+"q": "What does Linh wear on the first day of Tet?",
+"o": [
+"A new red dress",
+"An old dress",
+"A white shirt",
+"A school uniform"
+],
+"a": 0,
+"ex": "“On the first day of Tet, I wear my <b>new red dress</b>” = mặc chiếc <i>váy đỏ mới</i> → A."
+},
+{
+"n": 36,
+"q": "People shouldn’t sweep the floor on the first day of Tet because ______.",
+"o": [
+"it’s dirty",
+"they are tired",
+"it sweeps away good luck",
+"they are busy"
+],
+"a": 2,
+"ex": "“We shouldn’t sweep the floor on this day because we think <b>it sweeps away good luck</b>” = quét nhà sẽ <i>quét đi may mắn</i> → C."
+}
+],
+"layout": "two",
+"passage": "<p>Dear Emma,</p><p>Tet is coming! My family is very busy now. My mum is cleaning the house, and my dad is buying a kumquat tree. Tomorrow we’re going to my grandparents’ house in the countryside. Their house is older than ours, but it’s bigger and it has a beautiful garden.</p><p>At Tet, my grandma always cooks banh chung and makes jam. I love her jam because it’s sweeter than the jam from the shop. On the first day of Tet, I wear my new red dress and wish my grandparents good health. They give me lucky money. We shouldn’t sweep the floor on this day because we think it sweeps away good luck.</p><p>Write soon,<br>Linh</p>"
+}
+]
+},
+{
+"title": "D. WRITING (2,8 điểm)",
+"sections": [
+{
+"title": "IX. Write the correct form of the verbs in brackets. (Câu 37–40)",
+"inst": "",
+"qs": [
+{
+"n": 37,
+"type": "text",
+"pts": 0.2,
+"q": "The sun ______ (rise) in the east.",
+"ans": "rises",
+"acc": [
+"rises"
+],
+"ex": "Sự thật hiển nhiên (mặt trời mọc ở đằng đông) → hiện tại đơn; The sun = it → <b>rises</b>."
+},
+{
+"n": 38,
+"type": "text",
+"pts": 0.2,
+"q": "Listen! Someone ______ (knock) at the door.",
+"ans": "is knocking",
+"acc": [
+"is knocking",
+"'s knocking"
+],
+"ex": "“Listen!” → việc đang xảy ra → hiện tại tiếp diễn; Someone = he/she → <b>is knocking</b>."
+},
+{
+"n": 39,
+"type": "text",
+"pts": 0.2,
+"q": "My parents ______ (not/work) on Sundays.",
+"ans": "don't work",
+"acc": [
+"don't work",
+"do not work"
+],
+"ex": "“on Sundays” → thói quen → hiện tại đơn; My parents = they → phủ định <b>don’t work</b>."
+},
+{
+"n": 40,
+"type": "text",
+"pts": 0.2,
+"q": "Hurry up! The bus ______ (come).",
+"ans": "is coming",
+"acc": [
+"is coming",
+"'s coming"
+],
+"ex": "“Hurry up!” (Nhanh lên!) → xe buýt <i>đang đến</i> ngay lúc nói → <b>is coming</b>."
+}
+]
+},
+{
+"title": "X. Rewrite the sentences so that they mean the same as the first ones. (Câu 41–44)",
+"inst": "",
+"qs": [
+{
+"n": 41,
+"type": "text",
+"pts": 0.3,
+"q": "My bike is older than your bike.",
+"ans": "Your bike is newer than mine",
+"acc": [
+"newer than mine",
+"newer than my bike",
+"Your bike is newer than mine",
+"Your bike is newer than my bike"
+],
+"ex": "Đổi chủ ngữ → đổi tính từ sang nghĩa ngược lại: old ↔ new. Xe tớ cũ hơn xe cậu = Xe cậu <b>mới hơn</b> xe tớ → Your bike is <b>newer than mine</b>.",
+"prefix": "Your bike is …"
+},
+{
+"n": 42,
+"type": "text",
+"pts": 0.3,
+"q": "Mai has long black hair.",
+"ans": "Mai’s hair is long and black",
+"acc": [
+"is long and black",
+"is black and long",
+"Mai’s hair is long and black",
+"Mai’s hair is black and long"
+],
+"ex": "“has + tính từ + hair” = “hair <b>is</b> + tính từ”: Mai có tóc dài đen = Tóc của Mai <b>dài và đen</b> → Mai’s hair <b>is long and black</b>.",
+"prefix": "Mai’s hair …"
+},
+{
+"n": 43,
+"type": "text",
+"pts": 0.3,
+"q": "Our classroom has thirty desks.",
+"ans": "There are thirty desks in our classroom",
+"acc": [
+"are thirty desks in our classroom",
+"are 30 desks in our classroom",
+"There are thirty desks in our classroom",
+"There are 30 desks in our classroom"
+],
+"ex": "“Nơi + has + số + danh từ” = “<b>There are</b> + số + danh từ + in + nơi” → There <b>are thirty desks in our classroom</b>.",
+"prefix": "There …"
+},
+{
+"n": 44,
+"type": "text",
+"pts": 0.3,
+"q": "No mountain in Viet Nam is higher than Fansipan.",
+"ans": "Fansipan is the highest mountain in Viet Nam",
+"acc": [
+"the highest mountain in Viet Nam",
+"the highest mountain in Vietnam",
+"Fansipan is the highest mountain in Viet Nam",
+"Fansipan is the highest mountain in Vietnam"
+],
+"ex": "Không ngọn núi nào ở Việt Nam cao hơn Fansipan = Fansipan là <b>ngọn núi cao nhất</b> Việt Nam → so sánh nhất: Fansipan is <b>the highest mountain in Viet Nam</b>.",
+"prefix": "Fansipan is …"
+}
+]
+},
+{
+"title": "XI. Rearrange the words to make complete sentences. (Câu 45–48)",
+"inst": "",
+"qs": [
+{
+"n": 45,
+"type": "text",
+"pts": 0.2,
+"q": "does / What / your / like / look / best friend?",
+"ans": "What does your best friend look like",
+"acc": [
+"What does your best friend look like"
+],
+"ex": "Hỏi ngoại hình: <b>What does + chủ ngữ + look like?</b> → What does your best friend look like?"
+},
+{
+"n": 46,
+"type": "text",
+"pts": 0.2,
+"q": "always / my mum / help / I / with / the housework.",
+"ans": "I always help my mum with the housework",
+"acc": [
+"I always help my mum with the housework"
+],
+"ex": "<b>Chủ ngữ + trạng từ tần suất + động từ</b>; cụm help somebody with something = giúp ai việc gì → I always help my mum with the housework."
+},
+{
+"n": 47,
+"type": "text",
+"pts": 0.2,
+"q": "aren’t / There / any / near / cafés / my house.",
+"ans": "There aren't any cafés near my house",
+"acc": [
+"There aren't any cafés near my house",
+"There aren't any cafes near my house"
+],
+"ex": "Phủ định: <b>There aren’t any + danh từ số nhiều + nơi chốn</b> → There aren’t any cafés near my house."
+},
+{
+"n": 48,
+"type": "text",
+"pts": 0.2,
+"q": "mustn’t / You / the / flowers / pick / in / the / park.",
+"ans": "You mustn't pick the flowers in the park",
+"acc": [
+"You mustn't pick the flowers in the park"
+],
+"ex": "<b>Chủ ngữ + mustn’t + động từ nguyên mẫu + tân ngữ + nơi chốn</b> → You mustn’t pick the flowers in the park."
+}
+]
+}
+]
+}
+]
+};
+</script>
+<script src="../../de-thi-unit-1-5/exam.js?v=20261230"></script>
+</body>
+</html>

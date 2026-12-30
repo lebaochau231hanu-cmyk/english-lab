@@ -260,7 +260,23 @@ if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(
 
 /* ---------- Nút tải đề (Word) – ẩn trong lúc đang làm bài ---------- */
 const DOCX = EXAM.docx || (location.pathname.replace(/\/(index\.html)?$/,"").split("/").pop() + ".docx");
-const dlLink = cls => `<a class="${cls} dl-word" href="${DOCX}" download>📄 Tải đề (Word)</a>`;
+const dlLink = cls => EXAM.lockDoc ? `<a class="${cls} dl-word" href="#" data-lockdoc>📄 Tải đề (Word)</a>` : `<a class="${cls} dl-word" href="${DOCX}" download>📄 Tải đề (Word)</a>`;
+/* EXAM.lockDoc: file Word đặt dưới dạng DOCX + ".enc" (AES-GCM, khoá PBKDF2 từ mật khẩu) – phải nhập đúng mật khẩu mới tải được */
+if(EXAM.lockDoc){
+  document.body.insertAdjacentHTML("beforeend", `<div class="modal-bg hidden" id="pwBox" style="z-index:9999"><div class="modal"><h2>🔒 Tải đề (Word)</h2><div style="color:var(--muted)">Nhập mật khẩu cô Châu đưa để tải file Word.</div><input id="pwIn" type="password" placeholder="Mật khẩu" autocomplete="off"><div class="err" id="pwErr"></div><button class="big" style="width:100%" id="pwGo">Tải xuống</button><button class="pill" style="width:100%;margin-top:8px" id="pwNo">Đóng</button></div></div>`);
+  document.addEventListener("click", e=>{ if(e.target.closest("[data-lockdoc]")){ e.preventDefault(); $("pwIn").value=""; $("pwErr").textContent=""; $("pwBox").classList.remove("hidden"); $("pwIn").focus(); } });
+  $("pwNo").onclick = ()=>$("pwBox").classList.add("hidden");
+  $("pwIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("pwGo").click(); });
+  $("pwGo").onclick = async ()=>{ const pw=$("pwIn").value; if(!pw){ $("pwErr").textContent="Em nhập mật khẩu nhé."; return; }
+    $("pwGo").disabled=true; $("pwErr").textContent="Đang mở file…";
+    try{ const buf=new Uint8Array(await (await fetch(DOCX+".enc")).arrayBuffer()), C=crypto.subtle;
+      const base=await C.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+      const key=await C.deriveKey({name:"PBKDF2",salt:buf.slice(0,16),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+      let out; try{ out=await C.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},key,buf.slice(28)); }catch(_){ $("pwErr").textContent="Sai mật khẩu rồi, em hỏi lại cô Châu nhé."; return; }
+      const u=URL.createObjectURL(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})), l=document.createElement("a");
+      l.href=u; l.download=DOCX; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); $("pwBox").classList.add("hidden");
+    }catch(_){ $("pwErr").textContent="Không tải được file, em thử lại nhé."; } finally{ $("pwGo").disabled=false; } };
+}
 $("timer").insertAdjacentHTML("beforebegin", dlLink("pill"));
 $("nameGo").insertAdjacentHTML("afterend", `<div class="dl-modal">Muốn in đề ra giấy? ${dlLink("")}</div>`);
 function syncDl(){ document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden", !!active())); }
