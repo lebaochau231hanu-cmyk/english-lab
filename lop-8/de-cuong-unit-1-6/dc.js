@@ -66,7 +66,7 @@ function passage(x){let s=x.passage;x.qs.forEach((q,i)=>{const v=(S[cur].a[q.k]|
 function render(){const u=unit(),s=st();document.documentElement.style.setProperty("--c",u.c);document.documentElement.style.setProperty("--tint",u.tint);
   $("tabs").innerHTML=DC.map(t=>{const sc=score(t.n);return `<button class="tab" role="tab" id="tab-${t.n}" aria-controls="main" data-tab="${t.n}" aria-selected="${t.n===cur}" style="--c:${t.c}">${t.icon} ${t.n<7?"Unit "+t.n:"Tổng hợp"}${S[t.n].done?`<small>✓ ${sc.r}/${sc.n}</small>`:sc.d?`<small>${sc.d}/${sc.n}</small>`:""}</button>`}).join("");
   $("main").innerHTML=`<div class="dc"><div class="uhead"><span class="ic">${u.icon}</span><h1>${u.n<7?`Unit ${u.n}: ${u.name}`:u.name}</h1>${u.th.length?`<a href="#bai-tap" data-jump>Đến phần bài tập ↓</a>`:""}</div>
-  ${u.n<7?`<div class="flash">📇 Nhớ học <b>flashcard từ vựng cô Châu gửi</b> trước khi làm bài nhé!</div>`:""}
+  ${u.n<7?`<div class="flash">📇 Nhớ học <b><a href="../flashcard-sgk-8/#unit-${u.n}">flashcard từ vựng cô Châu gửi</a></b> trước khi làm bài nhé!</div>`:""}
   <div id="result" class="result ${s.done?"":"hidden"}"></div>
   ${u.th.length?`<div class="big-t">Lý thuyết và Thử ngay</div>`:""}
   ${u.th.map(t=>`<details class="th" open><summary>${esc(t.h)}</summary><div class="thb">${t.html}</div></details><div class="bar">✏️ Thử ngay ${t.t}. ${esc(t.ti)}</div>${t.qs.map(qHTML).join("")}`).join("")}
