@@ -3,7 +3,7 @@
    - Đang làm: toàn màn hình, đếm số lần thoát, ẩn nút tải Word. */
 (function(){
 const SHEET_URL="https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
-const $=id=>document.getElementById(id), L="ABCDEFGH", KEY="ktvlc-lop7-hk1";
+const $=id=>document.getElementById(id), L="ABCDEFGH", KEY="ktvlc-lop7-hk1-b";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const und=s=>esc(s).replace(/\^\^(.+?)\^\^/g,"<u>$1</u>");
 const fresh=()=>({a:{},c:{},o:{},g:{},start:null,done:false,sent:false,exits:0,log:[]});
