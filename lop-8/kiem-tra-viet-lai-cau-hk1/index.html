@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Kiểm tra viết lại câu HK1 · Khối 8 · Châu's English Lab</title>
+<link rel="stylesheet" href="../../lop-6/de-thi-unit-1-5/exam.css">
+<link rel="stylesheet" href="../../lop-6/on-tap-hk1/ot.css?v=20261230b">
+<style>h2.part{margin:34px 0 0;font-size:20px;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:6px}.pass.reading b{color:var(--c)}</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#1f8a4c"></i><i style="background:#f6d046"></i><i style="background:#f27aa0"></i><i style="background:#4a9df0"></i></div>
+<header><a class="brand" href="../../"><span class="dots"><i style="background:#1f8a4c"></i><i style="background:#f6c344"></i><i style="background:#f27aa0"></i></span>&nbsp;Châu's English Lab</a><span class="crumb">› <a href="../">Khối 8</a> › Kiểm tra viết lại câu HK1</span>
+  <div class="spacer"></div><button class="pill hidden" id="dlBtn">📄 Tải đề (Word)</button><button class="pill hidden" id="stop">⏹ Kết thúc bài làm</button><button class="pill" id="who"></button></header>
+<nav id="tabs" hidden style="display:none" role="tablist" aria-label="Chọn phần"></nav>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h2>Chào em! 👋</h2><div style="color:var(--muted)">Nhập họ và tên để cô nhận được bài của em nhé.</div>
+  <input id="nameIn" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="name" aria-label="Họ và tên">
+  <div class="rules">⚠️ Trang sẽ chuyển sang toàn màn hình. Nếu em thoát ra, hệ thống sẽ <b>gửi cảnh báo tới cô Châu</b>.</div>
+  <div class="err" id="nameErr"></div><button class="big" style="width:100%" id="nameGo">Bắt đầu làm bài →</button><button class="later" id="later">Để sau</button></div></div>
+<div class="modal-bg hidden" id="exitBox"><div class="modal" style="text-align:center"><div style="font-size:48px">⚠️</div><h2>Em vừa thoát khỏi bài!</h2>
+  <div id="exitMsg" style="margin:8px 0 6px"></div><div style="color:#8a1f28;font-weight:700">Làm xong rồi hãy thoát ra nhé. Cô Châu sẽ biết số lần em thoát.</div>
+  <button class="big" style="width:100%;margin-top:16px" id="backFs">Quay lại làm bài</button><button class="later" id="stopX">⏹ Kết thúc bài làm (nộp luôn phần đã làm)</button></div></div>
+<div class="modal-bg hidden" id="pwBox"><div class="modal"><h2>🔒 Tải đề (Word)</h2><div style="color:var(--muted)">Nhập mật khẩu cô Châu đưa để tải file Word.</div>
+  <input id="pwIn" type="password" placeholder="Mật khẩu" autocomplete="off" aria-label="Mật khẩu">
+  <div class="err" id="pwErr"></div><button class="big" style="width:100%" id="pwGo">Tải xuống</button><button class="later" id="pwNo">Đóng</button></div></div>
+<main id="main"></main>
+<script src="data.js?v=20270101a"></script>
+<script src="kt.js?v=20270101a"></script>
+</body>
+</html>
