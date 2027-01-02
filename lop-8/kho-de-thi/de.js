@@ -5,6 +5,8 @@
    Phần có inline:true thì các câu text được viết thẳng vào chỗ trống ${G(n)} trong passage, giải thích hiện ngay dưới đoạn văn.
    Toàn màn hình (giống đề Khối 6): bấm "Bắt đầu làm bài" là vào toàn màn hình. Mỗi lần thoát, chuyển tab/ứng dụng hoặc
    tải lại trang khi chưa nộp đều được đếm và gửi về Sheet. Nút tải đề Word ẩn trong lúc làm bài. Hộp cảnh báo do file này tự chèn.
+   EXAM.auto:true → bỏ nút Kiểm tra: viết xong, chuyển sang câu khác (hoặc Enter) là hiện đáp án.
+   EXAM.docEnc:"ten.docx" → nút tải Word phải nhập mật khẩu, tải từ file mã hóa ten.docx.enc (tạo bằng encdoc.py).
    Khi bấm "Nộp bài", kết quả và bài viết được gửi về Google Sheet của cô. */
 (function(){
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZBexnoZ-kT_YjZiG0OZ9-74SyB_RgHx3_Kf12a25uA_3xFv9bqDxPEyUbmDuvrASG5Q/exec";
@@ -199,6 +201,22 @@ document.addEventListener("input", e=>{
   st.ans[n] = byN(n).type==="fix" ? {...st.ans[n], t:el.value} : el.value; save(); $("need-"+n).textContent = "";
   if($("wc-"+n)) $("wc-"+n).textContent = `${words(el.value)} từ (yêu cầu ${byN(n).words})`;
 });
+/* EXAM.auto: rời câu đang viết là chấm câu đó. Bấm lại trong cùng câu (chọn từ sai, bôi chữ) thì chưa chấm. */
+if(EXAM.auto){
+  document.body.classList.add("auto");
+  const filled = n => { const q = byN(n), v = st.ans[n]; return q.type==="fix" ? !!(v && v.o!==undefined && norm(v.t)) : q.type==="text" && !!norm(v); };
+  const boxOf = n => secOf(n).inline ? document.querySelector(`.gap[data-gap="${n}"]`) : $("w-"+n);
+  let pend = 0, down = null;
+  const auto = n => { if(st.start && !st.submitted && !st.done[n] && filled(n)) check(n); };
+  document.addEventListener("pointerdown", e=>{ down = e.target; if(pend && !boxOf(pend).contains(down)){ const n = pend; pend = 0; setTimeout(()=>auto(n), 120); } }, true);
+  document.addEventListener("focusout", e=>{
+    if(!e.target.matches("input.line-in,input.gap-in")) return;
+    const n = +e.target.dataset.n;
+    setTimeout(()=>{ const b = boxOf(n); if(st.done[n] || !b) return;
+      if(b.contains(document.activeElement) || (down && b.contains(down) && document.activeElement===document.body)){ pend = n; return; }
+      auto(n); }, 120);
+  });
+}
 document.addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.isComposing && e.target.matches("input.line-in,input.gap-in")){
   const n = +e.target.dataset.n; check(n);
   if(e.target.matches(".gap-in") && st.done[n]){ const next = [...document.querySelectorAll(".gap-in")].find(x=>+x.dataset.n>n && secOf(+x.dataset.n)===secOf(n)); if(next) next.focus(); }
@@ -255,6 +273,24 @@ document.addEventListener("visibilitychange", ()=>{ if(document.hidden) recordEx
 if(!canFs) $("nameGo").insertAdjacentHTML("beforebegin", `<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Máy này không hỗ trợ toàn màn hình. Trang vẫn ghi lại mỗi lần em chuyển sang ứng dụng khác.</div>`);
 /* Nút tải đề Word: có thêm trong hộp nhập tên, ẩn trong lúc đang làm bài */
 const dl = document.querySelector("a.dl-word");
+if(EXAM.docEnc){   /* file mã hóa AES-GCM, khóa từ mật khẩu (giống Đề thi thử HK1 Khối 6) */
+  document.body.insertAdjacentHTML("beforeend", `<div class="modal-bg hidden" id="pwBox" style="z-index:60"><div class="modal"><h2>🔒 Tải đề (Word)</h2><div style="color:var(--muted)">Nhập mật khẩu cô Châu đưa để tải file Word.</div><input id="pwIn" type="password" placeholder="Mật khẩu" autocomplete="off" aria-label="Mật khẩu"><div class="err" id="pwErr" role="alert"></div><button class="big" style="width:100%" id="pwGo">Tải xuống</button><button class="pill" style="width:100%;margin-top:10px" id="pwNo">Đóng</button></div></div>`);
+  document.addEventListener("click", e=>{ if(!e.target.closest("a.dl-word")) return; e.preventDefault(); $("pwIn").value = ""; $("pwErr").textContent = ""; $("pwBox").classList.remove("hidden"); $("pwIn").focus(); });
+  $("pwNo").onclick = ()=>$("pwBox").classList.add("hidden");
+  $("pwIn").addEventListener("keydown", e=>{ if(e.key==="Enter") $("pwGo").click(); });
+  $("pwGo").onclick = async ()=>{
+    const pw = $("pwIn").value; if(!pw){ $("pwErr").textContent = "Em nhập mật khẩu nhé."; return; }
+    $("pwGo").disabled = true; $("pwErr").textContent = "Đang mở file…";
+    try {
+      const buf = new Uint8Array(await (await fetch(EXAM.docEnc+".enc")).arrayBuffer()), C = crypto.subtle;
+      const base = await C.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+      const key = await C.deriveKey({name:"PBKDF2",salt:buf.slice(0,16),iterations:200000,hash:"SHA-256"}, base, {name:"AES-GCM",length:256}, false, ["decrypt"]);
+      let out; try { out = await C.decrypt({name:"AES-GCM",iv:buf.slice(16,28)}, key, buf.slice(28)); } catch(e) { $("pwErr").textContent = "Sai mật khẩu rồi, em hỏi lại cô Châu nhé."; return; }
+      const u = URL.createObjectURL(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})), l = document.createElement("a");
+      l.href = u; l.download = EXAM.docEnc; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u), 5000); $("pwBox").classList.add("hidden");
+    } catch(e) { $("pwErr").textContent = "Không tải được file, em thử lại nhé."; } finally { $("pwGo").disabled = false; }
+  };
+}
 if(dl) $("nameGo").insertAdjacentHTML("afterend", `<div class="dl-modal">Muốn in đề ra giấy? <a class="dl-word" href="${dl.getAttribute("href")}" download>📄 Tải đề (Word)</a></div>`);
 function syncDl(){ document.querySelectorAll(".dl-word").forEach(a=>a.classList.toggle("hidden", !!active())); document.querySelectorAll(".dl-modal").forEach(a=>a.classList.toggle("hidden", !!active())); }
 

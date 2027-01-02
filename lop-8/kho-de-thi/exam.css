@@ -154,3 +154,5 @@ a.pill.dl-word:hover{background:#eef4ff}
   header:has(#timer) .spacer{display:none}
   header:has(#timer) .pill{padding:4px 12px;margin-left:auto}
 }
+/* EXAM.auto: không có nút Kiểm tra (trừ đoạn văn) */
+.auto .in-row .btn-check,.auto .gap-ok,.auto .gall{display:none}
